@@ -11,9 +11,10 @@
         <item name="android:windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.NextAiBoardWorld" parent="@style/GdxTheme">
-        <item name="android:statusBarColor">#0F172A</item>
-        <item name="android:navigationBarColor">#0F172A</item>
+    <style name="Theme.NextAiBoardWorld" parent="@style/AppBaseTheme">
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
+        <item name="android:statusBarColor">#1C0E06</item>
+        <item name="android:navigationBarColor">#1C0E06</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

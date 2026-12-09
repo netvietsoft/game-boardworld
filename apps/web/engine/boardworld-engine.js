@@ -401,15 +401,84 @@
       }
     }
 
+    syncCanvasSize() {
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect && rect.width > 0 && rect.height > 0 && rect.height > rect.width) {
+        const targetW = 720;
+        const targetH = Math.max(1150, Math.round(targetW * rect.height / rect.width));
+        if (this.canvas.width !== targetW || Math.abs(this.canvas.height - targetH) > 4) {
+          this.canvas.width = targetW;
+          this.canvas.height = targetH;
+        }
+      }
+    }
+
     getBoardTransform() {
       const W = this.canvas.width || 600;
       const H = this.canvas.height || 640;
       if (H >= 900) {
-        const scale = W / 600;
-        const offsetY = Math.round((H - 640 * scale) / 2) - 20;
-        return { portrait: true, scale, offsetX: 0, offsetY, W, H };
+        const topHudY = 122;
+        const bottomHudY = H - 224;
+        const ribbonY = H - 118;
+        const boardTop = topHudY + 96;
+        const boardBottom = bottomHudY - 12;
+        const boardAvailH = Math.max(460, boardBottom - boardTop);
+        const scale = Math.min(W / 600, boardAvailH / 564);
+        const offsetX = Math.round((W - 600 * scale) / 2);
+        const offsetY = Math.round(boardTop + (boardAvailH - 564 * scale) / 2 - 76 * scale);
+        return { portrait: true, scale, offsetX, offsetY, W, H, topHudY, bottomHudY, ribbonY };
       }
-      return { portrait: false, scale: 1, offsetX: 0, offsetY: 0, W, H };
+      return { portrait: false, scale: 1, offsetX: 0, offsetY: 0, W, H, topHudY: 0, bottomHudY: H, ribbonY: H };
+    }
+
+    drawFittedPill(ctx, text, cx, y, maxW, h, bg, fg) {
+      const pillW = Math.min(548, maxW || 520);
+      const pillH = h || 44;
+      const x = cx - pillW / 2;
+      ctx.fillStyle = bg || 'rgba(15, 23, 42, 0.88)';
+      fillRoundRect(ctx, x, y, pillW, pillH, 14);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+      ctx.lineWidth = 2;
+      strokeRoundRect(ctx, x, y, pillW, pillH, 14);
+      ctx.fillStyle = fg || '#f8fafc';
+      ctx.textAlign = 'center';
+      let fs = 16;
+      ctx.font = `bold ${fs}px sans-serif`;
+      while (fs > 11 && ctx.measureText(text).width > pillW - 26) {
+        fs -= 1;
+        ctx.font = `bold ${fs}px sans-serif`;
+      }
+      ctx.fillText(text, cx, y + Math.round(pillH * 0.65));
+    }
+
+    drawDominoTile(ctx, a, b, x, y, w, h) {
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      if (this.drawImg(ctx, `dom_${lo}_${hi}`, x, y, w, h)) return;
+      ctx.fillStyle = '#fffbeb';
+      fillRoundRect(ctx, x, y, w, h, 8);
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      strokeRoundRect(ctx, x, y, w, h, 8);
+      ctx.strokeStyle = '#92400e';
+      ctx.beginPath(); ctx.moveTo(x + 6, y + h / 2); ctx.lineTo(x + w - 6, y + h / 2); ctx.stroke();
+      const drawPips = (val, oy) => {
+        const hh = h / 2;
+        const pos = {
+          0: [],
+          1: [[0.5, 0.5]],
+          2: [[0.28, 0.28], [0.72, 0.72]],
+          3: [[0.28, 0.25], [0.5, 0.5], [0.72, 0.75]],
+          4: [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]],
+          5: [[0.28, 0.26], [0.72, 0.26], [0.5, 0.5], [0.28, 0.74], [0.72, 0.74]],
+          6: [[0.28, 0.22], [0.72, 0.22], [0.28, 0.5], [0.72, 0.5], [0.28, 0.78], [0.72, 0.78]]
+        }[val] || [];
+        ctx.fillStyle = '#1e293b';
+        pos.forEach(([px, py]) => {
+          ctx.beginPath(); ctx.arc(x + px * w, oy + py * hh, Math.max(2.5, w * 0.085), 0, Math.PI * 2); ctx.fill();
+        });
+      };
+      drawPips(lo, y);
+      drawPips(hi, y + h / 2);
     }
 
     toCanvasCoords(lx, ly) {
@@ -440,7 +509,8 @@
         this.stats.lastAction = `click(${Math.round(pos.x)},${Math.round(pos.y)})`;
         if (this.gameOver) {
           const tf = this.getBoardTransform();
-          if (tf.portrait && pos.cy >= 660 && pos.cy <= 810 && pos.cx >= tf.W / 2 + 15 && pos.cx <= tf.W / 2 + 215 && typeof this.onHome === 'function') {
+          const py = (tf.H - 490) / 2 - 20;
+          if (tf.portrait && pos.cy >= py + 325 && pos.cy <= py + 445 && pos.cx >= tf.W / 2 + 15 && pos.cx <= tf.W / 2 + 215 && typeof this.onHome === 'function') {
             this.onHome();
             return;
           }
@@ -613,11 +683,8 @@
         this.drawImg(ctx, 'croc_open', 105, 88, 390, 330);
       }
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      fillRoundRect(ctx, 70, 578, 460, 44, 12);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
       const rem = this.crocTeeth.filter(t => !t.pressed).length;
-      ctx.fillText(`🦷 Nhấn vào từng chiếc răng cá sấu (Còn ${rem}/13 răng chưa khám)`, 300, 605);
+      this.drawFittedPill(ctx, `🦷 Nhấn răng cá sấu (Còn ${rem}/13 răng chưa khám)`, 300, 578, 520, 44);
     }
 
     // =========================================================================
@@ -691,11 +758,8 @@
         }
       }
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      fillRoundRect(ctx, 65, 578, 470, 44, 12);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
       const rem = this.pirateSlots.filter(s => !s.used).length;
-      ctx.fillText(`🗡️ Nhấn vào khe trống trên thùng gỗ để đâm kiếm (Còn ${rem}/12 khe)`, 300, 605);
+      this.drawFittedPill(ctx, `🗡️ Nhấn khe trống trên thùng gỗ để đâm kiếm (${rem}/12)`, 300, 578, 520, 44);
     }
 
     // =========================================================================
@@ -960,10 +1024,7 @@
       }
       this.drawImg(ctx, 'c4_shadow', pad - 12, 118, w + 24, h + 24);
       this.drawImg(ctx, 'c4_board', pad - 8, 118, w + 16, h + 16);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      fillRoundRect(ctx, 75, 580, 450, 42, 12);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('Nhấn vào cột bất kỳ (1 - 7) để thả đồng xu xuống khay', 300, 606);
+      this.drawFittedPill(ctx, 'Nhấn vào cột bất kỳ (1 - 7) để thả đồng xu xuống khay', 300, 580, 500, 42);
     }
 
     // =========================================================================
@@ -1037,35 +1098,49 @@
       if (!this.drawImg(ctx, 'dom_board', 0, 76, 600, 564)) {
         this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
       }
+      // Felt table surface
+      ctx.fillStyle = 'rgba(6, 78, 59, 0.88)';
+      fillRoundRect(ctx, 22, 86, 556, 300, 20);
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 6;
+      strokeRoundRect(ctx, 22, 86, 556, 300, 20);
+
       // Opponent back tiles at top
       for (let i = 0; i < Math.min(8, this.domHand2.length); i++) {
-        this.drawImg(ctx, 'dom_back', 140 + i * 42, 92, 36, 64);
+        const tx = 132 + i * 42, ty = 98;
+        if (!this.drawImg(ctx, 'dom_back', tx, ty, 36, 62)) {
+          ctx.fillStyle = '#1e3a8a'; fillRoundRect(ctx, tx, ty, 36, 62, 6);
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; strokeRoundRect(ctx, tx, ty, 36, 62, 6);
+        }
       }
       // Played domino chain in center
       const visible = this.domChain.slice(-14);
       visible.forEach((t, i) => {
         const row = Math.floor(i / 7), col = i % 7;
-        const bx = 52 + col * 72, by = 185 + row * 96;
-        const a = Math.min(t[0], t[1]), b = Math.max(t[0], t[1]);
-        this.drawImg(ctx, `dom_${a}_${b}`, bx, by, 48, 86);
+        const bx = 52 + col * 72, by = 180 + row * 94;
+        this.drawDominoTile(ctx, t[0], t[1], bx, by, 48, 86);
       });
       // Draw pool button
       ctx.fillStyle = '#f59e0b';
-      fillRoundRect(ctx, 165, 392, 270, 50, 12);
+      fillRoundRect(ctx, 145, 396, 310, 48, 14);
+      ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
+      strokeRoundRect(ctx, 145, 396, 310, 48, 14);
       ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`🎲 Rút Nọc (${this.domPool.length}) / Tự Động Đánh`, 300, 423);
+      ctx.fillText(`🎲 Rút Nọc (${this.domPool.length}) / Tự Động Đánh`, 300, 426);
 
-      // Player hand
+      // Player hand tray
+      ctx.fillStyle = 'rgba(28, 14, 6, 0.65)';
+      fillRoundRect(ctx, 18, 456, 564, 130, 16);
       const hand = (this.turn === 1 || this.mode === '1p') ? this.domHand1 : this.domHand2;
       hand.slice(0, 8).forEach((t, i) => {
         const bx = 28 + i * 68, by = 468;
         const ok = this.canPlayDomino(t);
-        const a = Math.min(t[0], t[1]), b = Math.max(t[0], t[1]);
         if (ok) {
-          ctx.fillStyle = 'rgba(34, 197, 94, 0.35)';
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.45)';
           fillRoundRect(ctx, bx - 4, by - 4, 64, 114, 10);
+          ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+          strokeRoundRect(ctx, bx - 4, by - 4, 64, 114, 10);
         }
-        this.drawImg(ctx, `dom_${a}_${b}`, bx, by, 56, 106);
+        this.drawDominoTile(ctx, t[0], t[1], bx, by, 56, 106);
       });
     }
 
@@ -1178,24 +1253,85 @@
     aiLudo() { this.clickLudo(); }
     drawLudo(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      const bx = 95, by = 92, sz = 410;
-      ctx.fillStyle = '#f8fafc'; fillRoundRect(ctx, bx, by, sz, sz, 14);
-      // 4 Colored Corner Yards
-      ctx.fillStyle = '#ef4444'; fillRoundRect(ctx, bx + 10, by + 10, 145, 145, 12);
-      ctx.fillStyle = '#22c55e'; fillRoundRect(ctx, bx + 255, by + 10, 145, 145, 12);
-      ctx.fillStyle = '#3b82f6'; fillRoundRect(ctx, bx + 10, by + 255, 145, 145, 12);
-      ctx.fillStyle = '#eab308'; fillRoundRect(ctx, bx + 255, by + 255, 145, 145, 12);
-      // Center Home
-      ctx.fillStyle = '#fde047'; ctx.fillRect(bx + 155, by + 155, 100, 100);
-      this.drawImg(ctx, 'checker_blue', bx + 45 + (this.ludoPos[0] * 10) % 300, by + 305, 44, 44);
-      this.drawImg(ctx, 'checker_red', bx + 45 + (this.ludoPos[1] * 10) % 300, by + 55, 44, 44);
+      const bx = 92, by = 92, sz = 416, cell = sz / 15;
+      // Wooden outer frame + crisp white board
+      ctx.fillStyle = '#4e342e'; fillRoundRect(ctx, bx - 10, by - 10, sz + 20, sz + 20, 18);
+      ctx.fillStyle = '#ffffff'; fillRoundRect(ctx, bx, by, sz, sz, 10);
 
-      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 145, 520, 310, 74, 16);
-      this.drawImg(ctx, 'dice_' + this.ludoDice, 165, 530, 54, 54);
+      // Draw 15x15 cross track cells
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const inYard = (r < 6 && c < 6) || (r < 6 && c > 8) || (r > 8 && c < 6) || (r > 8 && c > 8);
+          const inCenter = (r >= 6 && r <= 8 && c >= 6 && c <= 8);
+          if (inYard || inCenter) continue;
+          let fill = '#f8fafc';
+          if (r === 7 && c >= 1 && c <= 5) fill = '#fecaca';
+          else if (c === 7 && r >= 1 && r <= 5) fill = '#bbf7d0';
+          else if (r === 7 && c >= 9 && c <= 13) fill = '#fef08a';
+          else if (c === 7 && r >= 9 && r <= 13) fill = '#bfdbfe';
+          else if (r === 6 && c === 1) fill = '#ef4444';
+          else if (r === 1 && c === 8) fill = '#22c55e';
+          else if (r === 8 && c === 13) fill = '#eab308';
+          else if (r === 13 && c === 6) fill = '#3b82f6';
+          ctx.fillStyle = fill;
+          ctx.fillRect(bx + c * cell, by + r * cell, cell, cell);
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+          ctx.strokeRect(bx + c * cell, by + r * cell, cell, cell);
+        }
+      }
+
+      // 4 Colored Corner Yards with 4 white pawn circles each
+      const yards = [
+        { x: 0, y: 0, c: '#ef4444' },
+        { x: 9, y: 0, c: '#22c55e' },
+        { x: 0, y: 9, c: '#3b82f6' },
+        { x: 9, y: 9, c: '#eab308' }
+      ];
+      yards.forEach(yd => {
+        const yx = bx + yd.x * cell, yy = by + yd.y * cell, ys = 6 * cell;
+        ctx.fillStyle = yd.c; fillRoundRect(ctx, yx + 3, yy + 3, ys - 6, ys - 6, 10);
+        ctx.fillStyle = '#ffffff'; fillRoundRect(ctx, yx + 18, yy + 18, ys - 36, ys - 36, 10);
+        [[0.33, 0.33], [0.67, 0.33], [0.33, 0.67], [0.67, 0.67]].forEach(([px, py]) => {
+          ctx.fillStyle = yd.c;
+          ctx.beginPath(); ctx.arc(yx + 18 + (ys - 36) * px, yy + 18 + (ys - 36) * py, 12, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+
+      // 4-Color Center Home Triangles
+      const cx0 = bx + 6 * cell, cy0 = by + 6 * cell, cs = 3 * cell, mx = bx + 7.5 * cell, my = by + 7.5 * cell;
+      const tris = [
+        { c: '#ef4444', pts: [[cx0, cy0], [cx0, cy0 + cs], [mx, my]] },
+        { c: '#22c55e', pts: [[cx0, cy0], [cx0 + cs, cy0], [mx, my]] },
+        { c: '#eab308', pts: [[cx0 + cs, cy0], [cx0 + cs, cy0 + cs], [mx, my]] },
+        { c: '#3b82f6', pts: [[cx0, cy0 + cs], [cx0 + cs, cy0 + cs], [mx, my]] }
+      ];
+      tris.forEach(t => {
+        ctx.fillStyle = t.c; ctx.beginPath();
+        ctx.moveTo(t.pts[0][0], t.pts[0][1]); ctx.lineTo(t.pts[1][0], t.pts[1][1]); ctx.lineTo(t.pts[2][0], t.pts[2][1]);
+        ctx.closePath(); ctx.fill();
+      });
+
+      // Active player tokens moving along track perimeter
+      const trackPts = [];
+      for (let i = 0; i < 6; i++) trackPts.push([6, 14 - i]);
+      for (let i = 0; i < 6; i++) trackPts.push([5 - i, 8]);
+      trackPts.push([0, 7]);
+      for (let i = 0; i < 6; i++) trackPts.push([i, 6]);
+      for (let i = 0; i < 6; i++) trackPts.push([6, 5 - i]);
+      trackPts.push([7, 0]);
+      for (let i = 0; i < 6; i++) trackPts.push([8, i]);
+      const p1Pt = trackPts[Math.min(trackPts.length - 1, this.ludoPos[0])];
+      const p2Pt = trackPts[Math.min(trackPts.length - 1, (this.ludoPos[1] + 14) % trackPts.length)];
+      this.drawImg(ctx, 'checker_blue', bx + p1Pt[0] * cell - 6, by + p1Pt[1] * cell - 6, 40, 40);
+      this.drawImg(ctx, 'checker_red', bx + p2Pt[0] * cell - 6, by + p2Pt[1] * cell - 6, 40, 40);
+
+      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 130, 526, 340, 76, 16);
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2; strokeRoundRect(ctx, 130, 526, 340, 76, 16);
+      this.drawImg(ctx, 'dice_' + this.ludoDice, 148, 537, 54, 54);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`Đổ Xúc Xắc Ludo (${this.ludoDice})`, 235, 555);
-      ctx.font = '14px sans-serif';
-      ctx.fillText(`🔵 ${this.ludoPos[0]}/28  •  🔴 ${this.ludoPos[1]}/28`, 235, 578);
+      ctx.fillText(`Đổ Xúc Xắc Ludo (${this.ludoDice})`, 216, 560);
+      ctx.font = 'bold 14px sans-serif'; ctx.fillStyle = '#dbeafe';
+      ctx.fillText(`🔵 ${this.ludoPos[0]}/28  •  🔴 ${this.ludoPos[1]}/28`, 216, 584);
     }
 
     // =========================================================================
@@ -1294,29 +1430,124 @@
     aiTrackRace() { this.clickTrackRace(); }
     drawTrackRace(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      const cols = 6, pad = 55, cellW = 82, cellH = 66;
-      for (let i = 1; i <= 30; i++) {
-        const idx = i - 1;
-        const r = 4 - Math.floor(idx / cols);
-        const c = (Math.floor(idx / cols) % 2 === 0) ? (idx % cols) : (cols - 1 - (idx % cols));
-        const bx = pad + c * cellW, by = 105 + r * cellH;
-        ctx.fillStyle = this.drBoosts[i] > i ? '#a7f3d0' : this.drBoosts[i] < i ? '#fecaca' : ((i % 2 === 0) ? '#fde68a' : '#fef3c7');
-        fillRoundRect(ctx, bx, by, cellW - 5, cellH - 5, 8);
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
-        ctx.fillText(String(i), bx + 6, by + 18);
-        if (this.drBoosts[i] !== undefined) {
-          ctx.fillStyle = this.drBoosts[i] > i ? '#047857' : '#b91c1c';
-          ctx.fillText((this.drBoosts[i] > i ? '⏫' : '⏬') + this.drBoosts[i], bx + 8, by + 52);
+      const id = this.subEngine;
+
+      if (id === 'horserace' || id === 'snail') {
+        // Horizontal Grass/Garden Racetrack with Checkered Finish Line
+        const isSnail = id === 'snail';
+        ctx.fillStyle = isSnail ? '#166534' : '#15803d';
+        fillRoundRect(ctx, 28, 102, 544, 344, 20);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+        strokeRoundRect(ctx, 28, 102, 544, 344, 20);
+
+        const lanes = isSnail
+          ? [{ label: '🐌 P1 (Bạn)', pos: this.drPos[0], color: '#3b82f6' }, { label: '🐌 Bot / P2', pos: this.drPos[1], color: '#ef4444' }]
+          : [{ label: '🏇 Ngựa Xanh', pos: this.drPos[0], color: '#3b82f6' }, { label: '🏇 Ngựa Đỏ', pos: this.drPos[1], color: '#ef4444' }];
+
+        // Checkered finish strip on right
+        const fx = 516;
+        for (let r = 0; r < 16; r++) {
+          ctx.fillStyle = r % 2 === 0 ? '#ffffff' : '#0f172a';
+          ctx.fillRect(fx, 118 + r * 19, 14, 19);
+          ctx.fillStyle = r % 2 === 1 ? '#ffffff' : '#0f172a';
+          ctx.fillRect(fx + 14, 118 + r * 19, 14, 19);
         }
-        if (this.drPos[0] === i) this.drawImg(ctx, 'checker_blue', bx + 12, by + 20, 28, 28);
-        if (this.drPos[1] === i) this.drawImg(ctx, 'checker_red', bx + 42, by + 20, 28, 28);
+
+        lanes.forEach((ln, idx) => {
+          const ly = 148 + idx * 142;
+          ctx.fillStyle = isSnail ? 'rgba(134, 239, 172, 0.28)' : 'rgba(217, 119, 6, 0.42)';
+          fillRoundRect(ctx, 44, ly, 470, 96, 16);
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2;
+          strokeRoundRect(ctx, 44, ly, 470, 96, 16);
+          // Distance ticks
+          for (let t = 1; t < 6; t++) {
+            const tx = 58 + t * 76;
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.beginPath(); ctx.moveTo(tx, ly + 10); ctx.lineTo(tx, ly + 86); ctx.stroke();
+          }
+          ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(`${ln.label}  (${ln.pos}/30)`, 56, ly + 24);
+          const rx = 64 + (ln.pos / 30) * 412;
+          ctx.fillStyle = ln.color;
+          ctx.beginPath(); ctx.arc(rx, ly + 60, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.font = '26px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(isSnail ? '🐌' : '🏇', rx, ly + 69);
+        });
+      } else {
+        // Numbered 30-Tile Board (Snakes & Ladders / Trouble / Sorry)
+        const cols = 6, pad = 55, cellW = 82, cellH = 66;
+        ctx.fillStyle = id === 'trouble' ? '#1e3a8a' : id === 'sorry' ? '#7c2d12' : '#4e342e';
+        fillRoundRect(ctx, pad - 12, 94, cols * cellW + 19, 5 * cellH + 19, 16);
+
+        const cellCenter = (num) => {
+          const i0 = num - 1;
+          const r = 4 - Math.floor(i0 / cols);
+          const c = (Math.floor(i0 / cols) % 2 === 0) ? (i0 % cols) : (cols - 1 - (i0 % cols));
+          return { x: pad + c * cellW + (cellW - 5) / 2, y: 105 + r * cellH + (cellH - 5) / 2 };
+        };
+
+        for (let i = 1; i <= 30; i++) {
+          const idx = i - 1;
+          const r = 4 - Math.floor(idx / cols);
+          const c = (Math.floor(idx / cols) % 2 === 0) ? (idx % cols) : (cols - 1 - (idx % cols));
+          const bx = pad + c * cellW, by = 105 + r * cellH;
+          let tileCol = (i % 2 === 0) ? '#fde68a' : '#fef3c7';
+          if (id === 'trouble') tileCol = (i % 2 === 0) ? '#dbeafe' : '#eff6ff';
+          else if (id === 'sorry') tileCol = ['#fee2e2', '#fef9c3', '#dcfce7', '#dbeafe'][i % 4];
+          if (this.drBoosts[i] > i) tileCol = '#a7f3d0';
+          else if (this.drBoosts[i] < i) tileCol = '#fecaca';
+          ctx.fillStyle = tileCol;
+          fillRoundRect(ctx, bx, by, cellW - 5, cellH - 5, 8);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(String(i), bx + 6, by + 18);
+          if (this.drBoosts[i] !== undefined) {
+            ctx.fillStyle = this.drBoosts[i] > i ? '#047857' : '#b91c1c';
+            ctx.fillText((this.drBoosts[i] > i ? '▲' : '▼') + this.drBoosts[i], bx + 8, by + 54);
+          }
+        }
+
+        // Draw actual wooden ladders & curvy snakes on Snakes & Ladders!
+        if (id === 'snakeladder') {
+          Object.entries(this.drBoosts).forEach(([k, dest]) => {
+            const from = cellCenter(Number(k)), to = cellCenter(dest);
+            if (dest > Number(k)) {
+              ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(from.x - 6, from.y); ctx.lineTo(to.x - 6, to.y); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(from.x + 6, from.y); ctx.lineTo(to.x + 6, to.y); ctx.stroke();
+              for (let s = 1; s <= 4; s++) {
+                const t = s / 5;
+                const rx = from.x + (to.x - from.x) * t, ry = from.y + (to.y - from.y) * t;
+                ctx.beginPath(); ctx.moveTo(rx - 7, ry); ctx.lineTo(rx + 7, ry); ctx.stroke();
+              }
+            } else {
+              ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(from.x, from.y);
+              ctx.quadraticCurveTo((from.x + to.x) / 2 + 28, (from.y + to.y) / 2, to.x, to.y);
+              ctx.stroke();
+              ctx.fillStyle = '#991b1b';
+              ctx.beginPath(); ctx.arc(from.x, from.y, 7, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+
+        // Draw player tokens on top
+        [0, 1].forEach(pIdx => {
+          if (this.drPos[pIdx] >= 1) {
+            const pt = cellCenter(this.drPos[pIdx]);
+            this.drawImg(ctx, pIdx === 0 ? 'checker_blue' : 'checker_red', pt.x - 22 + pIdx * 16, pt.y - 16, 30, 30);
+          }
+        });
       }
-      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 135, 468, 330, 78, 16);
-      this.drawImg(ctx, 'dice_' + this.drLastRoll, 152, 479, 56, 56);
+
+      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 130, 468, 340, 78, 16);
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2; strokeRoundRect(ctx, 130, 468, 340, 78, 16);
+      this.drawImg(ctx, 'dice_' + this.drLastRoll, 148, 479, 56, 56);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(`Nhấn Để Đổ Xúc Xắc (${this.drLastRoll})`, 224, 504);
-      ctx.font = '14px sans-serif';
-      ctx.fillText(`🔵 Ô ${this.drPos[0]}/30   •   🔴 Ô ${this.drPos[1]}/30`, 224, 528);
+      ctx.fillText(`Nhấn Để Đổ Xúc Xắc (${this.drLastRoll})`, 218, 504);
+      ctx.font = 'bold 14px sans-serif'; ctx.fillStyle = '#dbeafe';
+      ctx.fillText(`🔵 Ô ${this.drPos[0]}/30   •   🔴 Ô ${this.drPos[1]}/30`, 218, 528);
     }
 
     // =========================================================================
@@ -1372,15 +1603,35 @@
         }
       }
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      ctx.fillStyle = this.subEngine === 'slingpuck' ? '#78350f' : '#0c4a6e';
+      const isSling = this.subEngine === 'slingpuck';
+      ctx.fillStyle = isSling ? '#78350f' : '#0c4a6e';
       fillRoundRect(ctx, 65, 92, 470, 476, 18);
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.strokeStyle = isSling ? '#d97706' : '#38bdf8'; ctx.lineWidth = 6;
       strokeRoundRect(ctx, 65, 92, 470, 476, 18);
+
+      if (isSling) {
+        // Wooden slotted divider & rubber bands
+        ctx.fillStyle = '#451a03';
+        ctx.fillRect(68, 322, 175, 16);
+        ctx.fillRect(357, 322, 175, 16);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(75, 535); ctx.quadraticCurveTo(300, 560, 525, 535); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(75, 125); ctx.quadraticCurveTo(300, 100, 525, 125); ctx.stroke();
+      } else {
+        // Air Hockey Rink Markings: center line, faceoff circle, top & bottom goal creases
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(68, 330); ctx.lineTo(532, 330); ctx.stroke();
+        ctx.beginPath(); ctx.arc(300, 330, 62, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(300, 92, 85, 0, Math.PI); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(300, 568, 85, Math.PI, Math.PI * 2); ctx.stroke();
+      }
+
       this.drawImg(ctx, 'checker_blue', this.p1.x - 32, this.p1.y - 32, 64, 64);
       this.drawImg(ctx, 'checker_red', this.p2.x - 32, this.p2.y - 32, 64, 64);
       this.drawImg(ctx, 'checker_white', this.puck.x - 20, this.puck.y - 20, 40, 40);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`Tỷ số Bàn: 🔵 ${this.subScore[0]} — ${this.subScore[1]} 🔴 (Chạm 3 thắng)`, 300, 605);
+      this.drawFittedPill(ctx, `Tỷ số Bàn: 🔵 ${this.subScore[0]} — ${this.subScore[1]} 🔴 (Chạm 3 thắng)`, 300, 580, 480, 42);
     }
 
     // =========================================================================
@@ -1427,17 +1678,94 @@
         }
       }
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      const isGrass = (this.subEngine === 'soccer' || this.subEngine === 'golfball');
-      ctx.fillStyle = isGrass ? '#14532d' : '#78350f';
-      fillRoundRect(ctx, 70, 95, 460, 460, 22);
-      const rings = [{ r: 95, c: '#3b82f6' }, { r: 60, c: '#f59e0b' }, { r: 28, c: '#ef4444' }];
-      rings.forEach(rg => {
-        ctx.fillStyle = rg.c; ctx.beginPath(); ctx.arc(300, 180, rg.r, 0, Math.PI * 2); ctx.fill();
-      });
+      const eng = this.subEngine;
+
+      if (eng === 'soccer') {
+        // Striped Football Pitch + Goal Net + Penalty Box
+        ctx.fillStyle = '#15803d'; fillRoundRect(ctx, 65, 92, 470, 466, 20);
+        for (let s = 0; s < 6; s++) {
+          if (s % 2 === 0) {
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fillRect(68, 96 + s * 76, 464, 76);
+          }
+        }
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+        strokeRoundRect(ctx, 65, 92, 470, 466, 20);
+        ctx.beginPath(); ctx.moveTo(68, 325); ctx.lineTo(532, 325); ctx.stroke();
+        ctx.beginPath(); ctx.arc(300, 325, 58, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeRect(185, 92, 230, 110);
+        // Goal Net at top
+        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(215, 92, 170, 38);
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 5; ctx.strokeRect(215, 92, 170, 38);
+      } else if (eng === 'carrom') {
+        // Authentic Warm Cream Carrom Board with 4 Dark Corner Pockets & Red Center Star
+        ctx.fillStyle = '#451a03'; fillRoundRect(ctx, 62, 90, 476, 472, 24);
+        ctx.fillStyle = '#fef3c7'; fillRoundRect(ctx, 84, 112, 432, 428, 14);
+        [[104, 132], [496, 132], [104, 520], [496, 520]].forEach(([px, py]) => {
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(300, 260, 62, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(300, 260, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+        ctx.strokeRect(140, 465, 320, 22);
+      } else if (eng === 'crokinole') {
+        // Circular Wooden Crokinole Disc with 5/10/15/20 Rings & 8 Pegs
+        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.arc(300, 322, 228, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f5deb3'; ctx.beginPath(); ctx.arc(300, 322, 212, 0, Math.PI * 2); ctx.fill();
+        [{ r: 165, lbl: '5' }, { r: 112, lbl: '10' }, { r: 62, lbl: '15' }].forEach(rg => {
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(300, 322, rg.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#78350f'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(rg.lbl, 300, 322 - rg.r + 20);
+        });
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(300, 322, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('20', 300, 327);
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2;
+          ctx.fillStyle = '#451a03';
+          ctx.beginPath(); ctx.arc(300 + Math.cos(ang) * 62, 322 + Math.sin(ang) * 62, 6, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (eng === 'shuffleboard') {
+        // Maple Shuffleboard Alley with 3 / 2 / 1 Scoring Zones
+        ctx.fillStyle = '#451a03'; fillRoundRect(ctx, 118, 92, 364, 466, 18);
+        ctx.fillStyle = '#fde68a'; fillRoundRect(ctx, 134, 106, 332, 438, 12);
+        const zones = [{ y: 106, h: 66, c: 'rgba(239,68,68,0.28)', t: '3 ĐIỂM' }, { y: 172, h: 72, c: 'rgba(245,158,11,0.24)', t: '2 ĐIỂM' }, { y: 244, h: 80, c: 'rgba(59,130,246,0.20)', t: '1 ĐIỂM' }];
+        zones.forEach(z => {
+          ctx.fillStyle = z.c; ctx.fillRect(134, z.y, 332, z.h);
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(134, z.y + z.h); ctx.lineTo(466, z.y + z.h); ctx.stroke();
+          ctx.fillStyle = '#78350f'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(z.t, 300, z.y + z.h / 2 + 7);
+        });
+      } else if (eng === 'skillball') {
+        // Skee-Ball Wooden Ramp & Concentric Scoring Hoops
+        ctx.fillStyle = '#78350f'; fillRoundRect(ctx, 110, 92, 380, 466, 22);
+        ctx.fillStyle = '#d97706'; fillRoundRect(ctx, 128, 106, 344, 438, 16);
+        [{ r: 108, c: '#1d4ed8', t: '10' }, { r: 74, c: '#059669', t: '20' }, { r: 44, c: '#dc2626', t: '50' }, { r: 20, c: '#0f172a', t: '100' }].forEach(rg => {
+          ctx.fillStyle = rg.c; ctx.beginPath(); ctx.arc(300, 210, rg.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(rg.t, 300, 210 - rg.r + 16);
+        });
+      } else {
+        // Mini Golf Fairway with Sand Bunker, Putting Green & Red Flag
+        ctx.fillStyle = '#14532d'; fillRoundRect(ctx, 70, 92, 460, 466, 22);
+        ctx.fillStyle = '#22c55e'; fillRoundRect(ctx, 110, 112, 380, 426, 28);
+        // Sand Bunker
+        ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.ellipse(175, 290, 48, 30, -0.3, 0, Math.PI * 2); ctx.fill();
+        // Putting Green & Cup + Flag
+        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(300, 185, 76, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(300, 180, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(300, 180); ctx.lineTo(300, 115); ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(300, 115); ctx.lineTo(348, 130); ctx.lineTo(300, 146); ctx.closePath(); ctx.fill();
+      }
+
       this.drawImg(ctx, 'arrow_yel', 284, 420, 32, 48);
       this.drawImg(ctx, this.turn === 1 ? 'checker_blue' : 'checker_red', this.asBall.x - 24, this.asBall.y - 24, 48, 48);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`Điểm Bắn Đích (Đạt 100đ thắng) — 🔵 ${this.asScore[0]}  |  🔴 ${this.asScore[1]}`, 300, 598);
+      this.drawFittedPill(ctx, `Điểm Bắn Đích (Đạt 100đ thắng) — 🔵 ${this.asScore[0]}  |  🔴 ${this.asScore[1]}`, 300, 578, 520, 42);
     }
 
     // =========================================================================
@@ -1520,6 +1848,21 @@
     }
     drawTapatan(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
+      const id = this.subEngine;
+      // Framed Wooden Game Board
+      ctx.fillStyle = '#f5deb3'; fillRoundRect(ctx, 84, 96, 432, 432, 22);
+      ctx.strokeStyle = '#5d4037'; ctx.lineWidth = 8; strokeRoundRect(ctx, 84, 96, 432, 432, 22);
+
+      if (id === 'morris') {
+        // Nine Men's Morris decorative concentric squares
+        ctx.strokeStyle = 'rgba(93, 64, 55, 0.35)'; ctx.lineWidth = 4;
+        ctx.strokeRect(112, 124, 376, 376);
+        ctx.strokeRect(202, 214, 196, 196);
+      } else if (id === 'six0') {
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.35)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(300, 118); ctx.lineTo(482, 300); ctx.lineTo(300, 482); ctx.lineTo(118, 300); ctx.closePath(); ctx.stroke();
+      }
+
       ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 6;
       for (const [a,b,c] of this.gmLines) {
         ctx.beginPath(); ctx.moveTo(this.gmNodes[a].x, this.gmNodes[a].y); ctx.lineTo(this.gmNodes[c].x, this.gmNodes[c].y); ctx.stroke();
@@ -1528,7 +1871,8 @@
         if (this.gmOwner[i] === 1) this.drawImg(ctx, 'checker_blue', n.x - 28, n.y - 28, 56, 56);
         else if (this.gmOwner[i] === 2) this.drawImg(ctx, 'checker_red', n.x - 28, n.y - 28, 56, 56);
         else {
-          ctx.fillStyle = '#3e2723'; ctx.beginPath(); ctx.arc(n.x, n.y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#5d4037'; ctx.beginPath(); ctx.arc(n.x, n.y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3; ctx.stroke();
         }
       });
     }
@@ -1715,18 +2059,43 @@
     aiShutBox() { this.clickShutBox(300, 480); }
     drawShutBox(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      for (let i = 0; i < 9; i++) {
-        const bx = 36 + i * 58;
-        ctx.fillStyle = this.sbTiles[i] ? '#1e293b' : '#f59e0b';
-        fillRoundRect(ctx, bx, 175, 52, 140, 10);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(this.sbTiles[i] ? '✓' : String(i + 1), bx + 26, 255);
+      const isDouble = this.subEngine === 'doubleshutter';
+      // Mahogany Box Frame + Green Baize Felt Tray
+      ctx.fillStyle = '#451a03'; fillRoundRect(ctx, 26, 98, 548, 344, 20);
+      ctx.fillStyle = '#065f46'; fillRoundRect(ctx, 42, 114, 516, 312, 14);
+
+      const startX = 50, step = 56, tileW = 50;
+      if (isDouble) {
+        // Back row (Red shutters) + Front row (Amber shutters)
+        for (let i = 0; i < 9; i++) {
+          const bx = startX + i * step;
+          ctx.fillStyle = '#b91c1c'; fillRoundRect(ctx, bx, 124, tileW, 74, 8);
+          ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.5; strokeRoundRect(ctx, bx, 124, tileW, 74, 8);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(String(i + 1), bx + tileW / 2, 169);
+
+          ctx.fillStyle = this.sbTiles[i] ? '#1e293b' : '#f59e0b';
+          fillRoundRect(ctx, bx, 210, tileW, 96, 8);
+          ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1.5; strokeRoundRect(ctx, bx, 210, tileW, 96, 8);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(this.sbTiles[i] ? '✓' : String(i + 1), bx + tileW / 2, 266);
+        }
+      } else {
+        for (let i = 0; i < 9; i++) {
+          const bx = startX + i * step;
+          ctx.fillStyle = this.sbTiles[i] ? '#1e293b' : '#f59e0b';
+          fillRoundRect(ctx, bx, 134, tileW, 136, 10);
+          ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2; strokeRoundRect(ctx, bx, 134, tileW, 136, 10);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(this.sbTiles[i] ? '✓' : String(i + 1), bx + tileW / 2, 212);
+        }
       }
-      this.drawImg(ctx, 'dice_' + this.sbD1, 225, 360, 64, 64);
-      this.drawImg(ctx, 'dice_' + this.sbD2, 310, 360, 64, 64);
-      ctx.fillStyle = '#10b981'; fillRoundRect(ctx, 160, 455, 280, 58, 14);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif';
-      ctx.fillText(`Đổ Tiếp (Còn cần lật: ${this.sbRem})`, 300, 490);
+      this.drawImg(ctx, 'dice_' + this.sbD1, 224, 342, 64, 64);
+      this.drawImg(ctx, 'dice_' + this.sbD2, 312, 342, 64, 64);
+      ctx.fillStyle = '#10b981'; fillRoundRect(ctx, 145, 466, 310, 58, 16);
+      ctx.strokeStyle = '#a7f3d0'; ctx.lineWidth = 2; strokeRoundRect(ctx, 145, 466, 310, 58, 16);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`🎲 Đổ Tiếp (Còn cần lật: ${this.sbRem})`, 300, 502);
     }
 
     initDoubleShutter() { this.initShutBox(); }
@@ -1791,18 +2160,27 @@
     aiBattleship() { this.clickBattleship(0, 0); }
     drawBattleship(ctx) {
       this.drawImg(ctx, 'bg_menu', 0, 76, 600, 564);
+      // Naval Radar Console Frame
+      ctx.fillStyle = '#0c192c'; fillRoundRect(ctx, 56, 88, 488, 472, 22);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; strokeRoundRect(ctx, 56, 88, 488, 472, 22);
       const pad = 95, cell = 82;
+      // Column & Row radar labels
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ['A', 'B', 'C', 'D', 'E'].forEach((ch, idx) => ctx.fillText(ch, pad + idx * cell + cell / 2, 112));
+      for (let r = 0; r < 5; r++) ctx.fillText(String(r + 1), 78, 120 + r * cell + cell / 2 + 5);
+
       const grid = (this.turn === 1 || this.mode === '1p') ? this.bsGrid1 : this.bsGrid2;
       for (let i = 0; i < 25; i++) {
         const r = Math.floor(i / 5), c = i % 5;
         const bx = pad + c * cell + 4, by = 120 + r * cell + 4;
-        ctx.fillStyle = grid[i] === 3 ? '#ef4444' : grid[i] === 2 ? '#1e293b' : '#0284c7';
+        ctx.fillStyle = grid[i] === 3 ? '#dc2626' : grid[i] === 2 ? '#1e293b' : '#0369a1';
         fillRoundRect(ctx, bx, by, cell - 8, cell - 8, 10);
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)'; ctx.lineWidth = 1.5;
+        strokeRoundRect(ctx, bx, by, cell - 8, cell - 8, 10);
         if (grid[i] === 3) this.drawImg(ctx, 'checker_red', bx + 14, by + 14, 46, 46);
         else if (grid[i] === 0 || grid[i] === 1) this.drawImg(ctx, 'dots', bx + 20, by + 20, 34, 34);
       }
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`Radar Hải Chiến — 🔵 Bắn trúng: ${this.bsHits[0]}/5  |  🔴 Bắn trúng: ${this.bsHits[1]}/5`, 300, 580);
+      this.drawFittedPill(ctx, `Radar Hải Chiến — 🔵 Trúng: ${this.bsHits[0]}/5  |  🔴 Trúng: ${this.bsHits[1]}/5`, 300, 574, 500, 42);
     }
 
     initMemoryGrid() {
@@ -1838,20 +2216,24 @@
       const pad = 85, cell = 108;
       for (let i = 0; i < 16; i++) {
         const r = Math.floor(i / 4), c = i % 4;
-        const bx = pad + c * cell + 8, by = 110 + r * cell + 6;
+        const bx = pad + c * cell + 8, by = 110 + r * cell + 6, cw = cell - 16, ch = cell - 12;
         const cd = this.mgCards[i];
+        // Clean rounded card frame for crisp visibility
+        ctx.fillStyle = cd.open || cd.done ? '#fffbeb' : '#581c87';
+        fillRoundRect(ctx, bx, by, cw, ch, 12);
+        ctx.strokeStyle = cd.done ? '#4ade80' : '#fbbf24'; ctx.lineWidth = 2.5;
+        strokeRoundRect(ctx, bx, by, cw, ch, 12);
         if (cd.open || cd.done) {
-          if (!this.drawImg(ctx, cd.key, bx, by, cell - 16, cell - 12)) {
+          if (!this.drawImg(ctx, cd.key, bx + 4, by + 4, cw - 8, ch - 8)) {
             this.drawImg(ctx, 'checker_blue', bx + 14, by + 14, 64, 64);
           }
         } else {
-          if (!this.drawImg(ctx, 'card_back', bx, by, cell - 16, cell - 12)) {
-            this.drawImg(ctx, 'icon', bx + 10, by + 10, 72, 72);
+          if (!this.drawImg(ctx, 'card_back', bx + 3, by + 3, cw - 6, ch - 6)) {
+            this.drawImg(ctx, 'icon', bx + 10, by + 10, cw - 20, ch - 20);
           }
         }
       }
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`Điểm Lật Cặp Bài — 🔵 ${this.mgScore[0]}  |  🔴 ${this.mgScore[1]}`, 300, 595);
+      this.drawFittedPill(ctx, `Điểm Lật Cặp Bài — 🔵 ${this.mgScore[0]}  |  🔴 ${this.mgScore[1]}`, 300, 574, 460, 42);
     }
 
     initColorDiceMemory() { this.initMemoryGrid(); }
@@ -1978,18 +2360,27 @@
     }
     drawArcadeReflex(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
+      const id = this.subEngine;
+      const isWater = (id === 'fishing' || id === 'bigcatch');
+      const isHippo = (id === 'hippo');
+      // Themed Arena Background
+      ctx.fillStyle = isWater ? '#0369a1' : isHippo ? '#1e3a8a' : '#15803d';
+      fillRoundRect(ctx, 64, 96, 472, 464, isHippo ? 160 : 24);
+      ctx.strokeStyle = isWater ? '#7dd3fc' : '#fbbf24'; ctx.lineWidth = 5;
+      strokeRoundRect(ctx, 64, 96, 472, 464, isHippo ? 160 : 24);
+
       const pad = 95, cell = 136;
       for (let i = 0; i < 9; i++) {
         const r = Math.floor(i / 3), c = i % 3;
-        const bx = pad + c * cell + 8, by = 115 + r * cell + 8;
-        ctx.fillStyle = i === this.arActiveIdx ? '#f59e0b' : 'rgba(15, 23, 42, 0.85)';
-        fillRoundRect(ctx, bx, by, cell - 16, cell - 16, 22);
+        const bx = pad + c * cell + 8, by = 115 + r * cell + 8, s = cell - 16;
+        ctx.fillStyle = i === this.arActiveIdx ? '#f59e0b' : (isWater ? '#0c4a6e' : '#3f2e21');
+        ctx.beginPath(); ctx.arc(bx + s / 2, by + s / 2, s / 2 - 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = i === this.arActiveIdx ? '#fef08a' : 'rgba(255,255,255,0.22)'; ctx.lineWidth = 3; ctx.stroke();
         if (i === this.arActiveIdx) {
-          this.drawImg(ctx, 'icon', bx + 16, by + 16, cell - 48, cell - 48);
+          this.drawImg(ctx, 'icon', bx + 14, by + 14, s - 28, s - 28);
         }
       }
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`⚡ Điểm Phản Xạ: 🔵 ${this.arScore[0]}/8  |  🔴 ${this.arScore[1]}/8`, 300, 585);
+      this.drawFittedPill(ctx, `⚡ Điểm Phản Xạ: 🔵 ${this.arScore[0]}/8  |  🔴 ${this.arScore[1]}/8`, 300, 574, 480, 42);
     }
 
     initToyTension() {
@@ -2009,24 +2400,36 @@
     aiToyTension() { this.clickToyTension(); }
     drawToyTension(ctx) {
       this.drawImg(ctx, 'bg_wood', 0, 76, 600, 564);
-      this.drawImg(ctx, 'shelf', 70, 420, 460, 55);
-      this.drawImg(ctx, 'icon', 170, 150, 260, 260);
-      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 145, 500, 310, 64, 16);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`Nhấn Tương Tác (Đã nhấn: ${this.ttCount} lần)`, 300, 538);
+      // Warm spotlight + wooden shelf
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.14)';
+      ctx.beginPath(); ctx.arc(300, 270, 175, 0, Math.PI * 2); ctx.fill();
+      this.drawImg(ctx, 'shelf', 65, 392, 470, 58);
+      this.drawImg(ctx, 'icon', 165, 130, 270, 270);
+
+      // Visual Tension Gauge Bar
+      const ratio = Math.min(1, this.ttCount / Math.max(1, this.ttLimit));
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.78)'; fillRoundRect(ctx, 110, 452, 380, 22, 11);
+      ctx.fillStyle = ratio > 0.7 ? '#ef4444' : ratio > 0.4 ? '#f59e0b' : '#22c55e';
+      if (ratio > 0) fillRoundRect(ctx, 112, 454, Math.max(18, Math.round(376 * ratio)), 18, 9);
+
+      ctx.fillStyle = '#2563eb'; fillRoundRect(ctx, 130, 492, 340, 66, 18);
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3; strokeRoundRect(ctx, 130, 492, 340, 66, 18);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 19px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`👆 Nhấn Tương Tác (${this.ttCount} lần)`, 300, 532);
     }
 
     // =========================================================================
-    // MAIN RENDER LOOP (100% Portrait Mobile 720x1280 & Legacy 600x640 Support)
+    // MAIN RENDER LOOP (True Aspect-Ratio Mobile Portrait & Legacy 600x640)
     // =========================================================================
     loop() {
       if (!this.running) return;
+      this.syncCanvasSize();
       const ctx = this.ctx;
       const W = this.canvas.width, H = this.canvas.height;
       const tf = this.getBoardTransform();
       const id = this.subEngine;
 
-      // 1. Full-Screen Original Mobile Background (720x1280)
+      // 1. Full-Screen Original Mobile Background (zero stretching / zero black void)
       let bgKey = 'bg_wood';
       if (id === 'crocodile') bgKey = 'bg_croc';
       else if (id === 'pirate') bgKey = 'bg_pirate';
@@ -2035,41 +2438,44 @@
       else if (id === 'domino') bgKey = 'dom_board';
 
       if (!this.drawImg(ctx, bgKey, 0, 0, W, H)) {
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, '#3e2211');
-        grad.addColorStop(1, '#1e1008');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        if (!this.drawImg(ctx, 'bg_wood', 0, 0, W, H)) {
+          const grad = ctx.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, '#5c3317');
+          grad.addColorStop(1, '#2b160a');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+        }
       }
 
       if (tf.portrait) {
-        // 2. Top Player 2 / Bot AI Mobile HUD Banner (y = 115 .. 205)
+        // 2. Top Player 2 / Bot AI Mobile HUD Banner
+        const ty = tf.topHudY;
         const p2Active = !this.gameOver && this.turn === 2;
-        ctx.fillStyle = p2Active ? 'rgba(185, 28, 28, 0.90)' : 'rgba(30, 18, 10, 0.82)';
-        fillRoundRect(ctx, 28, 114, W - 56, 86, 22);
+        ctx.fillStyle = p2Active ? 'rgba(185, 28, 28, 0.90)' : 'rgba(30, 18, 10, 0.84)';
+        fillRoundRect(ctx, 28, ty, W - 56, 84, 22);
         ctx.strokeStyle = p2Active ? '#fbbf24' : 'rgba(255, 215, 150, 0.35)';
         ctx.lineWidth = p2Active ? 4 : 2;
-        strokeRoundRect(ctx, 28, 114, W - 56, 86, 22);
+        strokeRoundRect(ctx, 28, ty, W - 56, 84, 22);
 
-        this.drawImg(ctx, 'checker_red', 44, 125, 64, 64);
+        this.drawImg(ctx, 'checker_red', 44, ty + 10, 64, 64);
         ctx.fillStyle = '#fff';
         ctx.font = '900 22px sans-serif';
         ctx.textAlign = 'left';
         const p2Label = this.mode === '1p' ? 'VS COMPUTER (BOT AI)' : 'PLAYER 2 (ĐỎ)';
-        ctx.fillText(p2Label, 124, 152);
+        ctx.fillText(p2Label, 124, ty + 38);
         ctx.fillStyle = p2Active ? '#fde047' : '#cbd5e1';
         ctx.font = 'bold 16px sans-serif';
-        ctx.fillText(p2Active ? '▶ ĐANG ĐẾN LƯỢT ĐỐI THỦ...' : 'Chờ lượt đấu', 124, 180);
+        ctx.fillText(p2Active ? '▶ ĐANG ĐẾN LƯỢT ĐỐI THỦ...' : 'Chờ lượt đấu', 124, ty + 64);
 
         if (p2Active) {
-          this.drawImg(ctx, 'arrow_red', W - 185, 133, 46, 46);
+          this.drawImg(ctx, 'arrow_red', W - 185, ty + 19, 46, 46);
         }
         ctx.fillStyle = 'rgba(0,0,0,0.45)';
-        fillRoundRect(ctx, W - 125, 127, 82, 60, 16);
+        fillRoundRect(ctx, W - 125, ty + 12, 82, 60, 16);
         ctx.fillStyle = '#fde047';
         ctx.font = '900 30px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(this.scores[1]), W - 84, 168);
+        ctx.fillText(String(this.scores[1]), W - 84, ty + 53);
       }
 
       // 3. Interactive Game Board (Scaled 1.2x to fill 720px Mobile Portrait Width seamlessly)
@@ -2113,45 +2519,53 @@
       ctx.restore();
 
       if (tf.portrait) {
-        // 4. Bottom Player 1 (You) Mobile HUD Banner (y = 1004 .. 1090)
+        // 4. Bottom Player 1 (You) Mobile HUD Banner
+        const by = tf.bottomHudY;
         const p1Active = !this.gameOver && this.turn === 1;
-        ctx.fillStyle = p1Active ? 'rgba(29, 78, 216, 0.92)' : 'rgba(30, 18, 10, 0.82)';
-        fillRoundRect(ctx, 28, 1004, W - 56, 86, 22);
+        ctx.fillStyle = p1Active ? 'rgba(29, 78, 216, 0.92)' : 'rgba(30, 18, 10, 0.84)';
+        fillRoundRect(ctx, 28, by, W - 56, 84, 22);
         ctx.strokeStyle = p1Active ? '#fde047' : 'rgba(255, 215, 150, 0.35)';
         ctx.lineWidth = p1Active ? 4 : 2;
-        strokeRoundRect(ctx, 28, 1004, W - 56, 86, 22);
+        strokeRoundRect(ctx, 28, by, W - 56, 84, 22);
 
-        this.drawImg(ctx, 'checker_blue', 44, 1015, 64, 64);
+        this.drawImg(ctx, 'checker_blue', 44, by + 10, 64, 64);
         ctx.fillStyle = '#fff';
         ctx.font = '900 22px sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText('PLAYER 1 (BẠN - XANH)', 124, 1042);
+        ctx.fillText('PLAYER 1 (BẠN - XANH)', 124, by + 38);
         ctx.fillStyle = p1Active ? '#fde047' : '#cbd5e1';
         ctx.font = 'bold 16px sans-serif';
-        ctx.fillText(p1Active ? '▶ LƯỢT CỦA BẠN — CHẠM BÀN CỜ!' : 'Chờ đối thủ đi...', 124, 1070);
+        ctx.fillText(p1Active ? '▶ LƯỢT CỦA BẠN — CHẠM BÀN CỜ!' : 'Chờ đối thủ đi...', 124, by + 64);
 
         if (p1Active) {
-          this.drawImg(ctx, 'arrow_yel', W - 185, 1023, 46, 46);
+          this.drawImg(ctx, 'arrow_yel', W - 185, by + 19, 46, 46);
         }
         ctx.fillStyle = 'rgba(0,0,0,0.45)';
-        fillRoundRect(ctx, W - 125, 1017, 82, 60, 16);
+        fillRoundRect(ctx, W - 125, by + 12, 82, 60, 16);
         ctx.fillStyle = '#fde047';
         ctx.font = '900 30px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(String(this.scores[0]), W - 84, 1058);
+        ctx.fillText(String(this.scores[0]), W - 84, by + 53);
 
         // 5. Bottom Original Ribbon Banner (popup_title2.png) + 3D Game Icon
-        this.drawImg(ctx, 'popup_title2', 50, 1112, W - 100, 105);
-        this.drawImg(ctx, 'icon', 84, 1120, 68, 68);
+        const ry = tf.ribbonY;
+        this.drawImg(ctx, 'popup_title2', 42, ry, W - 84, 102);
+        this.drawImg(ctx, 'icon', 76, ry + 12, 64, 64);
         ctx.fillStyle = '#fff';
-        ctx.font = '900 22px sans-serif';
         ctx.textAlign = 'center';
         ctx.shadowColor = 'rgba(0,0,0,0.65)';
         ctx.shadowBlur = 4;
-        ctx.fillText(`${(this.game.title_vi || this.game.title_en || '').toUpperCase()}`, W / 2 + 24, 1158);
+        const titleTxt = `${(this.game.title_vi || this.game.title_en || '').toUpperCase()}`;
+        let tfs = 22;
+        ctx.font = `900 ${tfs}px sans-serif`;
+        while (tfs > 14 && ctx.measureText(titleTxt).width > W - 240) {
+          tfs -= 1;
+          ctx.font = `900 ${tfs}px sans-serif`;
+        }
+        ctx.fillText(titleTxt, W / 2 + 26, ry + 45);
         ctx.font = 'bold 15px sans-serif';
         ctx.fillStyle = '#fef08a';
-        ctx.fillText(`${this.game.title_en || ''} • ${this.mode === '1p' ? 'VS COMPUTER' : 'MULTI PLAYER'}`, W / 2 + 24, 1184);
+        ctx.fillText(`${this.game.title_en || ''} • ${this.mode === '1p' ? 'VS COMPUTER' : 'MULTI PLAYER'}`, W / 2 + 26, ry + 72);
         ctx.shadowBlur = 0;
       } else {
         // Legacy 600x640 Header Bar
