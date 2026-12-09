@@ -219,10 +219,11 @@
         this.loadImage('barrel1', 'sprites/pirate/barrel1.png');
         this.loadImage('barrel2', 'sprites/pirate/barrel2.png');
         this.loadImage('pirate_char', 'sprites/pirate/pirate1b.png');
-        this.loadImage('slot_1', 'sprites/pirate/slot_1.png');
-        this.loadImage('sword_blue', 'sprites/pirate/sword_blue_sword_blue1.png');
-        this.loadImage('sword_red', 'sprites/pirate/sword_red_sword_red1.png');
-        this.loadImage('sword_cyan', 'sprites/pirate/sword_cyan_sword_cyan1.png');
+        for (let k = 1; k <= 6; k++) {
+          this.loadImage('slot_' + k, 'sprites/pirate/slot_' + k + '.png');
+          this.loadImage('sword_blue_' + k, 'sprites/pirate/sword_blue_sword_blue' + k + '.png');
+          this.loadImage('sword_red_' + k, 'sprites/pirate/sword_red_sword_red' + k + '.png');
+        }
       } else if (id === 'tiktaktoe' || id === 'tapatan') {
         this.loadImage('ttt3', 'sprites/tiktaktoe/tttboard3.png');
         this.loadImage('ttt5', 'sprites/tiktaktoe/tttboard5.png');
@@ -612,29 +613,41 @@
     }
 
     // =========================================================================
-    // 01. CROCODILE DENTIST (Real Jaw, 13 Teeth Arc, Upper Jaw Slam & Audio)
+    // 01. CROCODILE DENTIST (Exact 10-Tooth Coordinates from CrocodileScreen.java)
     // =========================================================================
     initCrocodile() {
-      const arc = [
-        { x: 145, y: 405 }, { x: 162, y: 442 }, { x: 185, y: 472 },
-        { x: 215, y: 494 }, { x: 248, y: 508 }, { x: 282, y: 515 },
-        { x: 300, y: 517 },
-        { x: 318, y: 515 }, { x: 352, y: 508 }, { x: 385, y: 494 },
-        { x: 415, y: 472 }, { x: 438, y: 442 }, { x: 455, y: 405 }
+      // Exact LibGDX Y-up tooth positions inside 777x738 hamduoi group (CrocodileScreen.E)
+      const origE = [
+        [273, 175], [386, 174], [168, 191], [494, 190], [77, 250],
+        [584, 250], [88, 360], [563, 361], [116, 465], [535, 459]
       ];
-      this.crocTeeth = arc.map((pt, i) => ({ x: pt.x, y: pt.y, pressed: false, idx: i }));
+      this.crocScale = 0.405;
+      this.crocGx = 300 - (777 * this.crocScale) / 2;
+      this.crocGy = 272;
+      this.crocTeeth = origE.map(([tx, ty], i) => {
+        const lx = tx;
+        const ly = 738 - ty - 137;
+        return {
+          idx: i,
+          lx,
+          ly,
+          x: this.crocGx + (lx + 59.5) * this.crocScale,
+          y: this.crocGy + (ly + 68.5) * this.crocScale,
+          pressed: false
+        };
+      });
       this.crocSore = Math.floor(Math.random() * this.crocTeeth.length);
       this.crocBitten = false;
     }
     clickCrocodile(x, y) {
-      let best = -1, bestD = 48;
+      let best = -1, bestD = 42;
       this.crocTeeth.forEach((t, i) => {
         if (!t.pressed) {
           const d = Math.hypot(x - t.x, y - t.y);
           if (d < bestD) { bestD = d; best = i; }
         }
       });
-      if (best < 0 && y > 350 && y < 560) {
+      if (best < 0 && y > 310 && y < 565) {
         const unpressed = this.crocTeeth.filter(t => !t.pressed);
         if (unpressed.length) best = unpressed[0].idx;
       }
@@ -661,60 +674,82 @@
     }
     drawCrocodile(ctx) {
       this.drawImg(ctx, 'bg_croc', 0, 76, 600, 564);
-      this.drawImg(ctx, 'croc_chan', 100, 320, 400, 260);
-      this.drawImg(ctx, 'croc_hamduoi', 110, 310, 380, 250);
+      const S = this.crocScale, gx = this.crocGx, gy = this.crocGy;
 
-      for (const t of this.crocTeeth) {
-        if (t.pressed && !this.crocBitten) {
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
-          ctx.beginPath(); ctx.arc(t.x, t.y + 8, 14, 0, Math.PI * 2); ctx.fill();
-        } else if (!t.pressed) {
-          const drawn = this.drawImg(ctx, t.idx % 2 === 0 ? 'croc_rang1' : 'croc_rang2', t.x - 22, t.y - 24, 44, 48);
-          if (!drawn) {
-            ctx.fillStyle = '#fff';
-            ctx.beginPath(); ctx.arc(t.x, t.y, 18, 0, Math.PI * 2); ctx.fill();
-          }
+      // Exact Z-order from CrocodileScreen.O0() & X0():
+      // 1. Open upper jaw goes BEHIND chan & hamduoi
+      if (!this.crocBitten) {
+        this.drawImg(ctx, 'croc_open', gx + (-9.5) * S, gy + (-481) * S, 796 * S, 769 * S);
+      }
+
+      // 2. Paws (chan.png 994x206 at centerX=388.5, bottomY=369 -> yTop=163)
+      this.drawImg(ctx, 'croc_chan', gx + (-108.5) * S, gy + 163 * S, 994 * S, 206 * S);
+
+      // 3. Lower jaw (hamduoi.png 777x738 at 0,0)
+      this.drawImg(ctx, 'croc_hamduoi', gx, gy, 777 * S, 738 * S);
+
+      // 4. 10 Teeth drawn back-to-front (idx 9 -> 0): rang1 = up, rang2 = pressed down!
+      for (let i = this.crocTeeth.length - 1; i >= 0; i--) {
+        const t = this.crocTeeth[i];
+        const key = t.pressed ? 'croc_rang2' : 'croc_rang1';
+        const drawn = this.drawImg(ctx, key, gx + t.lx * S, gy + t.ly * S, 119 * S, 137 * S);
+        if (!drawn) {
+          ctx.fillStyle = t.pressed ? '#94a3b8' : '#fff';
+          ctx.beginPath(); ctx.arc(t.x, t.y, t.pressed ? 10 : 16, 0, Math.PI * 2); ctx.fill();
         }
       }
 
+      // 5. Closed upper jaw goes IN FRONT when bitten
       if (this.crocBitten) {
-        this.drawImg(ctx, 'croc_closed', 95, 130, 410, 380);
-      } else {
-        this.drawImg(ctx, 'croc_open', 105, 88, 390, 330);
+        this.drawImg(ctx, 'croc_closed', gx + (-27.5) * S, gy + (-218) * S, 832 * S, 856 * S);
       }
 
       const rem = this.crocTeeth.filter(t => !t.pressed).length;
-      this.drawFittedPill(ctx, `🦷 Nhấn răng cá sấu (Còn ${rem}/13 răng chưa khám)`, 300, 578, 520, 44);
+      this.drawFittedPill(ctx, `🦷 Nhấn răng cá sấu (Còn ${rem}/10 răng chưa khám)`, 300, 578, 520, 44);
     }
 
     // =========================================================================
-    // 02. POP-UP PIRATE (Real Barrel, 12 Slots, Coloured Swords & Pop-Up Launch)
+    // 02. POP-UP PIRATE (Exact 12-Slot Barrel Coordinates from PirateScreen.java)
     // =========================================================================
     initPirate() {
-      this.pirateSlots = [];
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 4; c++) {
-          this.pirateSlots.push({
-            idx: r * 4 + c,
-            x: 195 + c * 70,
-            y: 350 + r * 58,
-            used: 0
-          });
-        }
-      }
+      // Exact LibGDX Y-up slot table (PirateScreen.P): [slotId, flipX, x, y, knifeX, knifeY]
+      const slotDims = {
+        1: [84, 175], 2: [75, 183], 3: [108, 174],
+        4: [84, 167], 5: [79, 187], 6: [92, 160]
+      };
+      const origP = [
+        [1, 0, 152, 765, -95, -8],  [2, 0, 137, 486, -100, -10], [3, 0, 183, 193, -113, -5],
+        [4, 0, 355, 739, -96, -3],  [5, 0, 343, 451, -93, -13],  [6, 0, 364, 166, -102, -15],
+        [1, 1, 785, 765, -95, 0],   [2, 1, 800, 485, -101, -12], [3, 1, 762, 194, -108, -12],
+        [4, 1, 582, 737, -98, -14], [5, 1, 595, 452, -94, -17],  [6, 1, 573, 164, -105, -11]
+      ];
+      this.pirateScale = 0.37;
+      this.pirateGx = 300 - (1023 * this.pirateScale) / 2;
+      this.pirateGy = 176;
+      this.pirateSlots = origP.map(([sid, flip, sx, sy, kx, ky], idx) => {
+        const [sw, sh] = slotDims[sid];
+        const lx = sx;
+        const ly = 1065 - sy - sh;
+        return {
+          idx, sid, flip: flip === 1,
+          lx, ly, sw, sh, kx, ky, sy,
+          x: this.pirateGx + (lx + sw / 2) * this.pirateScale,
+          y: this.pirateGy + (ly + sh / 2) * this.pirateScale,
+          used: 0
+        };
+      });
       this.pirateTrap = Math.floor(Math.random() * 12);
       this.piratePopped = false;
-      this.pirateY = 175;
     }
     clickPirate(x, y) {
-      let best = -1, bestD = 52;
+      let best = -1, bestD = 48;
       this.pirateSlots.forEach((s, i) => {
         if (!s.used) {
           const d = Math.hypot(x - s.x, y - s.y);
           if (d < bestD) { bestD = d; best = i; }
         }
       });
-      if (best < 0 && y > 260 && y < 560) {
+      if (best < 0 && y > 180 && y < 565) {
         const avail = this.pirateSlots.filter(s => !s.used);
         if (avail.length) best = avail[0].idx;
       }
@@ -726,7 +761,6 @@
       s.used = this.turn;
       if (idx === this.pirateTrap) {
         this.piratePopped = true;
-        this.pirateY = 75;
         this.sfx.piratePop();
         this.endMatch(this.turn === 1 ? 2 : 1);
         return;
@@ -742,19 +776,57 @@
     }
     drawPirate(ctx) {
       this.drawImg(ctx, 'bg_pirate', 0, 76, 600, 564);
-      this.drawImg(ctx, 'barrel2', 145, 260, 310, 290);
-      this.drawImg(ctx, 'pirate_char', 200, this.piratePopped ? 75 : 165, 200, 240);
-      this.drawImg(ctx, 'barrel1', 145, 270, 310, 290);
+      const S = this.pirateScale, gx = this.pirateGx, gy = this.pirateGy;
 
+      // 1. Barrel back rim (1023x1101 at y=-30)
+      this.drawImg(ctx, 'barrel2', gx, gy + (-30) * S, 1023 * S, 1101 * S);
+      // 2. Pirate character (501x637) peeking from barrel or launched on trap
+      const pirateLy = this.piratePopped ? -430 : -215;
+      this.drawImg(ctx, 'pirate_char', gx + 261 * S, gy + pirateLy * S, 501 * S, 637 * S);
+      // 3. Barrel front body (1023x1065 at 0,0)
+      this.drawImg(ctx, 'barrel1', gx, gy, 1023 * S, 1065 * S);
+
+      // 4. Exact 12 perspective slots & swords (mirrored cleanly on right half)
+      const swordDims = {
+        1: [244, 203], 2: [234, 174], 3: [225, 176],
+        4: [174, 199], 5: [178, 195], 6: [172, 187]
+      };
       for (const s of this.pirateSlots) {
-        this.drawImg(ctx, 'slot_1', s.x - 18, s.y - 8, 36, 16);
         if (s.used) {
-          const swKey = s.used === 1 ? 'sword_blue' : 'sword_red';
-          this.drawImg(ctx, swKey, s.x - 58, s.y - 22, 68, 42);
+          const swKey = (s.used === 1 ? 'sword_blue_' : 'sword_red_') + s.sid;
+          const [kw, kh] = swordDims[s.sid];
+          const kImg = this.images[swKey];
+          if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+            const drawW = kw * S, drawH = kh * S;
+            const syCanvas = gy + (1065 - (s.sy + s.ky) - kh) * S;
+            ctx.save();
+            if (s.flip) {
+              const sxRight = gx + (s.lx + s.sw - s.kx) * S;
+              ctx.translate(sxRight, syCanvas);
+              ctx.scale(-1, 1);
+              ctx.drawImage(kImg, 0, 0, drawW, drawH);
+            } else {
+              const sxLeft = gx + (s.lx + s.kx) * S;
+              ctx.drawImage(kImg, sxLeft, syCanvas, drawW, drawH);
+            }
+            ctx.restore();
+          }
         } else {
-          ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(s.x - 18, s.y - 9, 36, 18);
+          const sImg = this.images['slot_' + s.sid];
+          if (sImg && sImg.complete && sImg.naturalWidth > 0) {
+            const drawX = gx + s.lx * S, drawY = gy + s.ly * S;
+            const drawW = s.sw * S, drawH = s.sh * S;
+            ctx.save();
+            ctx.globalAlpha = 0.72;
+            if (s.flip) {
+              ctx.translate(drawX + drawW, drawY);
+              ctx.scale(-1, 1);
+              ctx.drawImage(sImg, 0, 0, drawW, drawH);
+            } else {
+              ctx.drawImage(sImg, drawX, drawY, drawW, drawH);
+            }
+            ctx.restore();
+          }
         }
       }
 
