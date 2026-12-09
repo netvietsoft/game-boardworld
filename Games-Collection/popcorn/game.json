@@ -1,0 +1,21 @@
+{
+    "id":  "popcorn",
+    "num":  "36",
+    "number":  "36",
+    "title_vi":  "Hộp Bắp Rang Nổ",
+    "title_en":  "Popcorn Pop",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "PopCornScreen",
+    "screen_class":  "PopCornScreen",
+    "pkg":  "popcorn",
+    "java_packages":  [
+                          "popcorn"
+                      ],
+    "ai":  "Timed Catch \u0026 Bomb Avoidance AI",
+    "ai_algorithm":  "Timed Catch \u0026 Bomb Avoidance AI",
+    "rules":  "Thu thập những hạt bắp rang vàng ươm bắn ra từ hộp và né những hạt bắp cháy nổ!",
+    "rules_vi":  "Thu thập những hạt bắp rang vàng ươm bắn ra từ hộp và né những hạt bắp cháy nổ!",
+    "icon":  "assets/icon.png"
+}

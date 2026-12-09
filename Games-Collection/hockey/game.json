@@ -1,0 +1,21 @@
+{
+    "id":  "hockey",
+    "num":  "11",
+    "number":  "11",
+    "title_vi":  "Khúc Côn Cầu Trên Bàn",
+    "title_en":  "Air Hockey",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "HockeyScreen",
+    "screen_class":  "HockeyScreen",
+    "pkg":  "hockey",
+    "java_packages":  [
+                          "hockey"
+                      ],
+    "ai":  "Box2D Predictive Puck Interception \u0026 Velocity Strike",
+    "ai_algorithm":  "Box2D Predictive Puck Interception \u0026 Velocity Strike",
+    "rules":  "Điều khiển tay cầm đánh đĩa puck trượt trên mặt bàn băng vào khung thành đối phương. Ai ghi đủ 5 bàn trước sẽ thắng!",
+    "rules_vi":  "Điều khiển tay cầm đánh đĩa puck trượt trên mặt bàn băng vào khung thành đối phương. Ai ghi đủ 5 bàn trước sẽ thắng!",
+    "icon":  "assets/icon.png"
+}

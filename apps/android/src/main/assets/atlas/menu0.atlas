@@ -1,0 +1,1031 @@
+
+menu0.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+menu_icons_icon_pirate
+  rotate: false
+  xy: 1650, 416
+  size: 392, 496
+  orig: 392, 496
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_shakebite
+  rotate: false
+  xy: 1700, 1212
+  size: 335, 348
+  orig: 335, 348
+  offset: 0, 0
+  index: -1
+menu_noads
+  rotate: false
+  xy: 934, 914
+  size: 764, 646
+  orig: 764, 646
+  offset: 0, 0
+  index: -1
+menu_scroll_down
+  rotate: false
+  xy: 1948, 17
+  size: 95, 77
+  orig: 95, 77
+  offset: 0, 0
+  index: -1
+menu_shelf
+  rotate: false
+  xy: 934, 1862
+  size: 1080, 185
+  orig: 1080, 185
+  offset: 0, 0
+  index: -1
+new0_arrow
+  rotate: false
+  xy: 1970, 167
+  size: 59, 170
+  orig: 59, 170
+  offset: 0, 0
+  index: -1
+new0_arrow_red
+  rotate: false
+  xy: 1395, 814
+  size: 107, 98
+  orig: 107, 98
+  offset: 0, 0
+  index: -1
+new0_arrow_yel
+  rotate: false
+  xy: 1286, 813
+  size: 107, 99
+  orig: 107, 99
+  offset: 0, 0
+  index: -1
+new0_checker_black
+  rotate: false
+  xy: 1504, 816
+  size: 87, 96
+  orig: 87, 96
+  offset: 0, 0
+  index: -1
+new0_checker_white
+  rotate: false
+  xy: 1780, 1
+  size: 86, 93
+  orig: 86, 93
+  offset: 0, 0
+  index: -1
+new0_circle
+  rotate: false
+  xy: 1650, 96
+  size: 318, 318
+  orig: 318, 318
+  offset: 0, 0
+  index: -1
+new0_dots
+  rotate: false
+  xy: 2016, 1715
+  size: 31, 332
+  orig: 31, 332
+  offset: 0, 0
+  index: -1
+new_icon
+  rotate: false
+  xy: 934, 794
+  size: 126, 118
+  orig: 126, 118
+  offset: 0, 0
+  index: -1
+popup_small
+  rotate: false
+  xy: 856, 94
+  size: 792, 695
+  orig: 792, 695
+  offset: 0, 0
+  index: -1
+ui_popup_small
+  rotate: false
+  xy: 856, 94
+  size: 792, 695
+  orig: 792, 695
+  offset: 0, 0
+  index: -1
+ui_btn_btn_blue1
+  rotate: false
+  xy: 1700, 1043
+  size: 332, 167
+  orig: 332, 167
+  offset: 0, 0
+  index: -1
+ui_btn_btn_red2
+  rotate: false
+  xy: 1875, 1568
+  size: 144, 145
+  orig: 144, 145
+  offset: 0, 0
+  index: -1
+ui_croc_number
+  rotate: false
+  xy: 1700, 914
+  size: 110, 127
+  orig: 110, 127
+  offset: 0, 0
+  index: -1
+ui_dl_bar
+  rotate: false
+  xy: 1197, 10
+  size: 581, 82
+  orig: 581, 82
+  offset: 0, 0
+  index: -1
+ui_popup_gameover
+  rotate: false
+  xy: 1, 41
+  size: 853, 748
+  orig: 853, 748
+  offset: 0, 0
+  index: -1
+ui_popup_htp
+  rotate: false
+  xy: 1, 791
+  size: 931, 1256
+  orig: 931, 1256
+  offset: 0, 0
+  index: -1
+ui_popup_title
+  rotate: false
+  xy: 934, 1562
+  size: 939, 298
+  orig: 939, 298
+  offset: 0, 0
+  index: -1
+ui_ui_check
+  rotate: false
+  xy: 1812, 923
+  size: 129, 118
+  orig: 129, 118
+  offset: 0, 0
+  index: -1
+ui_ui_home
+  rotate: false
+  xy: 1028, 6
+  size: 86, 86
+  orig: 86, 86
+  offset: 0, 0
+  index: -1
+ui_ui_htp
+  rotate: false
+  xy: 1062, 800
+  size: 112, 112
+  orig: 112, 112
+  offset: 0, 0
+  index: -1
+ui_ui_language
+  rotate: false
+  xy: 1868, 12
+  size: 78, 82
+  orig: 78, 82
+  offset: 0, 0
+  index: -1
+ui_ui_paused
+  rotate: false
+  xy: 1970, 339
+  size: 66, 75
+  orig: 66, 75
+  offset: 0, 0
+  index: -1
+ui_ui_quit
+  rotate: false
+  xy: 1116, 9
+  size: 79, 83
+  orig: 79, 83
+  offset: 0, 0
+  index: -1
+ui_ui_rate
+  rotate: false
+  xy: 942, 5
+  size: 84, 87
+  orig: 84, 87
+  offset: 0, 0
+  index: -1
+ui_ui_rating
+  rotate: false
+  xy: 1176, 805
+  size: 108, 107
+  orig: 108, 107
+  offset: 0, 0
+  index: -1
+ui_ui_replay
+  rotate: false
+  xy: 1943, 929
+  size: 93, 112
+  orig: 93, 112
+  offset: 0, 0
+  index: -1
+ui_ui_settings
+  rotate: false
+  xy: 856, 4
+  size: 84, 88
+  orig: 84, 88
+  offset: 0, 0
+  index: -1
+ui_ui_start
+  rotate: false
+  xy: 1875, 1716
+  size: 123, 144
+  orig: 123, 144
+  offset: 0, 0
+  index: -1
+
+menu0-2.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+bar_croc_1
+  rotate: false
+  xy: 1387, 1892
+  size: 581, 150
+  orig: 581, 150
+  offset: 0, 0
+  index: -1
+bar_croc_2
+  rotate: false
+  xy: 696, 1448
+  size: 553, 60
+  orig: 553, 60
+  offset: 0, 0
+  index: -1
+iconGame_icon10
+  rotate: false
+  xy: 565, 1190
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+iconGame_icon3
+  rotate: false
+  xy: 566, 1450
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+iconGame_icon4
+  rotate: false
+  xy: 565, 1320
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+iconGame_icon7
+  rotate: false
+  xy: 1251, 1380
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+menu_flag_lang_eng
+  rotate: false
+  xy: 532, 410
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_fran
+  rotate: false
+  xy: 730, 410
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_ger
+  rotate: false
+  xy: 928, 410
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_india
+  rotate: false
+  xy: 1126, 410
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_icons_icon_anquan
+  rotate: false
+  xy: 1, 1091
+  size: 562, 393
+  orig: 562, 393
+  offset: 0, 0
+  index: -1
+menu_icons_icon_backgammon
+  rotate: false
+  xy: 695, 1031
+  size: 550, 359
+  orig: 550, 359
+  offset: 0, 0
+  index: -1
+menu_icons_icon_battleship
+  rotate: false
+  xy: 1526, 253
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_icon_carrom
+  rotate: false
+  xy: 1387, 1498
+  size: 564, 392
+  orig: 564, 392
+  offset: 0, 0
+  index: -1
+menu_icons_icon_checker
+  rotate: false
+  xy: 1120, 6
+  size: 398, 402
+  orig: 398, 402
+  offset: 0, 0
+  index: -1
+menu_icons_icon_connect4
+  rotate: false
+  xy: 663, 608
+  size: 511, 421
+  orig: 511, 421
+  offset: 0, 0
+  index: -1
+menu_icons_icon_horserace
+  rotate: false
+  xy: 1, 1486
+  size: 563, 382
+  orig: 563, 382
+  offset: 0, 0
+  index: -1
+menu_icons_icon_pengoloo
+  rotate: false
+  xy: 1, 775
+  size: 541, 314
+  orig: 541, 314
+  offset: 0, 0
+  index: -1
+menu_icons_icon_plinko
+  rotate: false
+  xy: 406, 3
+  size: 285, 405
+  orig: 285, 405
+  offset: 0, 0
+  index: -1
+menu_icons_icon_popit
+  rotate: false
+  xy: 1, 410
+  size: 529, 363
+  orig: 529, 363
+  offset: 0, 0
+  index: -1
+menu_icons_icon_tiktaktoe
+  rotate: false
+  xy: 1, 1
+  size: 403, 407
+  orig: 403, 407
+  offset: 0, 0
+  index: -1
+menu_icons_icon_woodenmemory
+  rotate: false
+  xy: 1520, 620
+  size: 525, 434
+  orig: 525, 434
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_hippo
+  rotate: false
+  xy: 693, 6
+  size: 425, 402
+  orig: 425, 402
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_shuffleboard
+  rotate: false
+  xy: 1520, 1056
+  size: 525, 440
+  orig: 525, 440
+  offset: 0, 0
+  index: -1
+menu_ui_moregames
+  rotate: false
+  xy: 566, 1725
+  size: 142, 143
+  orig: 142, 143
+  offset: 0, 0
+  index: -1
+menu_ui_noads
+  rotate: false
+  xy: 566, 1580
+  size: 142, 143
+  orig: 142, 143
+  offset: 0, 0
+  index: -1
+new0_glow1
+  rotate: false
+  xy: 1324, 411
+  size: 200, 207
+  orig: 200, 207
+  offset: 0, 0
+  index: -1
+new0_glowx
+  rotate: false
+  xy: 1520, 36
+  size: 215, 215
+  orig: 215, 215
+  offset: 0, 0
+  index: -1
+tut_slct_player
+  rotate: false
+  xy: 757, 1510
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+ui_btn_btn_green1
+  rotate: false
+  xy: 1176, 862
+  size: 332, 167
+  orig: 332, 167
+  offset: 0, 0
+  index: -1
+ui_btn_btn_oran1
+  rotate: false
+  xy: 1176, 693
+  size: 332, 167
+  orig: 332, 167
+  offset: 0, 0
+  index: -1
+ui_dl_bar_2
+  rotate: false
+  xy: 695, 1392
+  size: 553, 54
+  orig: 553, 54
+  offset: 0, 0
+  index: -1
+ui_popup_title2
+  rotate: false
+  xy: 1, 1870
+  size: 754, 172
+  orig: 754, 172
+  offset: 0, 0
+  index: -1
+ui_ui_download
+  rotate: false
+  xy: 565, 1060
+  size: 125, 128
+  orig: 125, 128
+  offset: 0, 0
+  index: -1
+ui_ui_dropmenu
+  rotate: false
+  xy: 544, 608
+  size: 117, 450
+  orig: 117, 450
+  offset: 0, 0
+  index: -1
+ui_ui_sidescroll
+  rotate: false
+  xy: 1381, 1353
+  size: 98, 143
+  orig: 98, 143
+  offset: 0, 0
+  index: -1
+ui_ui_sound_off
+  rotate: false
+  xy: 1953, 1815
+  size: 93, 75
+  orig: 93, 75
+  offset: 0, 0
+  index: -1
+ui_ui_sound_on
+  rotate: false
+  xy: 1953, 1738
+  size: 91, 75
+  orig: 91, 75
+  offset: 0, 0
+  index: -1
+xingau_dice_1
+  rotate: false
+  xy: 1737, 48
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_2
+  rotate: false
+  xy: 1247, 1148
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+
+menu0-3.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+btn_com
+  rotate: false
+  xy: 1199, 9
+  size: 296, 455
+  orig: 296, 455
+  offset: 0, 0
+  index: -1
+menu_icons_icon_crokinole
+  rotate: false
+  xy: 322, 3
+  size: 416, 459
+  orig: 416, 459
+  offset: 0, 0
+  index: -1
+menu_icons_icon_domino
+  rotate: false
+  xy: 980, 466
+  size: 402, 442
+  orig: 402, 442
+  offset: 0, 0
+  index: -1
+menu_icons_icon_gobblet
+  rotate: false
+  xy: 468, 644
+  size: 510, 306
+  orig: 510, 306
+  offset: 0, 0
+  index: -1
+menu_icons_icon_hockey
+  rotate: false
+  xy: 485, 1686
+  size: 529, 323
+  orig: 529, 323
+  offset: 0, 0
+  index: -1
+menu_icons_icon_ludo
+  rotate: false
+  xy: 1497, 235
+  size: 462, 331
+  orig: 462, 331
+  offset: 0, 0
+  index: -1
+menu_icons_icon_mahjong
+  rotate: false
+  xy: 1, 802
+  size: 465, 357
+  orig: 465, 357
+  offset: 0, 0
+  index: -1
+menu_icons_icon_monopoly
+  rotate: false
+  xy: 1538, 1688
+  size: 472, 321
+  orig: 472, 321
+  offset: 0, 0
+  index: -1
+menu_icons_icon_pushit
+  rotate: false
+  xy: 1016, 1644
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_icon_sittingturkey
+  rotate: false
+  xy: 1522, 568
+  size: 510, 367
+  orig: 510, 367
+  offset: 0, 0
+  index: -1
+menu_icons_icon_slingpuck
+  rotate: false
+  xy: 1522, 937
+  size: 518, 307
+  orig: 518, 307
+  offset: 0, 0
+  index: -1
+menu_icons_icon_sorry
+  rotate: false
+  xy: 485, 1319
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_icon_trouble
+  rotate: false
+  xy: 1007, 1277
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_bigcatch
+  rotate: false
+  xy: 740, 8
+  size: 457, 456
+  orig: 457, 456
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_hive
+  rotate: false
+  xy: 478, 952
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_jack
+  rotate: false
+  xy: 1, 1479
+  size: 482, 530
+  orig: 482, 530
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_mole
+  rotate: false
+  xy: 1, 1
+  size: 319, 461
+  orig: 319, 461
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_molesmash
+  rotate: false
+  xy: 1, 1161
+  size: 475, 316
+  orig: 475, 316
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_popcorn
+  rotate: false
+  xy: 1538, 1246
+  size: 466, 440
+  orig: 466, 440
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_popitmemory
+  rotate: false
+  xy: 1, 464
+  size: 463, 336
+  orig: 463, 336
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_rainbow
+  rotate: false
+  xy: 1000, 910
+  size: 520, 365
+  orig: 520, 365
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_snail
+  rotate: false
+  xy: 466, 466
+  size: 418, 176
+  orig: 418, 176
+  offset: 0, 0
+  index: -1
+xingau_dice_3
+  rotate: false
+  xy: 1497, 30
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_4
+  rotate: false
+  xy: 1702, 30
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+
+menu0-4.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+btn_multi
+  rotate: false
+  xy: 389, 291
+  size: 296, 455
+  orig: 296, 455
+  offset: 0, 0
+  index: -1
+hand
+  rotate: false
+  xy: 1615, 916
+  size: 197, 174
+  orig: 197, 174
+  offset: 0, 0
+  index: -1
+menu_flag_lang_brazil
+  rotate: false
+  xy: 1827, 499
+  size: 196, 195
+  orig: 196, 195
+  offset: 0, 0
+  index: -1
+menu_flag_lang_indo
+  rotate: false
+  xy: 1417, 900
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_ita
+  rotate: false
+  xy: 1827, 894
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_jap
+  rotate: false
+  xy: 1827, 696
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_kor
+  rotate: false
+  xy: 1783, 292
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_por
+  rotate: false
+  xy: 1783, 94
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_icons_icon_crocodile
+  rotate: false
+  xy: 1685, 1678
+  size: 331, 368
+  orig: 331, 368
+  offset: 0, 0
+  index: -1
+menu_icons_icon_liardice
+  rotate: false
+  xy: 1645, 1297
+  size: 285, 367
+  orig: 285, 367
+  offset: 0, 0
+  index: -1
+menu_icons_icon_memocard
+  rotate: false
+  xy: 1058, 646
+  size: 357, 321
+  orig: 357, 321
+  offset: 0, 0
+  index: -1
+menu_icons_icon_morris
+  rotate: false
+  xy: 687, 99
+  size: 384, 355
+  orig: 384, 355
+  offset: 0, 0
+  index: -1
+menu_icons_icon_oldmaid
+  rotate: false
+  xy: 1, 734
+  size: 376, 451
+  orig: 376, 451
+  offset: 0, 0
+  index: -1
+menu_icons_icon_ponghauki
+  rotate: false
+  xy: 880, 1320
+  size: 384, 355
+  orig: 384, 355
+  offset: 0, 0
+  index: -1
+menu_icons_icon_shutthebox
+  rotate: false
+  xy: 1043, 969
+  size: 369, 332
+  orig: 369, 332
+  offset: 0, 0
+  index: -1
+menu_icons_icon_snakeladder
+  rotate: false
+  xy: 1292, 1666
+  size: 391, 380
+  orig: 391, 380
+  offset: 0, 0
+  index: -1
+menu_icons_icon_soccer
+  rotate: false
+  xy: 1, 1187
+  size: 413, 422
+  orig: 413, 422
+  offset: 0, 0
+  index: -1
+menu_icons_icon_tapatan
+  rotate: false
+  xy: 663, 825
+  size: 378, 373
+  orig: 378, 373
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_chicken
+  rotate: false
+  xy: 416, 1200
+  size: 415, 286
+  orig: 415, 286
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_doubleshutter
+  rotate: false
+  xy: 1, 1
+  size: 377, 352
+  orig: 377, 352
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_fishing
+  rotate: false
+  xy: 1266, 1303
+  size: 377, 361
+  orig: 377, 361
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_golfball
+  rotate: false
+  xy: 1, 1611
+  size: 431, 435
+  orig: 431, 435
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_memorycandy
+  rotate: false
+  xy: 687, 456
+  size: 369, 367
+  orig: 369, 367
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_newton
+  rotate: false
+  xy: 880, 1677
+  size: 410, 369
+  orig: 410, 369
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_pocky
+  rotate: false
+  xy: 379, 748
+  size: 282, 437
+  orig: 282, 437
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_six0
+  rotate: false
+  xy: 1, 355
+  size: 386, 377
+  orig: 386, 377
+  offset: 0, 0
+  index: -1
+menu_icons_new_icon_skillball
+  rotate: false
+  xy: 434, 1656
+  size: 444, 390
+  orig: 444, 390
+  offset: 0, 0
+  index: -1
+new0_bar_c4
+  rotate: false
+  xy: 434, 1488
+  size: 437, 166
+  orig: 437, 166
+  offset: 0, 0
+  index: -1
+ui_btn_btn_green3
+  rotate: false
+  xy: 1073, 343
+  size: 298, 301
+  orig: 298, 301
+  offset: 0, 0
+  index: -1
+ui_btn_btn_oran3
+  rotate: false
+  xy: 1073, 40
+  size: 298, 301
+  orig: 298, 301
+  offset: 0, 0
+  index: -1
+xingau_dice_5
+  rotate: false
+  xy: 380, 86
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_6
+  rotate: false
+  xy: 1414, 1098
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_1
+  rotate: false
+  xy: 1619, 1092
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_10
+  rotate: false
+  xy: 1578, 80
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_2
+  rotate: false
+  xy: 1824, 1092
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_3
+  rotate: false
+  xy: 1417, 695
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_4
+  rotate: false
+  xy: 1622, 711
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_5
+  rotate: false
+  xy: 1417, 490
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_6
+  rotate: false
+  xy: 1622, 506
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_7
+  rotate: false
+  xy: 1373, 285
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_8
+  rotate: false
+  xy: 1373, 80
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+xingau_dice_ani_9
+  rotate: false
+  xy: 1578, 285
+  size: 203, 203
+  orig: 203, 203
+  offset: 0, 0
+  index: -1
+
+menu0-5.png
+size: 1024, 256
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+menu_flag_lang_spain
+  rotate: false
+  xy: 199, 2
+  size: 196, 195
+  orig: 196, 195
+  offset: 0, 0
+  index: -1
+menu_flag_lang_thai
+  rotate: false
+  xy: 397, 2
+  size: 196, 195
+  orig: 196, 195
+  offset: 0, 0
+  index: -1
+menu_flag_lang_tur
+  rotate: false
+  xy: 1, 1
+  size: 196, 196
+  orig: 196, 196
+  offset: 0, 0
+  index: -1
+menu_flag_lang_vie
+  rotate: false
+  xy: 595, 2
+  size: 196, 195
+  orig: 196, 195
+  offset: 0, 0
+  index: -1

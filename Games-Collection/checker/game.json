@@ -1,0 +1,21 @@
+{
+    "id":  "checker",
+    "num":  "52",
+    "number":  "52",
+    "title_vi":  "Cờ Đam Quốc Tế",
+    "title_en":  "Checkers / Draughts",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "reversi",
+    "screen":  "CheckerScreen",
+    "screen_class":  "CheckerScreen",
+    "pkg":  "u8",
+    "java_packages":  [
+                          "u8"
+                      ],
+    "ai":  "Diagonal Jump \u0026 King Promotion Minimax AI",
+    "ai_algorithm":  "Diagonal Jump \u0026 King Promotion Minimax AI",
+    "rules":  "Di chuyển chéo và nhảy qua quân đối phương để ăn quân. Đưa quân tới hàng cuối để phong Vua (King) và quét sạch bàn cờ!",
+    "rules_vi":  "Di chuyển chéo và nhảy qua quân đối phương để ăn quân. Đưa quân tới hàng cuối để phong Vua (King) và quét sạch bàn cờ!",
+    "icon":  "assets/icon.png"
+}

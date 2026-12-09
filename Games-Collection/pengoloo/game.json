@@ -1,0 +1,22 @@
+{
+    "id":  "pengoloo",
+    "num":  "31",
+    "number":  "31",
+    "title_vi":  "Chim Cánh Cụt Giấu Trứng",
+    "title_en":  "Pengoloo",
+    "category":  "MEMORY",
+    "players":  "2-4P",
+    "engine":  "memory_grid",
+    "screen":  "PengolooScreen",
+    "screen_class":  "PengolooScreen",
+    "pkg":  "pengoloo,o8",
+    "java_packages":  [
+                          "pengoloo",
+                          "o8"
+                      ],
+    "ai":  "Color Dice + Penguin Egg Memory AI",
+    "ai_algorithm":  "Color Dice + Penguin Egg Memory AI",
+    "rules":  "Đổ 2 xúc xắc màu sắc rồi nhấc các chú chim cánh cụt lên để tìm quả trứng có màu trùng với xúc xắc! Ai thu thập đủ 6 chim cánh cụt trước sẽ thắng.",
+    "rules_vi":  "Đổ 2 xúc xắc màu sắc rồi nhấc các chú chim cánh cụt lên để tìm quả trứng có màu trùng với xúc xắc! Ai thu thập đủ 6 chim cánh cụt trước sẽ thắng.",
+    "icon":  "assets/icon.png"
+}

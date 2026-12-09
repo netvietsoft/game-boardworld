@@ -1,0 +1,22 @@
+{
+    "id":  "gobblet",
+    "num":  "04",
+    "number":  "04",
+    "title_vi":  "Cờ Cốc Lồng Nhau",
+    "title_en":  "Gobblet Gobblers",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "gobblet",
+    "screen":  "GobbletScreen",
+    "screen_class":  "GobbletScreen",
+    "pkg":  "gobblet,b8",
+    "java_packages":  [
+                          "gobblet",
+                          "b8"
+                      ],
+    "ai":  "Minimax Nesting Stack Evaluation (Small/Medium/Large Cups)",
+    "ai_algorithm":  "Minimax Nesting Stack Evaluation (Small/Medium/Large Cups)",
+    "rules":  "Mỗi bên có các cốc kích thước Nhỏ, Vừa, Lớn. Cốc lớn hơn có thể úp đè lên cốc nhỏ hơn. Xếp 3 cốc cùng màu thẳng hàng để thắng!",
+    "rules_vi":  "Mỗi bên có các cốc kích thước Nhỏ, Vừa, Lớn. Cốc lớn hơn có thể úp đè lên cốc nhỏ hơn. Xếp 3 cốc cùng màu thẳng hàng để thắng!",
+    "icon":  "assets/icon.png"
+}

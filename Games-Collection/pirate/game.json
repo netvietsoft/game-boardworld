@@ -1,0 +1,22 @@
+{
+    "id":  "pirate",
+    "num":  "02",
+    "number":  "02",
+    "title_vi":  "Đâm Hải Tặc",
+    "title_en":  "Pirate Pop-Up",
+    "category":  "ACTION",
+    "players":  "1-4P",
+    "engine":  "press_luck",
+    "screen":  "PirateScreen",
+    "screen_class":  "PirateScreen",
+    "pkg":  "pirate,p8",
+    "java_packages":  [
+                          "pirate",
+                          "p8"
+                      ],
+    "ai":  "Xác suất khe thùng thuốc súng + Bot chọn khe trống",
+    "ai_algorithm":  "Xác suất khe thùng thuốc súng + Bot chọn khe trống",
+    "rules":  "Lần lượt cắm kiếm vào các khe trên thùng gỗ. Người cắm trúng khe kích hoạt khiến Hải Tặc bay lên sẽ thua!",
+    "rules_vi":  "Lần lượt cắm kiếm vào các khe trên thùng gỗ. Người cắm trúng khe kích hoạt khiến Hải Tặc bay lên sẽ thua!",
+    "icon":  "assets/icon.png"
+}

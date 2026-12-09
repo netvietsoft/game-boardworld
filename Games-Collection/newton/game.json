@@ -1,0 +1,22 @@
+{
+    "id":  "newton",
+    "num":  "51",
+    "number":  "51",
+    "title_vi":  "Tháp Cân Bằng Newton",
+    "title_en":  "Newton Gravity Drop",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "connect4",
+    "screen":  "NewtonScreen",
+    "screen_class":  "NewtonScreen",
+    "pkg":  "newton,m8",
+    "java_packages":  [
+                          "newton",
+                          "m8"
+                      ],
+    "ai":  "Column Alignment \u0026 Gravity Drop AI",
+    "ai_algorithm":  "Column Alignment \u0026 Gravity Drop AI",
+    "rules":  "Thả các viên bi màu từ đỉnh tháp xuống các cột để xếp thành hàng 4 viên bi cùng màu!",
+    "rules_vi":  "Thả các viên bi màu từ đỉnh tháp xuống các cột để xếp thành hàng 4 viên bi cùng màu!",
+    "icon":  "assets/icon.png"
+}

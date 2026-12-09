@@ -1,0 +1,21 @@
+{
+    "id":  "soccer",
+    "num":  "12",
+    "number":  "12",
+    "title_vi":  "Bóng Đá Bàn",
+    "title_en":  "Table Soccer",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "SoccerScreen",
+    "screen_class":  "SoccerScreen",
+    "pkg":  "soccer",
+    "java_packages":  [
+                          "soccer"
+                      ],
+    "ai":  "Vector Aiming \u0026 Goal Defense Physics AI",
+    "ai_algorithm":  "Vector Aiming \u0026 Goal Defense Physics AI",
+    "rules":  "Kéo và thả các cầu thủ trên sân để sút bóng vào khung thành đối phương.",
+    "rules_vi":  "Kéo và thả các cầu thủ trên sân để sút bóng vào khung thành đối phương.",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,251 @@
+
+atlas0.png
+size: 2048, 2048
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+board
+  rotate: false
+  xy: 2, 1081
+  size: 783, 853
+  orig: 783, 853
+  offset: 0, 0
+  index: -1
+board1
+  rotate: false
+  xy: 787, 938
+  size: 688, 462
+  orig: 688, 462
+  offset: 0, 0
+  index: -1
+0_0
+  rotate: false
+  xy: 632, 865
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_1
+  rotate: false
+  xy: 1477, 1186
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_2
+  rotate: false
+  xy: 632, 649
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_3
+  rotate: false
+  xy: 1477, 970
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_4
+  rotate: false
+  xy: 1597, 1186
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_5
+  rotate: false
+  xy: 632, 433
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+0_6
+  rotate: false
+  xy: 1597, 970
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+1_1
+  rotate: false
+  xy: 1717, 1186
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+1_2
+  rotate: false
+  xy: 632, 217
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+1_3
+  rotate: false
+  xy: 1717, 970
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+1_4
+  rotate: false
+  xy: 632, 2
+  size: 118, 213
+  orig: 118, 213
+  offset: 0, 0
+  index: -1
+1_5
+  rotate: false
+  xy: 992, 75
+  size: 118, 213
+  orig: 118, 213
+  offset: 0, 0
+  index: -1
+1_6
+  rotate: false
+  xy: 1112, 291
+  size: 118, 213
+  orig: 118, 213
+  offset: 0, 0
+  index: -1
+2_2
+  rotate: false
+  xy: 1837, 1186
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+2_3
+  rotate: false
+  xy: 1837, 970
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+2_4
+  rotate: false
+  xy: 752, 722
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+2_5
+  rotate: false
+  xy: 752, 506
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+2_6
+  rotate: false
+  xy: 872, 722
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+3_3
+  rotate: false
+  xy: 752, 290
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+3_4
+  rotate: false
+  xy: 872, 506
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+3_5
+  rotate: false
+  xy: 992, 722
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+3_6
+  rotate: false
+  xy: 752, 74
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+4_4
+  rotate: false
+  xy: 872, 290
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+4_5
+  rotate: false
+  xy: 992, 506
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+4_6
+  rotate: false
+  xy: 1112, 722
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+5_5
+  rotate: false
+  xy: 872, 74
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+5_6
+  rotate: false
+  xy: 992, 290
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+6_6
+  rotate: false
+  xy: 1112, 506
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+back
+  rotate: false
+  xy: 1232, 722
+  size: 118, 214
+  orig: 118, 214
+  offset: 0, 0
+  index: -1
+tut_1
+  rotate: false
+  xy: 2, 547
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_2
+  rotate: false
+  xy: 787, 1402
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_3
+  rotate: false
+  xy: 2, 13
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_4
+  rotate: false
+  xy: 1417, 1402
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1

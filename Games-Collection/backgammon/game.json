@@ -1,0 +1,22 @@
+{
+    "id":  "backgammon",
+    "num":  "16",
+    "number":  "16",
+    "title_vi":  "Cờ Backgammon",
+    "title_en":  "Backgammon",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "dice_race",
+    "screen":  "BgScreen",
+    "screen_class":  "BgScreen",
+    "pkg":  "backgammon,t7",
+    "java_packages":  [
+                          "backgammon",
+                          "t7"
+                      ],
+    "ai":  "Pip-Count \u0026 Blot Hitting / Point Making Heuristic",
+    "ai_algorithm":  "Pip-Count \u0026 Blot Hitting / Point Making Heuristic",
+    "rules":  "Đổ 2 xúc xắc để di chuyển 15 quân cờ dọc theo 24 mũi tam giác về sân nhà và rút hết quân ra khỏi bàn trước đối thủ.",
+    "rules_vi":  "Đổ 2 xúc xắc để di chuyển 15 quân cờ dọc theo 24 mũi tam giác về sân nhà và rút hết quân ra khỏi bàn trước đối thủ.",
+    "icon":  "assets/icon.png"
+}

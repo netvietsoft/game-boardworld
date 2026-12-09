@@ -1,0 +1,37 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+**/build/
+local.properties
+*.apk
+*.xapk
+*.aab
+*.idsig
+*.keystore
+*.jks
+
+# Node / Backend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Workspace
+worktrees/
+

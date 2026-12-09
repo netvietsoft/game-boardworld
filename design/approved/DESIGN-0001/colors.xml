@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Board World (com.boardworld v1.65) - Extracted & Documented Color Palette
+    Combines res/values/colors.xml with LibGDX Scene2D hardcoded colors in classes5.dex
+-->
+<resources>
+    <!-- Core Brand & Wood Board Theme Colors -->
+    <color name="ic_launcher_background">#775334</color>
+    <color name="ic_background_color">#F5A623</color>
+    <color name="board_wood_primary">#775334</color>
+    <color name="board_wood_shelf">#8B5A2B</color>
+    <color name="board_wood_dark">#4A2E1B</color>
+
+    <!-- Scene2D Hardcoded Colors (com.mygdx.screen.* & r7.* & s7.*) -->
+    <color name="menu_pack0_locked_tint">#666666</color>
+    <color name="modal_backdrop_dim">#CC000000</color>
+    <color name="gameover_highlight_yellow">#FFFF66</color>
+    <color name="anquan_pit_counter_green">#006633</color>
+
+    <!-- Action Button Colors (ui_btn_*) -->
+    <color name="btn_green_primary">#38B154</color>
+    <color name="btn_blue_secondary">#2196F3</color>
+    <color name="btn_orange_warning">#FF7F00</color>
+    <color name="btn_red_close">#D93025</color>
+
+    <!-- 4-Player Token Colors (Ludo, Monopoly, Sorry, Trouble) -->
+    <color name="player_1_green">#4CD964</color>
+    <color name="player_2_red">#FF3B30</color>
+    <color name="player_3_blue">#1376FF</color>
+    <color name="player_4_yellow">#FFC922</color>
+
+    <!-- System & Base Backgrounds (from Decompiled/resources/res/values/colors.xml) -->
+    <color name="background">#FFFFFFFF</color>
+    <color name="background_dark">#FF444444</color>
+    <color name="background_light">#FFFFFFFF</color>
+</resources>

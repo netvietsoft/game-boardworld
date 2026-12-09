@@ -1,0 +1,22 @@
+{
+    "id":  "bigcatch",
+    "num":  "40",
+    "number":  "40",
+    "title_vi":  "Hồ Câu Cá Quay Tròn",
+    "title_en":  "Big Catch Toy",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "memory_grid",
+    "screen":  "BigCatchScreen",
+    "screen_class":  "BigCatchScreen",
+    "pkg":  "bigcatch,v7",
+    "java_packages":  [
+                          "bigcatch",
+                          "v7"
+                      ],
+    "ai":  "Mouth-Open Timing Catch AI",
+    "ai_algorithm":  "Mouth-Open Timing Catch AI",
+    "rules":  "Canh đúng lúc những chú cá trong hồ quay mở miệng để nhấc cần câu chúng lên giỏ!",
+    "rules_vi":  "Canh đúng lúc những chú cá trong hồ quay mở miệng để nhấc cần câu chúng lên giỏ!",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Board World — 52 Trò Chơi Dân Gian &amp; Board Game (Mobile Portrait Edition)</title>
+  <link rel="icon" type="image/png" href="assets/icons/icon_crocodile.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #120904 url('assets/backgrounds/bg_menu.jpg') center center / cover no-repeat;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Darkened blur backdrop outside the 9:16 mobile frame on desktop */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 6, 2, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 0;
+    }
+
+    /* =======================================================================
+       STRICT 9:16 MOBILE PORTRAIT FRAME (1080x1920 / 720x1280 PARITY)
+       Never stretches to desktop width — preserves 100% mobile asset aspect!
+       ======================================================================= */
+    #mobileApp {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      width: calc(100vh * 9 / 16);
+      max-width: 100vw;
+      aspect-ratio: 9 / 16;
+      background: url('assets/backgrounds/bg_menu.jpg') center top / 100% 100% no-repeat;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.95), 0 0 0 3px rgba(120, 65, 24, 0.85);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      #mobileApp {
+        width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+      }
+    }
+
+    /* =======================================================================
+       1. MENU SCREEN (MenuScreen.java 100% Original Layout)
+       ======================================================================= */
+    #menuScreen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: url('assets/backgrounds/bg_menu.jpg') center top / 100% 100% no-repeat;
+      z-index: 10;
+    }
+
+    /* Floating Corner Image Buttons (MenuScreen.E0, F0, G0, H0) */
+    .corner-btn {
+      position: absolute;
+      width: 13.5%;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      z-index: 30;
+      transition: transform 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .corner-btn:active {
+      transform: scale(0.90);
+    }
+    .corner-btn .btn-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+    }
+    .corner-btn .btn-glyph {
+      position: relative;
+      width: 62%;
+      height: 62%;
+      object-fit: contain;
+      z-index: 2;
+    }
+    .corner-btn .btn-full {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    #btnSoundToggle { top: 1.4%; left: 2.8%; }
+    #btnLangToggle  { top: 1.4%; right: 2.8%; }
+    #btnNoAds       { top: 9.2%; right: 2.8%; width: 14%; }
+    #btnMoreGames   { top: 17.0%; right: 2.8%; width: 14.5%; }
+
+    /* Scrollable Wooden Shelf Container (MenuScreen.I0 & J0) */
+    #shelfScroll {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 2.5% 0 8% 0;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    #shelfScroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Official 3D Board World Logo Header (MenuScreen.I0 line 364) */
+    .logo-header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1% 14% 2% 14%;
+      position: relative;
+    }
+    .logo-header img {
+      width: 92%;
+      max-width: 380px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+      animation: logoFloat 3.2s ease-in-out infinite;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    /* 2-Per-Row Wooden Shelf (MenuScreen.J0: 2 Huge Thumbnails + shelf.png) */
+    #gameGrid {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shelf-row {
+      position: relative;
+      width: 100%;
+      padding: 6px 3% 0 3%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shelf-items {
+      width: 96%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 3;
+      margin-bottom: -4.2%;
+      padding: 0 2%;
+    }
+
+    /* HUGE 3D Mobile Game Thumbnail (~45% of mobile screen width!) */
+    .game-card {
+      position: relative;
+      width: 47.5%;
+      aspect-ratio: 289 / 276;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .game-card:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+    .game-card:active {
+      transform: scale(0.93);
+    }
+
+    .game-card .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.62));
+    }
+
+    /* Pulsing NEW Badge (MenuScreen.java lines 305-310: new_icon.png) */
+    .game-card .new-badge {
+      position: absolute;
+      top: -4%;
+      right: -4%;
+      width: 36%;
+      height: auto;
+      object-fit: contain;
+      z-index: 5;
+      pointer-events: none;
+      animation: newPulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes newPulse {
+      0%   { transform: scale(0.94) rotate(-4deg); }
+      100% { transform: scale(1.08) rotate(4deg); }
+    }
+
+    /* Wooden Shelf Plank (assets/icons/shelf.png) */
+    .shelf-plank {
+      width: 96%;
+      height: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.68));
+    }
+
+    /* =======================================================================
+       2. IN-GAME PORTRAIT SCREEN (com/mygdx/screen/a.java & r7/c.java)
+       ======================================================================= */
+    #gameScreen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: #1e1008;
+      z-index: 20;
+    }
+    #gameScreen.active {
+      display: flex;
+    }
+
+    #arenaCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* In-Game Floating Top Bar (btn_red2 + ui_home / ui_htp / ui_replay) */
+    .ingame-top-bar {
+      position: absolute;
+      top: 1.2%;
+      left: 2.8%;
+      right: 2.8%;
+      height: 7.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .ingame-top-bar > * {
+      pointer-events: auto;
+    }
+
+    .ingame-btn {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .ingame-btn:active {
+      transform: scale(0.90);
+    }
+    .ingame-btn .btn-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+    }
+    .ingame-btn .btn-glyph {
+      position: relative;
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    .ingame-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+    }
+
+    /* Quick Mode Pill in Top Center */
+    .mode-switch-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(25, 12, 5, 0.85);
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      border-radius: 999px;
+      padding: 3px 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-pill-btn.active {
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hidden DOM telemetry hooks for automated test compatibility */
+    .sr-telemetry {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =======================================================================
+       3. ORIGINAL POPUPS (r7/d.java Mode Select, r7/f.java How-To-Play, Lang)
+       ======================================================================= */
+    .orig-popup-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 5%;
+    }
+    .orig-popup-overlay.open {
+      display: flex;
+    }
+
+    .orig-popup-box {
+      position: relative;
+      width: 92%;
+      aspect-ratio: 678 / 506;
+      background: url('assets/icons/popup_small.png') center center / 100% 100% no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12% 7% 8% 7%;
+      animation: popupPop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+    .orig-popup-box.htp-box {
+      aspect-ratio: 682 / 776;
+      background-image: url('assets/icons/popup_htp.png');
+      padding: 14% 9% 9% 9%;
+    }
+    @keyframes popupPop {
+      from { transform: scale(0.82); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .orig-popup-ribbon {
+      position: absolute;
+      top: -6%;
+      width: 78%;
+      aspect-ratio: 447 / 118;
+      background: url('assets/icons/popup_title2.png') center center / 100% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 3%;
+    }
+    .orig-popup-ribbon span {
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(14px, 2.5vh, 22px);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-shadow: 0 3px 5px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .orig-popup-close {
+      position: absolute;
+      top: -4%;
+      right: -2%;
+      width: 15%;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orig-popup-close:active {
+      transform: scale(0.90);
+    }
+    .orig-popup-close .btn-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .orig-popup-close .btn-glyph {
+      position: relative;
+      width: 55%;
+      height: 55%;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    /* Mode Selection Buttons (r7/d.java: btn_com.png & btn_multi.png) */
+    .mode-select-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 5%;
+      margin-top: 4%;
+    }
+    .mode-img-btn {
+      width: 46%;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      background: none;
+      border: none;
+    }
+    .mode-img-btn:hover {
+      transform: scale(1.04);
+    }
+    .mode-img-btn:active {
+      transform: scale(0.92);
+    }
+    .mode-img-btn img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    /* How-To-Play Content inside popup_htp.png */
+    .htp-body {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: #451a03;
+      overflow-y: auto;
+    }
+    .htp-body .htp-icon {
+      width: 36%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+    .htp-body h4 {
+      font-size: clamp(15px, 2.2vh, 20px);
+      font-weight: 900;
+      color: #7c2d12;
+      margin-top: 6px;
+    }
+    .htp-body p {
+      font-size: clamp(13px, 1.9vh, 16px);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #451a03;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(180, 83, 9, 0.25);
+    }
+
+    /* Language Flags Grid inside popup_small.png */
+    .lang-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 6px;
+      justify-items: center;
+    }
+    .lang-flag-btn {
+      width: 85%;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 3px solid transparent;
+      transition: transform 0.12s ease;
+    }
+    .lang-flag-btn.active {
+      border-color: #f59e0b;
+      transform: scale(1.08);
+    }
+    .lang-flag-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MOBILE PORTRAIT CONTAINER (9:16 VERTICAL — IDENTICAL TO MOBILE APK)
+       ===================================================================== -->
+  <div id="mobileApp">
+
+    <!-- ===================================================================
+         1. MENU SCREEN (MenuScreen.java: bg_menu.jpg + 2-per-row Shelf)
+         =================================================================== -->
+    <div id="menuScreen">
+      <!-- Top-Left Sound Button (o7/h.java: btn_red2 + ui_sound_on/off) -->
+      <div class="corner-btn" id="btnSoundToggle" title="Bật/Tắt Âm Thanh">
+        <img class="btn-base" src="assets/icons/btn_red2.png" alt="btn" />
+        <img class="btn-glyph" id="soundGlyph" src="assets/icons/ui_sound_on.png" alt="Sound" />
+      </div>
+
+      <!-- Top-Right Language Button (MenuScreen.F0: btn_red2 + ui_language) -->
+      <div class="corner-btn" id="btnLangToggle" title="Ngôn Ngữ">
+        <img class="btn-base" src="assets/icons/btn_red2.png" alt="btn" />
+        <img class="btn-glyph" src="assets/icons/ui_language.png" alt="Language" />
+      </div>
+
+      <!-- Below Top-Right: No Ads Badge (MenuScreen.H0: ui_noads.png) -->
+      <div class="corner-btn" id="btnNoAds" title="100% Offline No Ads">
+        <img class="btn-full" src="assets/icons/ui_noads.png" alt="No Ads" />
+      </div>
+
+      <!-- Below No Ads: More Games Button (MenuScreen.G0: ui_moregames.png) -->
+      <div class="corner-btn" id="btnMoreGames" title="Khám Phá 52 Game">
+        <img class="btn-full" src="assets/icons/ui_moregames.png" alt="More Games" />
+      </div>
+
+      <!-- Scrollable Wooden Shelf (MenuScreen.I0 & J0) -->
+      <div id="shelfScroll">
+        <div class="logo-header">
+          <img src="assets/icons/boardworld_logo.png" alt="Board World" />
+        </div>
+        <div id="gameGrid"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         2. IN-GAME PORTRAIT SCREEN (720x1280 Mobile Portrait Canvas)
+         =================================================================== -->
+    <div id="gameScreen">
+      <div class="ingame-top-bar">
+        <!-- Top-Left Home Button (btn_red2 + ui_home) -->
+        <div class="ingame-btn" id="btnHome" title="Về Kệ Game">
+          <img class="btn-base" src="assets/icons/btn_red2.png" alt="btn" />
+          <img class="btn-glyph" src="assets/icons/ui_home.png" alt="Home" />
+        </div>
+
+        <!-- Center Mode Switcher (1P vs Bot / 2P Multi) -->
+        <div class="mode-switch-group">
+          <button class="mode-pill-btn active" id="btnMode1P">🤖 1P VS COM</button>
+          <button class="mode-pill-btn" id="btnMode2P">👥 2P MULTI</button>
+        </div>
+
+        <!-- Top-Right How-To-Play & Replay Buttons -->
+        <div class="ingame-right-group">
+          <div class="ingame-btn" id="btnHtp" title="Luật Chơi">
+            <img class="btn-base" src="assets/icons/btn_red2.png" alt="btn" />
+            <img class="btn-glyph" src="assets/icons/ui_htp.png" alt="How To Play" />
+          </div>
+          <div class="ingame-btn" id="btnReset" title="Chơi Lại">
+            <img class="btn-base" src="assets/icons/btn_red2.png" alt="btn" />
+            <img class="btn-glyph" src="assets/icons/ui_replay.png" alt="Replay" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen 720x1280 Portrait Mobile Game Canvas -->
+      <canvas id="arenaCanvas" width="720" height="1280"></canvas>
+
+      <!-- Telemetry hooks for automated tests -->
+      <div class="sr-telemetry">
+        <span id="modalTitleVi"></span>
+        <span id="modalTitleEn"></span>
+        <span id="statusBanner"></span>
+        <span id="scoreP1">0</span>
+        <span id="scoreP2">0</span>
+        <span id="modalRules"></span>
+        <span id="modalAI"></span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         3. MODE SELECTION POPUP (r7/d.java: popup_small + btn_com + btn_multi)
+         =================================================================== -->
+    <div class="orig-popup-overlay" id="modePopup">
+      <div class="orig-popup-box">
+        <div class="orig-popup-ribbon">
+          <span id="modePopupTitle">SELECT MODE</span>
+        </div>
+        <div class="orig-popup-close" id="btnCloseModePopup">
+          <img class="btn-base" src="assets/icons/btn_red2.png" alt="close" />
+          <img class="btn-glyph" src="assets/icons/ui_quit.png" alt="X" />
+        </div>
+        <div class="mode-select-row">
+          <button class="mode-img-btn" id="btnPopupCom" title="Chơi với Máy (VS Computer)">
+            <img src="assets/icons/btn_com.png" alt="VS Computer" />
+          </button>
+          <button class="mode-img-btn" id="btnPopupMulti" title="Chơi 2 Người (Multi Player)">
+            <img src="assets/icons/btn_multi.png" alt="Multi Player" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         4. HOW TO PLAY POPUP (r7/f.java: popup_htp.png + popup_title2.png)
+         =================================================================== -->
+    <div class="orig-popup-overlay" id="htpPopup">
+      <div class="orig-popup-box htp-box">
+        <div class="orig-popup-ribbon">
+          <span>HOW TO PLAY</span>
+        </div>
+        <div class="orig-popup-close" id="btnCloseHtpPopup">
+          <img class="btn-base" src="assets/icons/btn_red2.png" alt="close" />
+          <img class="btn-glyph" src="assets/icons/ui_quit.png" alt="X" />
+        </div>
+        <div class="htp-body">
+          <img class="htp-icon" id="htpGameIcon" src="assets/icons/icon_crocodile.png" alt="Game" />
+          <h4 id="htpGameTitle">Khám Răng Cá Sấu</h4>
+          <p id="htpGameRules">Lần lượt nhấn vào từng chiếc răng cá sấu. Ai nhấn trúng răng đau sẽ bị cá sấu ngậm miệng!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         5. LANGUAGE POPUP (MenuScreen.K0: popup_small.png + 13 Flag Buttons)
+         =================================================================== -->
+    <div class="orig-popup-overlay" id="langPopup">
+      <div class="orig-popup-box">
+        <div class="orig-popup-ribbon">
+          <span>LANGUAGE</span>
+        </div>
+        <div class="orig-popup-close" id="btnCloseLangPopup">
+          <img class="btn-base" src="assets/icons/btn_red2.png" alt="close" />
+          <img class="btn-glyph" src="assets/icons/ui_quit.png" alt="X" />
+        </div>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data/catalog.js"></script>
+  <script src="engine/boardworld-engine.js"></script>
+  <script>
+    (function () {
+      const CATALOG = window.BOARDWORLD_CATALOG || [];
+      const catalogMap = {};
+      CATALOG.forEach(g => { catalogMap[g.id] = g; });
+
+      // Exact 2-Per-Row Shelf Order from MenuScreen.java (B[][]) + Domino & Checker
+      const SHELF_PAIRS = [
+        ['crocodile', 'pirate'],
+        ['ludo', 'monopoly:new'],
+        ['snakeladder', 'anquan'],
+        ['tiktaktoe', 'gobblet'],
+        ['hockey', 'soccer:new'],
+        ['popit', 'popcorn:new'],
+        ['connect4', 'newton'],
+        ['oldmaid:new', 'memocard'],
+        ['molesmash', 'mole'],
+        ['trouble:new', 'sorry'],
+        ['horserace:new', 'snail'],
+        ['shutthebox', 'doubleshutter'],
+        ['battleship', 'liardice:new'],
+        ['chicken', 'hippo'],
+        ['sittingturkey:new', 'pocky'],
+        ['shakebite', 'jack'],
+        ['fishing', 'bigcatch'],
+        ['memorycandy', 'pengoloo'],
+        ['woodenmemory', 'popitmemory'],
+        ['slingpuck', 'carrom'],
+        ['crokinole', 'backgammon:new'],
+        ['shuffleboard', 'skillball:new'],
+        ['golfball:new', 'morris'],
+        ['tapatan', 'ponghauki'],
+        ['pushit', 'six0'],
+        ['domino:new', 'checker:new']
+      ];
+
+      const gridEl = document.getElementById('gameGrid');
+      const menuScreen = document.getElementById('menuScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const modePopup = document.getElementById('modePopup');
+      const htpPopup = document.getElementById('htpPopup');
+      const langPopup = document.getElementById('langPopup');
+
+      let currentInstance = null;
+      let currentGame = null;
+      let pendingGameId = null;
+      let currentMode = '1p';
+      let soundMuted = false;
+
+      // Background Music (assets/sounds/music.ogg)
+      const bgm = new Audio('assets/sounds/music.ogg');
+      bgm.loop = true;
+      bgm.volume = 0.35;
+
+      function tryPlayBgm() {
+        if (!soundMuted && bgm.paused) {
+          bgm.play().catch(() => {});
+        }
+      }
+
+      // Render 26 Wooden Shelves x 2 Giant Game Thumbnails (MenuScreen.J0 Parity)
+      function renderShelf() {
+        gridEl.innerHTML = '';
+        SHELF_PAIRS.forEach((pair) => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'shelf-row';
+
+          const itemsEl = document.createElement('div');
+          itemsEl.className = 'shelf-items';
+
+          pair.forEach((rawToken) => {
+            const parts = rawToken.split(':');
+            const id = parts[0];
+            const isNew = parts.length > 1;
+            const g = catalogMap[id] || {
+              id: id,
+              num: '00',
+              title_vi: id.toUpperCase(),
+              title_en: id.toUpperCase(),
+              icon: 'assets/icons/icon_' + id + '.png'
+            };
+
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.dataset.gameId = g.id;
+            card.title = `${g.title_vi} (${g.title_en})`;
+
+            let html = `<img class="thumb-img" src="assets/icons/icon_${g.id}.png" alt="${g.title_vi}" />`;
+            if (isNew) {
+              html += `<img class="new-badge" src="assets/icons/new_icon.png" alt="NEW" />`;
+            }
+            card.innerHTML = html;
+
+            card.addEventListener('click', () => {
+              tryPlayBgm();
+              openModeSelector(g.id);
+            });
+
+            itemsEl.appendChild(card);
+          });
+
+          const plankEl = document.createElement('img');
+          plankEl.className = 'shelf-plank';
+          plankEl.src = 'assets/icons/shelf.png';
+          plankEl.alt = 'shelf';
+
+          rowEl.appendChild(itemsEl);
+          rowEl.appendChild(plankEl);
+          gridEl.appendChild(rowEl);
+        });
+      }
+
+      // Open Authentic Mode Selection Popup (r7/d.java: VS Computer / Multi Player)
+      function openModeSelector(gameId) {
+        const g = catalogMap[gameId] || CATALOG[0];
+        if (!g) return;
+        pendingGameId = g.id;
+        document.getElementById('modePopupTitle').textContent = g.title_vi || g.title_en || 'SELECT MODE';
+        modePopup.classList.add('open');
+      }
+
+      // Direct Game Launcher (used by Mode Popup buttons and window.openGame API)
+      function openGame(gameId, modeOverride) {
+        const g = catalogMap[gameId] || CATALOG.find(x => x.id === gameId) || CATALOG[0];
+        if (!g) return;
+        currentGame = g;
+        if (modeOverride) currentMode = modeOverride;
+
+        modePopup.classList.remove('open');
+        htpPopup.classList.remove('open');
+        langPopup.classList.remove('open');
+        menuScreen.style.display = 'none';
+        gameScreen.classList.add('active');
+
+        document.getElementById('modalTitleVi').textContent = `${g.num}. ${g.title_vi}`;
+        document.getElementById('modalTitleEn').textContent = `${g.title_en} • ID: ${g.id}`;
+        document.getElementById('modalRules').textContent = g.rules || '';
+        document.getElementById('modalAI').textContent = g.ai || '';
+        document.getElementById('htpGameIcon').src = `assets/icons/icon_${g.id}.png`;
+        document.getElementById('htpGameTitle').textContent = `${g.title_vi} (${g.title_en})`;
+        document.getElementById('htpGameRules').textContent = g.rules || '';
+
+        document.getElementById('btnMode1P').classList.toggle('active', currentMode === '1p');
+        document.getElementById('btnMode2P').classList.toggle('active', currentMode === '2p');
+
+        startEngine();
+      }
+
+      function closeGameToMenu() {
+        if (currentInstance) {
+          currentInstance.destroy();
+          currentInstance = null;
+        }
+        gameScreen.classList.remove('active');
+        menuScreen.style.display = 'flex';
+      }
+
+      function startEngine() {
+        if (currentInstance) currentInstance.destroy();
+        const canvas = document.getElementById('arenaCanvas');
+        currentInstance = new window.BoardWorldEngine.BoardWorldInstance(canvas, currentGame, {
+          mode: currentMode,
+          iconUrl: `assets/icons/icon_${currentGame.id}.png`,
+          onHome: () => closeGameToMenu(),
+          onStatus: (txt) => {
+            document.getElementById('statusBanner').textContent = txt;
+          },
+          onScore: (s1, s2) => {
+            document.getElementById('scoreP1').textContent = s1;
+            document.getElementById('scoreP2').textContent = s2;
+          }
+        });
+        if (currentInstance && currentInstance.sfx) {
+          currentInstance.sfx.muted = soundMuted;
+        }
+      }
+
+      // Mode Selection Popup Actions
+      document.getElementById('btnPopupCom').addEventListener('click', () => {
+        openGame(pendingGameId || 'crocodile', '1p');
+      });
+      document.getElementById('btnPopupMulti').addEventListener('click', () => {
+        openGame(pendingGameId || 'crocodile', '2p');
+      });
+      document.getElementById('btnCloseModePopup').addEventListener('click', () => {
+        modePopup.classList.remove('open');
+      });
+
+      // In-Game Top Controls
+      document.getElementById('btnHome').addEventListener('click', closeGameToMenu);
+      document.getElementById('btnReset').addEventListener('click', () => {
+        if (currentInstance) currentInstance.reset();
+      });
+      document.getElementById('btnHtp').addEventListener('click', () => {
+        htpPopup.classList.add('open');
+      });
+      document.getElementById('btnCloseHtpPopup').addEventListener('click', () => {
+        htpPopup.classList.remove('open');
+      });
+
+      document.getElementById('btnMode1P').addEventListener('click', () => {
+        currentMode = '1p';
+        document.getElementById('btnMode1P').classList.add('active');
+        document.getElementById('btnMode2P').classList.remove('active');
+        if (currentInstance) currentInstance.setMode('1p');
+      });
+      document.getElementById('btnMode2P').addEventListener('click', () => {
+        currentMode = '2p';
+        document.getElementById('btnMode2P').classList.add('active');
+        document.getElementById('btnMode1P').classList.remove('active');
+        if (currentInstance) currentInstance.setMode('2p');
+      });
+
+      // Menu Corner Controls
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        soundMuted = !soundMuted;
+        document.getElementById('soundGlyph').src = soundMuted
+          ? 'assets/icons/ui_sound_off.png'
+          : 'assets/icons/ui_sound_on.png';
+        if (soundMuted) bgm.pause(); else tryPlayBgm();
+        if (currentInstance && currentInstance.sfx) {
+          currentInstance.sfx.muted = soundMuted;
+        }
+      });
+
+      const LANG_FLAGS = ['vie', 'eng', 'fran', 'ger', 'spain', 'por', 'brazil', 'ita', 'tur', 'indo', 'thai', 'jap'];
+      let activeLang = 'vie';
+      const langGrid = document.getElementById('langGrid');
+      LANG_FLAGS.forEach(code => {
+        const btn = document.createElement('div');
+        btn.className = 'lang-flag-btn' + (code === activeLang ? ' active' : '');
+        btn.innerHTML = `<img src="assets/icons/lang_${code}.png" alt="${code}" />`;
+        btn.addEventListener('click', () => {
+          activeLang = code;
+          langGrid.querySelectorAll('.lang-flag-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          setTimeout(() => langPopup.classList.remove('open'), 180);
+        });
+        langGrid.appendChild(btn);
+      });
+
+      document.getElementById('btnLangToggle').addEventListener('click', () => {
+        langPopup.classList.add('open');
+      });
+      document.getElementById('btnCloseLangPopup').addEventListener('click', () => {
+        langPopup.classList.remove('open');
+      });
+      document.getElementById('btnMoreGames').addEventListener('click', () => {
+        const sc = document.getElementById('shelfScroll');
+        sc.scrollBy({ top: 420, behavior: 'smooth' });
+      });
+
+      renderShelf();
+
+      // Expose global helpers for Playwright & external callers
+      window.openGame = openGame;
+      window.openModeSelector = openModeSelector;
+      window.closeModal = closeGameToMenu;
+
+      // Support ?game=<id> query string auto-launch
+      const params = new URLSearchParams(window.location.search);
+      const initialGame = params.get('game');
+      if (initialGame) {
+        openGame(initialGame, params.get('mode') || '1p');
+      }
+    })();
+  </script>
+</body>
+</html>

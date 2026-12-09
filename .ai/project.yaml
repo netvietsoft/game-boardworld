@@ -1,0 +1,12 @@
+schema_version: "2.1.2"
+project:
+  name: com.boardworld
+  version: "1.65"
+  status: verified
+  workspace_profile: RECONSTRUCTION
+profiles:
+  enabled: [CORE, PRODUCT, RECONSTRUCTION]
+  optional_modules:
+    reconstruction: true
+    design_gate: true
+    ai_data: true

@@ -1,0 +1,21 @@
+{
+    "id":  "domino",
+    "num":  "06",
+    "number":  "06",
+    "title_vi":  "Cờ Đô-Mi-Nô",
+    "title_en":  "Dominoes",
+    "category":  "STRATEGY",
+    "players":  "1-4P",
+    "engine":  "domino",
+    "screen":  "DominoScreen",
+    "screen_class":  "DominoScreen",
+    "pkg":  "domino",
+    "java_packages":  [
+                          "domino"
+                      ],
+    "ai":  "Greedy High-Pip Matching + Blocking Heuristic",
+    "ai_algorithm":  "Greedy High-Pip Matching + Blocking Heuristic",
+    "rules":  "Ghép các quân Domino có số chấm trùng với một trong hai đầu dây trên bàn. Ai hết quân trên tay trước hoặc ít điểm nhất khi tắc bàn sẽ thắng!",
+    "rules_vi":  "Ghép các quân Domino có số chấm trùng với một trong hai đầu dây trên bàn. Ai hết quân trên tay trước hoặc ít điểm nhất khi tắc bàn sẽ thắng!",
+    "icon":  "assets/icon.png"
+}

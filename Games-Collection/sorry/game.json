@@ -1,0 +1,22 @@
+{
+    "id":  "sorry",
+    "num":  "26",
+    "number":  "26",
+    "title_vi":  "Cờ Thẻ Bài Sorry!",
+    "title_en":  "Sorry! Board Game",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "SorryScreen",
+    "screen_class":  "SorryScreen",
+    "pkg":  "sorry,b9",
+    "java_packages":  [
+                          "sorry",
+                          "b9"
+                      ],
+    "ai":  "Card-Driven Movement, Slide Track \u0026 Sorry! Swap AI",
+    "ai_algorithm":  "Card-Driven Movement, Slide Track \u0026 Sorry! Swap AI",
+    "rules":  "Rút thẻ bài số (1..12 và thẻ Sorry!) để di chuyển quân cờ, trượt trên đường tăng tốc và đổi chỗ quân đối phương!",
+    "rules_vi":  "Rút thẻ bài số (1..12 và thẻ Sorry!) để di chuyển quân cờ, trượt trên đường tăng tốc và đổi chỗ quân đối phương!",
+    "icon":  "assets/icon.png"
+}

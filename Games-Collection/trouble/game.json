@@ -1,0 +1,22 @@
+{
+    "id":  "trouble",
+    "num":  "25",
+    "number":  "25",
+    "title_vi":  "Cờ Bấm Xúc Xắc Trouble",
+    "title_en":  "Pop-O-Matic Trouble",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "TroubleScreen",
+    "screen_class":  "TroubleScreen",
+    "pkg":  "trouble,d9",
+    "java_packages":  [
+                          "trouble",
+                          "d9"
+                      ],
+    "ai":  "Pop-O-Matic Dice Dome \u0026 Safe Home Entry AI",
+    "ai_algorithm":  "Pop-O-Matic Dice Dome \u0026 Safe Home Entry AI",
+    "rules":  "Nhấn lồng xúc xắc ở giữa bàn để đua 4 quân cờ về đích. Đáp trúng ô đối phương sẽ đá quân họ về vạch xuất phát!",
+    "rules_vi":  "Nhấn lồng xúc xắc ở giữa bàn để đua 4 quân cờ về đích. Đáp trúng ô đối phương sẽ đá quân họ về vạch xuất phát!",
+    "icon":  "assets/icon.png"
+}

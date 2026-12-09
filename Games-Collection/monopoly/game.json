@@ -1,0 +1,22 @@
+{
+    "id":  "monopoly",
+    "num":  "09",
+    "number":  "09",
+    "title_vi":  "Cờ Tỷ Phú",
+    "title_en":  "Monopoly Board",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "MonopolyScreen",
+    "screen_class":  "MonopolyScreen",
+    "pkg":  "monopoly,k8",
+    "java_packages":  [
+                          "monopoly",
+                          "k8"
+                      ],
+    "ai":  "Property Acquisition \u0026 Cash Reserve Heuristic",
+    "ai_algorithm":  "Property Acquisition \u0026 Cash Reserve Heuristic",
+    "rules":  "Đổ xúc xắc di chuyển quanh bàn cờ, mua đất, xây nhà và thu tiền thuê từ đối thủ để trở thành tỷ phú cuối cùng!",
+    "rules_vi":  "Đổ xúc xắc di chuyển quanh bàn cờ, mua đất, xây nhà và thu tiền thuê từ đối thủ để trở thành tỷ phú cuối cùng!",
+    "icon":  "assets/icon.png"
+}

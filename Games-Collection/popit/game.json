@@ -1,0 +1,21 @@
+{
+    "id":  "popit",
+    "num":  "35",
+    "number":  "35",
+    "title_vi":  "Bấm Bong Bóng Chiến Thuật",
+    "title_en":  "Pop It Nim Duel",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "press_luck",
+    "screen":  "PopitScreen",
+    "screen_class":  "PopitScreen",
+    "pkg":  "popit",
+    "java_packages":  [
+                          "popit"
+                      ],
+    "ai":  "Nim-Sum XOR Optimal Row Bubble Popping AI",
+    "ai_algorithm":  "Nim-Sum XOR Optimal Row Bubble Popping AI",
+    "rules":  "Mỗi lượt chọn 1 hàng và bấm nổ số lượng bong bóng tùy ý trên hàng đó. Ai buộc phải bấm quả bong bóng cuối cùng sẽ thua!",
+    "rules_vi":  "Mỗi lượt chọn 1 hàng và bấm nổ số lượng bong bóng tùy ý trên hàng đó. Ai buộc phải bấm quả bong bóng cuối cùng sẽ thua!",
+    "icon":  "assets/icon.png"
+}

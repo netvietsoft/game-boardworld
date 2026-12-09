@@ -1,0 +1,21 @@
+{
+    "id":  "molesmash",
+    "num":  "37",
+    "number":  "37",
+    "title_vi":  "Búa Đập Chuột Chũi",
+    "title_en":  "Mole Smash",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "MoleSmashScreen",
+    "screen_class":  "MoleSmashScreen",
+    "pkg":  "molesmash",
+    "java_packages":  [
+                          "molesmash"
+                      ],
+    "ai":  "Reaction-Delay Whack-a-Mole Bot",
+    "ai_algorithm":  "Reaction-Delay Whack-a-Mole Bot",
+    "rules":  "Dùng búa đập thật nhanh những chú chuột chũi đội mũ đúng màu của bạn khi chúng nhô lên khỏi hang!",
+    "rules_vi":  "Dùng búa đập thật nhanh những chú chuột chũi đội mũ đúng màu của bạn khi chúng nhô lên khỏi hang!",
+    "icon":  "assets/icon.png"
+}

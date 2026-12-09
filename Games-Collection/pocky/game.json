@@ -1,0 +1,21 @@
+{
+    "id":  "pocky",
+    "num":  "44",
+    "number":  "44",
+    "title_vi":  "Rút Que Bánh Pocky",
+    "title_en":  "Pocky Stick Pull",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "PockyScreen",
+    "screen_class":  "PockyScreen",
+    "pkg":  "pocky",
+    "java_packages":  [
+                          "pocky"
+                      ],
+    "ai":  "Hidden Short-Stick Probability AI",
+    "ai_algorithm":  "Hidden Short-Stick Probability AI",
+    "rules":  "Lần lượt rút từng que bánh Pocky khỏi hộp. Ai rút phải que bánh bị gãy ngắn sẽ thua cuộc!",
+    "rules_vi":  "Lần lượt rút từng que bánh Pocky khỏi hộp. Ai rút phải que bánh bị gãy ngắn sẽ thua cuộc!",
+    "icon":  "assets/icon.png"
+}

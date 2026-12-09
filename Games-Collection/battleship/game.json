@@ -1,0 +1,22 @@
+{
+    "id":  "battleship",
+    "num":  "28",
+    "number":  "28",
+    "title_vi":  "Hải Chiến Bắn Tàu",
+    "title_en":  "Battleship Fleet",
+    "category":  "MEMORY",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "BattleShipScreen",
+    "screen_class":  "BattleShipScreen",
+    "pkg":  "battleship,u7",
+    "java_packages":  [
+                          "battleship",
+                          "u7"
+                      ],
+    "ai":  "Hunt-and-Target Parity Grid Search AI",
+    "ai_algorithm":  "Hunt-and-Target Parity Grid Search AI",
+    "rules":  "Bố trí hạm đội tàu ngầm và khu trục hạm trên lưới tọa độ, sau đó luân phiên khai hỏa tìm diệt toàn bộ tàu của đối phương!",
+    "rules_vi":  "Bố trí hạm đội tàu ngầm và khu trục hạm trên lưới tọa độ, sau đó luân phiên khai hỏa tìm diệt toàn bộ tàu của đối phương!",
+    "icon":  "assets/icon.png"
+}

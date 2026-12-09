@@ -1,0 +1,21 @@
+{
+    "id":  "shuffleboard",
+    "num":  "48",
+    "number":  "48",
+    "title_vi":  "Trượt Đĩa Shuffleboard",
+    "title_en":  "Shuffleboard",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "ShuffleBoardScreen",
+    "screen_class":  "ShuffleBoardScreen",
+    "pkg":  "shuffleboard",
+    "java_packages":  [
+                          "shuffleboard"
+                      ],
+    "ai":  "Friction Calibration \u0026 High-Zone Stopping AI",
+    "ai_algorithm":  "Friction Calibration \u0026 High-Zone Stopping AI",
+    "rules":  "Vuốt đẩy đĩa trượt dọc theo mặt bàn gỗ dài sao cho đĩa dừng lại ở vạch điểm cao nhất ở cuối bàn mà không rơi xuống rãnh!",
+    "rules_vi":  "Vuốt đẩy đĩa trượt dọc theo mặt bàn gỗ dài sao cho đĩa dừng lại ở vạch điểm cao nhất ở cuối bàn mà không rơi xuống rãnh!",
+    "icon":  "assets/icon.png"
+}

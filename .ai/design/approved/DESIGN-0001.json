@@ -1,0 +1,19 @@
+{
+    "schema_version":  "2.1.2",
+    "design_id":  "DESIGN-0001",
+    "task_id":  "TASK-002",
+    "feature_id":  "FEAT-MENU-AND-50-GAMES-UI",
+    "owner":  "Agent 11 - DESIGNER",
+    "status":  "approved",
+    "ui_impact":  true,
+    "approval":  {
+                     "required":  true,
+                     "decision":  "APPROVED",
+                     "approved_by":  "Chairman Tony",
+                     "approved_at":  "2026-10-16T16:00:00+07:00"
+                 },
+    "implementation":  {
+                           "allowed":  true,
+                           "owner":  "Agent 3 - FRONTEND"
+                       }
+}

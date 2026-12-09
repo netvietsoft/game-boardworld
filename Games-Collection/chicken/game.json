@@ -1,0 +1,21 @@
+{
+    "id":  "chicken",
+    "num":  "42",
+    "number":  "42",
+    "title_vi":  "Gà Mái Đẻ Trứng",
+    "title_en":  "Clucking Chicken",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "ChickenScreen",
+    "screen_class":  "ChickenScreen",
+    "pkg":  "chicken",
+    "java_packages":  [
+                          "chicken"
+                      ],
+    "ai":  "Nest Pump \u0026 Egg Collection AI",
+    "ai_algorithm":  "Nest Pump \u0026 Egg Collection AI",
+    "rules":  "Nhấn vào chú gà mái theo số lần xúc xắc và chờ xem gà có đẻ trứng vàng may mắn cho bạn hay không!",
+    "rules_vi":  "Nhấn vào chú gà mái theo số lần xúc xắc và chờ xem gà có đẻ trứng vàng may mắn cho bạn hay không!",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,21 @@
+atlas_file,texture_page,region_name,x,y,width,height,rotated,ui_usage
+atlas/menu0.atlas,menu0.png,menu_shelf,934,1862,1080,185,false,Wooden shelf row holding 2 game icons on MenuScreen
+atlas/menu0.atlas,menu0.png,menu_noads,934,914,764,646,false,Remove Ads IAP modal background (r7.j)
+atlas/menu0.atlas,menu0.png,ui_popup_htp,1,791,931,1256,false,How To Play & Language Selector large modal frame (r7.f / r7.g)
+atlas/menu0.atlas,menu0.png,ui_popup_gameover,1,41,853,748,false,Game Over modal frame (r7.e / s7.a)
+atlas/menu0.atlas,menu0.png,ui_popup_small,856,94,792,695,false,Small confirmation & mode selector modal frame (r7.a / r7.b / r7.d)
+atlas/menu0.atlas,menu0.png,ui_popup_title,934,1562,939,298,false,Popup top ribbon banner
+atlas/menu0.atlas,menu0.png,ui_btn_btn_blue1,1700,1043,332,167,false,Primary blue action button
+atlas/menu0.atlas,menu0-2.png,ui_btn_btn_green1,1176,862,332,167,false,Primary green action button
+atlas/menu0.atlas,menu0-2.png,ui_btn_btn_oran1,1176,693,332,167,false,Primary orange action button
+atlas/menu0.atlas,menu0.png,ui_btn_btn_red2,1875,1568,144,145,false,Square red close button (X)
+atlas/menu0.atlas,menu0.png,new_icon,934,794,126,118,false,Blinking NEW badge on rows 18-25
+atlas/menu0.atlas,menu0-2.png,menu_ui_moregames,566,1725,142,143,false,Top-left More Games button on MenuScreen
+atlas/menu0.atlas,menu0-2.png,menu_ui_noads,566,1580,142,143,false,Top-left No Ads button on MenuScreen
+atlas/menu0.atlas,menu0-2.png,ui_ui_dropmenu,544,608,117,450,false,Top-right pull-down settings bar (o7.c)
+atlas/menu0.atlas,menu0.png,ui_dl_bar,1197,10,581,82,false,Play Asset Delivery pack0 download progress bar frame
+atlas/menu0.atlas,menu0-2.png,ui_dl_bar_2,695,1392,553,54,false,Play Asset Delivery pack0 download progress fill
+atlas/menu0.atlas,menu0.png,menu_icons_icon_pirate,1650,416,392,496,false,Menu icon for Pirate Pop-up
+atlas/menu0.atlas,menu0-2.png,menu_icons_icon_tiktaktoe,1,1,403,407,false,Menu icon for Tic Tac Toe
+atlas/menu0.atlas,menu0-2.png,menu_icons_icon_connect4,663,608,511,421,false,Menu icon for Connect 4
+atlas/menu0.atlas,menu0-2.png,menu_icons_icon_anquan,1,1091,562,393,false,Menu icon for O An Quan

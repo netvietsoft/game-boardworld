@@ -1,0 +1,22 @@
+{
+    "id":  "pushit",
+    "num":  "20",
+    "number":  "20",
+    "title_vi":  "Cờ Lật Quân",
+    "title_en":  "Push It / Reversi",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "reversi",
+    "screen":  "PushItScreen",
+    "screen_class":  "PushItScreen",
+    "pkg":  "pushit,s8",
+    "java_packages":  [
+                          "pushit",
+                          "s8"
+                      ],
+    "ai":  "Positional Weight Matrix (Ưu tiên 4 góc + biên) + Flip Count",
+    "ai_algorithm":  "Positional Weight Matrix (Ưu tiên 4 góc + biên) + Flip Count",
+    "rules":  "Đặt quân cờ kẹp hàng quân đối phương ở giữa theo chiều ngang, dọc hoặc chéo để lật toàn bộ chúng sang màu của bạn!",
+    "rules_vi":  "Đặt quân cờ kẹp hàng quân đối phương ở giữa theo chiều ngang, dọc hoặc chéo để lật toàn bộ chúng sang màu của bạn!",
+    "icon":  "assets/icon.png"
+}

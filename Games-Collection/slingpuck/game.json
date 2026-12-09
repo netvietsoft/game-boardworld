@@ -1,0 +1,21 @@
+{
+    "id":  "slingpuck",
+    "num":  "13",
+    "number":  "13",
+    "title_vi":  "Bắn Đĩa Dây Thun",
+    "title_en":  "Sling Puck",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "SlingPuckScreen",
+    "screen_class":  "SlingPuckScreen",
+    "pkg":  "slingpuck",
+    "java_packages":  [
+                          "slingpuck"
+                      ],
+    "ai":  "Elastic Slingshot Aiming toward Center Gate",
+    "ai_algorithm":  "Elastic Slingshot Aiming toward Center Gate",
+    "rules":  "Kéo các quân gỗ về phía dây thun và bắn xuyên qua khe cửa hẹp ở giữa sang hết phần sân đối phương để chiến thắng!",
+    "rules_vi":  "Kéo các quân gỗ về phía dây thun và bắn xuyên qua khe cửa hẹp ở giữa sang hết phần sân đối phương để chiến thắng!",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,11 @@
+match_id,played_at,game_id,game_mode,board_config,player1_score,player2_or_bot_score,winner,duration_seconds,ad_shown_after
+1001,2026-10-16 09:15:12,tiktaktoe,bot,5x5 (4-in-a-row),1,0,PLAYER_1,48,0
+1002,2026-10-16 09:17:05,connect4,bot,7x6 Standard,0,1,BOT,92,1
+1003,2026-10-16 09:19:40,crocodile,4player,13 Teeth (Sore=#8),1,1,PLAYER_3,35,0
+1004,2026-10-16 09:22:18,pirate,2player,12 Slots (Trigger=#4),1,0,PLAYER_1,41,1
+1005,2026-10-16 09:26:50,gobblet,bot,3x3 Stacking Dolls,1,0,PLAYER_1,115,1
+1006,2026-10-16 09:31:10,anquan,bot,12 Pits (2 Mandarin),42,28,PLAYER_1,184,1
+1007,2026-10-16 09:45:00,monopoly,bot,4 Players ($1500 Start),4850,0,PLAYER_1,740,1
+1008,2026-10-16 09:50:22,carrom,2player,Box2D 9W+9B+1Queen,9,6,PLAYER_1,260,1
+1009,2026-10-16 09:54:15,ludo,bot,4 Tokens (56 Track),4,2,PLAYER_1,210,1
+1010,2026-10-16 09:58:00,newton,bot,5 Tubes x 9 Height,0,1,BOT,105,1

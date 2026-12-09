@@ -1,0 +1,21 @@
+{
+    "id":  "ponghauki",
+    "num":  "19",
+    "number":  "19",
+    "title_vi":  "Cờ Hùm Pong Hau K\u0027i",
+    "title_en":  "Pong Hau K\u0027i",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "graph_mill",
+    "screen":  "PonghaukiScreen",
+    "screen_class":  "PonghaukiScreen",
+    "pkg":  "ponghauki",
+    "java_packages":  [
+                          "ponghauki"
+                      ],
+    "ai":  "Graph Mobility Minimax (Khóa kín đường đi đối phương)",
+    "ai_algorithm":  "Graph Mobility Minimax (Khóa kín đường đi đối phương)",
+    "rules":  "Trượt 2 quân cờ giữa 5 đỉnh trên bàn cờ sao cho đối phương không còn đỉnh trống hợp lệ nào để di chuyển!",
+    "rules_vi":  "Trượt 2 quân cờ giữa 5 đỉnh trên bàn cờ sao cho đối phương không còn đỉnh trống hợp lệ nào để di chuyển!",
+    "icon":  "assets/icon.png"
+}

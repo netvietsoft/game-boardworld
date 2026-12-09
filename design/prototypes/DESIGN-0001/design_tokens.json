@@ -1,0 +1,105 @@
+{
+  "appMetadata": {
+    "appName": "Board World",
+    "packageName": "com.boardworld",
+    "versionName": "1.65",
+    "versionCode": 165,
+    "engine": "LibGDX (OpenGL ES 2.0 + Scene2D + Box2D + Spine 2D)"
+  },
+  "viewport": {
+    "type": "ExtendViewport (o3.a)",
+    "designWidth": 1080,
+    "designHeight": 1920,
+    "aspectRatio": "9:16",
+    "orientation": "portrait",
+    "box2dScalePixelsPerMeter": 100.0
+  },
+  "colors": {
+    "primaryWoodBg": "#775334",
+    "secondaryWoodShelf": "#8B5A2B",
+    "accentGold": "#F5A623",
+    "highlightCream": "#FFFF66",
+    "anquanScoreGreen": "#006633",
+    "lockedPack0Tint": "#666666",
+    "modalBackdrop": "rgba(0, 0, 0, 0.80)",
+    "buttonGreen": "#38B154",
+    "buttonBlue": "#2196F3",
+    "buttonOrange": "#FF7F00",
+    "buttonRed": "#D93025",
+    "playerColors": {
+      "player1_green": "#4CD964",
+      "player2_red": "#FF3B30",
+      "player3_blue": "#1376FF",
+      "player4_yellow": "#FFC922"
+    }
+  },
+  "typography": {
+    "primaryFont": {
+      "name": "font",
+      "file": "first/font/font.fnt",
+      "usage": "Body text, rules description, scores, counters"
+    },
+    "displayFont": {
+      "name": "font_line",
+      "file": "first/font/font_line.fnt",
+      "usage": "Popup titles (GAME OVER, HOW TO PLAY, WIN, LOSE), primary CTA buttons"
+    },
+    "multilingualFont": {
+      "name": "font_kr",
+      "file": "first/font/font_kr.fnt",
+      "pages": [
+        "first/font/font_kr1.png",
+        "first/font/font_kr2.png",
+        "first/font/font_kr3.png",
+        "first/font/font_kr4.png"
+      ],
+      "usage": "Vietnamese, Russian, Japanese, Korean, Hindi localization"
+    },
+    "scales": {
+      "popupTitle": 2.0,
+      "buttonPrimary": 1.6,
+      "turnIndicator": 1.3,
+      "bodyText": 1.0
+    }
+  },
+  "dimensions": {
+    "menuShelf": {
+      "width": 1080,
+      "height": 185,
+      "rowSpacing": 420,
+      "columns": 2,
+      "rows": 25,
+      "totalGames": 50
+    },
+    "buttons": {
+      "primaryRect": { "width": 332, "height": 167, "sprites": ["ui_btn_btn_green1", "ui_btn_btn_blue1", "ui_btn_btn_oran1"] },
+      "closeSquare": { "width": 144, "height": 145, "sprite": "ui_btn_btn_red2" },
+      "topBarPromo": { "width": 142, "height": 143, "sprites": ["menu_ui_moregames", "menu_ui_noads"] },
+      "dropMenuContainer": { "width": 117, "height": 450, "sprite": "ui_ui_dropmenu" },
+      "languageFlag": { "width": 196, "height": 196 }
+    },
+    "dialogs": {
+      "smallPopup": { "width": 792, "height": 695, "sprite": "ui_popup_small" },
+      "gameOverPopup": { "width": 853, "height": 748, "sprite": "ui_popup_gameover" },
+      "howToPlayPopup": { "width": 931, "height": 1256, "sprite": "ui_popup_htp" },
+      "noAdsPopup": { "width": 764, "height": 646, "sprite": "menu_noads" },
+      "popupHeaderBanner": { "width": 939, "height": 298, "sprite": "ui_popup_title" },
+      "popupHeaderSmall": { "width": 754, "height": 172, "sprite": "ui_popup_title2" }
+    }
+  },
+  "animation": {
+    "buttonPress": {
+      "scaleDown": 0.9,
+      "scaleUpOvershoot": 1.05,
+      "durationSeconds": 0.08,
+      "soundEffect": "menu/sound/pop.ogg"
+    },
+    "modalPopupOpen": {
+      "initialScale": 0.5,
+      "targetScale": 1.0,
+      "durationSeconds": 0.35,
+      "interpolation": "swingOut"
+    },
+    "turnTimerSeconds": 10.0
+  }
+}

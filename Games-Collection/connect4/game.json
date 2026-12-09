@@ -1,0 +1,21 @@
+{
+    "id":  "connect4",
+    "num":  "05",
+    "number":  "05",
+    "title_vi":  "Cờ Thả Xu 4 Hàng",
+    "title_en":  "Connect 4",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "connect4",
+    "screen":  "Connect4Screen",
+    "screen_class":  "Connect4Screen",
+    "pkg":  "connect4",
+    "java_packages":  [
+                          "connect4"
+                      ],
+    "ai":  "Minimax Depth-5 + Window-4 Heuristic Evaluation",
+    "ai_algorithm":  "Minimax Depth-5 + Window-4 Heuristic Evaluation",
+    "rules":  "Thả đồng xu vào 1 trong 7 cột. Đồng xu rơi xuống ô trống thấp nhất. Ai xếp được 4 đồng xu cùng màu liên tiếp (ngang, dọc, chéo) trước sẽ thắng!",
+    "rules_vi":  "Thả đồng xu vào 1 trong 7 cột. Đồng xu rơi xuống ô trống thấp nhất. Ai xếp được 4 đồng xu cùng màu liên tiếp (ngang, dọc, chéo) trước sẽ thắng!",
+    "icon":  "assets/icon.png"
+}

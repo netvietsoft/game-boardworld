@@ -1,0 +1,22 @@
+{
+    "id":  "popitmemory",
+    "num":  "33",
+    "number":  "33",
+    "title_vi":  "Trí Nhớ Pop It",
+    "title_en":  "Pop It Memory",
+    "category":  "MEMORY",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "PopitMemoryScreen",
+    "screen_class":  "PopitMemoryScreen",
+    "pkg":  "popitmemory,r8",
+    "java_packages":  [
+                          "popitmemory",
+                          "r8"
+                      ],
+    "ai":  "Sequence Pattern Memory AI",
+    "ai_algorithm":  "Sequence Pattern Memory AI",
+    "rules":  "Quan sát thứ tự các nút bong bóng Pop It phát sáng và nhấn lại chính xác theo đúng trình tự!",
+    "rules_vi":  "Quan sát thứ tự các nút bong bóng Pop It phát sáng và nhấn lại chính xác theo đúng trình tự!",
+    "icon":  "assets/icon.png"
+}

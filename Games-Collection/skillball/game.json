@@ -1,0 +1,21 @@
+{
+    "id":  "skillball",
+    "num":  "49",
+    "number":  "49",
+    "title_vi":  "Lăn Bi Vào Lỗ Điểm",
+    "title_en":  "Skee-Ball / Skill Ball",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "SkillBallScreen",
+    "screen_class":  "SkillBallScreen",
+    "pkg":  "skillball",
+    "java_packages":  [
+                          "skillball"
+                      ],
+    "ai":  "Ramp Launch Velocity \u0026 100-pt Ring Targeting AI",
+    "ai_algorithm":  "Ramp Launch Velocity \u0026 100-pt Ring Targeting AI",
+    "rules":  "Căn góc và lực vuốt để lăn bóng bay qua dốc nhảy rơi vào các vòng tròn 50-100 điểm!",
+    "rules_vi":  "Căn góc và lực vuốt để lăn bóng bay qua dốc nhảy rơi vào các vòng tròn 50-100 điểm!",
+    "icon":  "assets/icon.png"
+}

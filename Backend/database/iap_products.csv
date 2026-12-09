@@ -1,0 +1,2 @@
+product_id,product_type,billing_version,default_price,manager_class,prefs_file,prefs_keys_updated,auto_popup_threshold_sequence,description_en,description_vi
+pack1,INAPP (One-Time Purchase),Google Play Billing 9.1.0,$1.99,p7.d (AndroidBillingController),game_settings & Save,"ads_removed=true, no_ad=true, Save.no_ad='true'","5, 13, 24, 38, 55, 75 (step increases by +3 each trigger in p7.a.k0())","No annoying ads! Fun board games only.","Chơi game thả ga, không lo quảng cáo!"

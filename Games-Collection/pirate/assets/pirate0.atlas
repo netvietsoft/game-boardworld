@@ -1,0 +1,215 @@
+
+pirate0.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+barrel2
+  rotate: false
+  xy: 1, 916
+  size: 1023, 1101
+  orig: 1023, 1101
+  offset: 0, 0
+  index: -1
+pirate1b
+  rotate: false
+  xy: 1026, 846
+  size: 501, 637
+  orig: 501, 637
+  offset: 0, 0
+  index: -1
+slot_1
+  rotate: false
+  xy: 1529, 1308
+  size: 84, 175
+  orig: 84, 175
+  offset: 0, 0
+  index: -1
+slot_2
+  rotate: false
+  xy: 1881, 885
+  size: 75, 183
+  orig: 75, 183
+  offset: 0, 0
+  index: -1
+slot_3
+  rotate: false
+  xy: 1902, 1843
+  size: 108, 174
+  orig: 108, 174
+  offset: 0, 0
+  index: -1
+slot_4
+  rotate: false
+  xy: 1529, 1139
+  size: 84, 167
+  orig: 84, 167
+  offset: 0, 0
+  index: -1
+slot_5
+  rotate: false
+  xy: 877, 727
+  size: 79, 187
+  orig: 79, 187
+  offset: 0, 0
+  index: -1
+slot_6
+  rotate: false
+  xy: 483, 220
+  size: 92, 160
+  orig: 92, 160
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue1
+  rotate: false
+  xy: 1, 177
+  size: 244, 203
+  orig: 244, 203
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue2
+  rotate: false
+  xy: 1, 1
+  size: 234, 174
+  orig: 234, 174
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue3
+  rotate: false
+  xy: 631, 533
+  size: 225, 176
+  orig: 225, 176
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue4
+  rotate: false
+  xy: 1529, 865
+  size: 174, 199
+  orig: 174, 199
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue5
+  rotate: false
+  xy: 1615, 1263
+  size: 178, 195
+  orig: 178, 195
+  offset: 0, 0
+  index: -1
+sword_blue_sword_blue6
+  rotate: false
+  xy: 1795, 1070
+  size: 172, 187
+  orig: 172, 187
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan1
+  rotate: false
+  xy: 1656, 1814
+  size: 244, 203
+  orig: 244, 203
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan2
+  rotate: false
+  xy: 247, 206
+  size: 234, 174
+  orig: 234, 174
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan3
+  rotate: false
+  xy: 1656, 1460
+  size: 225, 176
+  orig: 225, 176
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan4
+  rotate: false
+  xy: 1705, 865
+  size: 174, 199
+  orig: 174, 199
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan5
+  rotate: false
+  xy: 1615, 1066
+  size: 178, 195
+  orig: 178, 195
+  offset: 0, 0
+  index: -1
+sword_cyan_sword_cyan6
+  rotate: false
+  xy: 757, 166
+  size: 172, 187
+  orig: 172, 187
+  offset: 0, 0
+  index: -1
+sword_red_sword_red1
+  rotate: false
+  xy: 631, 711
+  size: 244, 203
+  orig: 244, 203
+  offset: 0, 0
+  index: -1
+sword_red_sword_red2
+  rotate: false
+  xy: 1656, 1638
+  size: 234, 174
+  orig: 234, 174
+  offset: 0, 0
+  index: -1
+sword_red_sword_red3
+  rotate: false
+  xy: 631, 355
+  size: 225, 176
+  orig: 225, 176
+  offset: 0, 0
+  index: -1
+sword_red_sword_red4
+  rotate: false
+  xy: 1795, 1259
+  size: 174, 199
+  orig: 174, 199
+  offset: 0, 0
+  index: -1
+sword_red_sword_red5
+  rotate: false
+  xy: 577, 158
+  size: 178, 195
+  orig: 178, 195
+  offset: 0, 0
+  index: -1
+sword_red_sword_red6
+  rotate: false
+  xy: 958, 657
+  size: 172, 187
+  orig: 172, 187
+  offset: 0, 0
+  index: -1
+tut_1
+  rotate: false
+  xy: 1, 382
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_2
+  rotate: false
+  xy: 1026, 1485
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+
+pirate0-2.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+barrel1
+  rotate: false
+  xy: 1, 1
+  size: 1023, 1065
+  orig: 1023, 1065
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Reconstructed XML Layout equivalent of com.mygdx.android.AndroidLauncher.d() (lines 36-74)
+    In the APK, this layout is constructed programmatically in Java to host the LibGDX
+    OpenGL SurfaceView above the Google Mobile Ads Anchored Adaptive Banner container.
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_launcher_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#775334"
+    android:keepScreenOn="true">
+
+    <!-- Bottom Adaptive Banner Container (p7.a.f69292b) -->
+    <!-- Automatically hidden (View.GONE) when IAP SKU "pack1" (Remove Ads) is purchased -->
+    <FrameLayout
+        android:id="@+id/ad_banner_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:background="@android:color/transparent" />
+
+    <!-- Main LibGDX OpenGL ES 2.0 SurfaceView (ExtendViewport 1080x1920) -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/libgdx_gl_surface_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/ad_banner_container"
+        android:layout_alignParentTop="true" />
+
+</RelativeLayout>

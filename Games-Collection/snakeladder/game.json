@@ -1,0 +1,22 @@
+{
+    "id":  "snakeladder",
+    "num":  "10",
+    "number":  "10",
+    "title_vi":  "Rắn Leo Thang",
+    "title_en":  "Snakes \u0026 Ladders",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "SnakeLadderScreen",
+    "screen_class":  "SnakeLadderScreen",
+    "pkg":  "snakeladder,a9",
+    "java_packages":  [
+                          "snakeladder",
+                          "a9"
+                      ],
+    "ai":  "Dice Roll \u0026 Automatic Ladder Climb / Snake Slide",
+    "ai_algorithm":  "Dice Roll \u0026 Automatic Ladder Climb / Snake Slide",
+    "rules":  "Đổ xúc xắc để tiến từ ô 1 đến ô 100. Gặp chân thang sẽ được leo lên nhanh, gặp đầu rắn sẽ bị tuột xuống!",
+    "rules_vi":  "Đổ xúc xắc để tiến từ ô 1 đến ô 100. Gặp chân thang sẽ được leo lên nhanh, gặp đầu rắn sẽ bị tuột xuống!",
+    "icon":  "assets/icon.png"
+}

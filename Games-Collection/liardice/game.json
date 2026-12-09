@@ -1,0 +1,22 @@
+{
+    "id":  "liardice",
+    "num":  "24",
+    "number":  "24",
+    "title_vi":  "Xúc Xắc Nói Dối",
+    "title_en":  "Liar\u0027s Dice",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "shut_box",
+    "screen":  "LiarDiceScreen",
+    "screen_class":  "LiarDiceScreen",
+    "pkg":  "liardice,g8",
+    "java_packages":  [
+                          "liardice",
+                          "g8"
+                      ],
+    "ai":  "Binomial Probability Bluffing \u0026 Call-Out Engine",
+    "ai_algorithm":  "Binomial Probability Bluffing \u0026 Call-Out Engine",
+    "rules":  "Đoán tổng số lượng mặt xúc xắc ẩn dưới toàn bộ các cốc trên bàn. Tăng cược hoặc lật tẩy (Call Liar) khi nghi ngờ đối thủ nói dối!",
+    "rules_vi":  "Đoán tổng số lượng mặt xúc xắc ẩn dưới toàn bộ các cốc trên bàn. Tăng cược hoặc lật tẩy (Call Liar) khi nghi ngờ đối thủ nói dối!",
+    "icon":  "assets/icon.png"
+}

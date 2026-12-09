@@ -1,0 +1,21 @@
+{
+    "id":  "memocard",
+    "num":  "29",
+    "number":  "29",
+    "title_vi":  "Lật Thẻ Trí Nhớ",
+    "title_en":  "Memo Card Match",
+    "category":  "MEMORY",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "MemoCardScreen",
+    "screen_class":  "MemoCardScreen",
+    "pkg":  "memocard",
+    "java_packages":  [
+                          "memocard"
+                      ],
+    "ai":  "Bounded Working-Memory Card Recall AI",
+    "ai_algorithm":  "Bounded Working-Memory Card Recall AI",
+    "rules":  "Lật 2 lá bài mỗi lượt để tìm cặp hình giống nhau. Tìm đúng cặp sẽ được ghi điểm và đi tiếp lượt nữa!",
+    "rules_vi":  "Lật 2 lá bài mỗi lượt để tìm cặp hình giống nhau. Tìm đúng cặp sẽ được ghi điểm và đi tiếp lượt nữa!",
+    "icon":  "assets/icon.png"
+}

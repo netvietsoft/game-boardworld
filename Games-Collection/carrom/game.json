@@ -1,0 +1,21 @@
+{
+    "id":  "carrom",
+    "num":  "14",
+    "number":  "14",
+    "title_vi":  "Bida Đĩa Carrom",
+    "title_en":  "Carrom Board",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "CarromScreen",
+    "screen_class":  "CarromScreen",
+    "pkg":  "carrom",
+    "java_packages":  [
+                          "carrom"
+                      ],
+    "ai":  "Raycast Pocket Angle Calculation \u0026 Queen Priority",
+    "ai_algorithm":  "Raycast Pocket Angle Calculation \u0026 Queen Priority",
+    "rules":  "Dùng quân cái (Striker) búng các quân cờ cùng màu và quân Hậu đỏ (Queen) rơi vào 4 lỗ ở 4 góc bàn.",
+    "rules_vi":  "Dùng quân cái (Striker) búng các quân cờ cùng màu và quân Hậu đỏ (Queen) rơi vào 4 lỗ ở 4 góc bàn.",
+    "icon":  "assets/icon.png"
+}

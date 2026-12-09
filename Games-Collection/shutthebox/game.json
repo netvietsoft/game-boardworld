@@ -1,0 +1,21 @@
+{
+    "id":  "shutthebox",
+    "num":  "22",
+    "number":  "22",
+    "title_vi":  "Hộp Gỗ Lật Số",
+    "title_en":  "Shut The Box",
+    "category":  "DICE",
+    "players":  "1-4P",
+    "engine":  "shut_box",
+    "screen":  "ShutTheBoxScreen",
+    "screen_class":  "ShutTheBoxScreen",
+    "pkg":  "shutthebox",
+    "java_packages":  [
+                          "shutthebox"
+                      ],
+    "ai":  "Subset-Sum Tile Flipping Optimizer (Ưu tiên đóng số lớn)",
+    "ai_algorithm":  "Subset-Sum Tile Flipping Optimizer (Ưu tiên đóng số lớn)",
+    "rules":  "Đổ 2 xúc xắc và lật úp các thẻ gỗ từ 1 đến 9 có tổng bằng tổng điểm xúc xắc. Ai có tổng các thẻ còn mở thấp nhất sẽ thắng!",
+    "rules_vi":  "Đổ 2 xúc xắc và lật úp các thẻ gỗ từ 1 đến 9 có tổng bằng tổng điểm xúc xắc. Ai có tổng các thẻ còn mở thấp nhất sẽ thắng!",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,22 @@
+{
+    "id":  "fishing",
+    "num":  "39",
+    "number":  "39",
+    "title_vi":  "Câu Cá Đại Dương",
+    "title_en":  "Ocean Fishing",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "FishingScreen",
+    "screen_class":  "FishingScreen",
+    "pkg":  "fishing,a8",
+    "java_packages":  [
+                          "fishing",
+                          "a8"
+                      ],
+    "ai":  "Hook Trajectory \u0026 High-Value Fish Targeting AI",
+    "ai_algorithm":  "Hook Trajectory \u0026 High-Value Fish Targeting AI",
+    "rules":  "Thả lưỡi câu đúng thời điểm để câu được những chú cá lớn nhiều điểm nhất dưới đáy biển!",
+    "rules_vi":  "Thả lưỡi câu đúng thời điểm để câu được những chú cá lớn nhiều điểm nhất dưới đáy biển!",
+    "icon":  "assets/icon.png"
+}

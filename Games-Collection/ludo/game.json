@@ -1,0 +1,22 @@
+{
+    "id":  "ludo",
+    "num":  "08",
+    "number":  "08",
+    "title_vi":  "Cờ Cá Ngựa",
+    "title_en":  "Ludo Classic",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "LudoScreen",
+    "screen_class":  "LudoScreen",
+    "pkg":  "ludo,h8",
+    "java_packages":  [
+                          "ludo",
+                          "h8"
+                      ],
+    "ai":  "Priority Token Advancement (Ưu tiên đá quân đối phương \u003e Ra quân khi đổ 6 \u003e Về đích)",
+    "ai_algorithm":  "Priority Token Advancement (Ưu tiên đá quân đối phương \u003e Ra quân khi đổ 6 \u003e Về đích)",
+    "rules":  "Đổ xúc xắc (ra 6 để xuất quân) và di chuyển 4 quân cá ngựa vòng quanh bàn cờ về chuồng đích trước đối thủ.",
+    "rules_vi":  "Đổ xúc xắc (ra 6 để xuất quân) và di chuyển 4 quân cá ngựa vòng quanh bàn cờ về chuồng đích trước đối thủ.",
+    "icon":  "assets/icon.png"
+}

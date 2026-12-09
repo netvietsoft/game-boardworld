@@ -1,0 +1,21 @@
+{
+    "id":  "crocodile",
+    "num":  "01",
+    "number":  "01",
+    "title_vi":  "Khám Răng Cá Sấu",
+    "title_en":  "Crocodile Dentist",
+    "category":  "ACTION",
+    "players":  "1-4P",
+    "engine":  "press_luck",
+    "screen":  "CrocodileScreen",
+    "screen_class":  "CrocodileScreen",
+    "pkg":  "crocodile",
+    "java_packages":  [
+                          "crocodile"
+                      ],
+    "ai":  "Xác suất răng đau ngẫu nhiên O(1) + Bot chọn răng an toàn/mạo hiểm",
+    "ai_algorithm":  "Xác suất răng đau ngẫu nhiên O(1) + Bot chọn răng an toàn/mạo hiểm",
+    "rules":  "Lần lượt nhấn vào từng chiếc răng cá sấu. Ai nhấn trúng chiếc răng đau khiến cá sấu ngậm miệng sẽ thua cuộc!",
+    "rules_vi":  "Lần lượt nhấn vào từng chiếc răng cá sấu. Ai nhấn trúng chiếc răng đau khiến cá sấu ngậm miệng sẽ thua cuộc!",
+    "icon":  "assets/icon.png"
+}

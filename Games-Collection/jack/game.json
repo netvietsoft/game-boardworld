@@ -1,0 +1,22 @@
+{
+    "id":  "jack",
+    "num":  "46",
+    "number":  "46",
+    "title_vi":  "Hộp Hề Bật Nắp",
+    "title_en":  "Jack-in-the-Box",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "JackScreen",
+    "screen_class":  "JackScreen",
+    "pkg":  "jack,f8",
+    "java_packages":  [
+                          "jack",
+                          "f8"
+                      ],
+    "ai":  "Crank Turn Risk Evaluation AI",
+    "ai_algorithm":  "Crank Turn Risk Evaluation AI",
+    "rules":  "Quay tay cầm hộp nhạc theo số lượt chỉ định. Ai làm chú hề Jack bật tung nắp hộp ra ngoài sẽ thua!",
+    "rules_vi":  "Quay tay cầm hộp nhạc theo số lượt chỉ định. Ai làm chú hề Jack bật tung nắp hộp ra ngoài sẽ thua!",
+    "icon":  "assets/icon.png"
+}

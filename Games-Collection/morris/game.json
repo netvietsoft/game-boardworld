@@ -1,0 +1,21 @@
+{
+    "id":  "morris",
+    "num":  "17",
+    "number":  "17",
+    "title_vi":  "Cờ Chín Quân",
+    "title_en":  "Nine Men\u0027s Morris",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "graph_mill",
+    "screen":  "MensMorrisScreen",
+    "screen_class":  "MensMorrisScreen",
+    "pkg":  "morris",
+    "java_packages":  [
+                          "morris"
+                      ],
+    "ai":  "Mill Formation (3-in-a-row) \u0026 Piece Blockade AI",
+    "ai_algorithm":  "Mill Formation (3-in-a-row) \u0026 Piece Blockade AI",
+    "rules":  "Đặt và di chuyển 9 quân cờ trên các giao điểm. Mỗi khi tạo thành hàng 3 quân (Mill), bạn được bắt 1 quân của đối phương!",
+    "rules_vi":  "Đặt và di chuyển 9 quân cờ trên các giao điểm. Mỗi khi tạo thành hàng 3 quân (Mill), bạn được bắt 1 quân của đối phương!",
+    "icon":  "assets/icon.png"
+}

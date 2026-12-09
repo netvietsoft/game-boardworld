@@ -1,0 +1,21 @@
+{
+    "id":  "tiktaktoe",
+    "num":  "03",
+    "number":  "03",
+    "title_vi":  "Cờ Caro (3x3 / 5x5 / 7x7)",
+    "title_en":  "Tic Tac Toe",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "grid_ttt",
+    "screen":  "TiktaktoeScreen",
+    "screen_class":  "TiktaktoeScreen",
+    "pkg":  "tiktaktoe",
+    "java_packages":  [
+                          "tiktaktoe"
+                      ],
+    "ai":  "Minimax Alpha-Beta Pruning + Threat Heuristic (3x3, 5x5, 7x7)",
+    "ai_algorithm":  "Minimax Alpha-Beta Pruning + Threat Heuristic (3x3, 5x5, 7x7)",
+    "rules":  "Đặt quân X và O luân phiên trên bàn cờ 3x3 (3 quân liên tiếp) hoặc 5x5/7x7 (4-5 quân liên tiếp) để giành chiến thắng.",
+    "rules_vi":  "Đặt quân X và O luân phiên trên bàn cờ 3x3 (3 quân liên tiếp) hoặc 5x5/7x7 (4-5 quân liên tiếp) để giành chiến thắng.",
+    "icon":  "assets/icon.png"
+}

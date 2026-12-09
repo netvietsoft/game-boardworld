@@ -1,0 +1,76 @@
+
+gobblet0.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+blue50
+  rotate: false
+  xy: 1655, 1356
+  size: 137, 213
+  orig: 137, 213
+  offset: 0, 0
+  index: -1
+blue70
+  rotate: false
+  xy: 631, 620
+  size: 192, 299
+  orig: 192, 299
+  offset: 0, 0
+  index: -1
+blue90
+  rotate: false
+  xy: 1, 1
+  size: 246, 384
+  orig: 246, 384
+  offset: 0, 0
+  index: -1
+red50
+  rotate: false
+  xy: 1903, 1740
+  size: 137, 213
+  orig: 137, 213
+  offset: 0, 0
+  index: -1
+red70
+  rotate: false
+  xy: 249, 87
+  size: 191, 298
+  orig: 191, 298
+  offset: 0, 0
+  index: -1
+red90
+  rotate: false
+  xy: 1655, 1571
+  size: 246, 382
+  orig: 246, 382
+  offset: 0, 0
+  index: -1
+tttboard
+  rotate: false
+  xy: 1, 921
+  size: 1022, 1032
+  orig: 1022, 1032
+  offset: 0, 0
+  index: -1
+tut_1
+  rotate: false
+  xy: 1, 387
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_2
+  rotate: false
+  xy: 1025, 1421
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_3
+  rotate: false
+  xy: 1025, 887
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1

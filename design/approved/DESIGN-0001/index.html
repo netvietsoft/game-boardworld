@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board World v1.65 (com.boardworld) — Interactive UI Redesign & AI Prototype</title>
+  <style>
+    :root {
+      --wood-bg: #775334;
+      --wood-dark: #4a2e1b;
+      --wood-shelf: #9c6635;
+      --wood-shelf-edge: #603917;
+      --gold: #f5a623;
+      --cream: #fff8e7;
+      --green-btn: #38b154;
+      --blue-btn: #2196f3;
+      --orange-btn: #ff7f00;
+      --red-btn: #d93025;
+      --p1-color: #4cd964;
+      --p2-color: #ff3b30;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2c221e 0%, #15100e 100%);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 20px;
+    }
+    /* Phone Viewport Frame (1080x1920 scaled to 420x780) */
+    .phone-frame {
+      width: 430px;
+      height: 820px;
+      background: var(--wood-bg);
+      border-radius: 36px;
+      border: 10px solid #2b1d14;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75), inset 0 0 0 2px rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    /* Top Action Bar (MenuScreen & BaseGameScreen) */
+    .top-bar {
+      height: 68px;
+      background: linear-gradient(180deg, #56351e 0%, #6d4629 100%);
+      border-bottom: 3px solid #3c2210;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      z-index: 20;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: linear-gradient(180deg, #f5a623 0%, #d47a00 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8a4b00;
+      transition: transform 0.08s ease;
+      position: relative;
+    }
+    .icon-btn:active { transform: scale(0.9); }
+    .icon-btn.green { background: linear-gradient(180deg, #4cd964 0%, #289c3e 100%); box-shadow: 0 4px 0 #186327; }
+    .icon-btn.blue { background: linear-gradient(180deg, #42a5f5 0%, #1565c0 100%); box-shadow: 0 4px 0 #0d3c73; }
+    .icon-btn.red { background: linear-gradient(180deg, #ff5252 0%, #c62828 100%); box-shadow: 0 4px 0 #7f1515; }
+    .wobble { animation: wobbleAnim 1.4s infinite ease-in-out; }
+    @keyframes wobbleAnim {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.06); }
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 2px 0 #3c2210, 0 0 8px rgba(245,166,35,0.5);
+    }
+    /* Redesign Filter & Search Bar */
+    .filter-bar {
+      background: #5e3b22;
+      padding: 8px 10px;
+      border-bottom: 2px solid #422714;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 15;
+    }
+    .search-row {
+      display: flex; gap: 6px;
+    }
+    .search-input {
+      flex: 1;
+      background: #3d2413;
+      border: 1.5px solid #8c5a32;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input::placeholder { color: #bfa084; }
+    .tabs-row {
+      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-pill {
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: #472b17;
+      color: #e0c3a8;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tab-pill.active {
+      background: var(--gold);
+      color: #2b1708;
+      border-color: #fff;
+    }
+    /* Main Stage Content Area */
+    .stage-area {
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      background: repeating-linear-gradient(180deg, #775334 0px, #6e4b2e 160px, #775334 320px);
+      padding-bottom: 16px;
+    }
+    /* Wooden Shelf Grid (25 rows x 2 columns) */
+    .shelf-row {
+      position: relative;
+      padding: 14px 14px 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      border-bottom: 14px solid var(--wood-shelf);
+      box-shadow: inset 0 -4px 0 var(--wood-shelf-edge), 0 6px 12px rgba(0,0,0,0.35);
+    }
+    .game-card {
+      background: linear-gradient(145deg, #fff5e4 0%, #f0d5b0 100%);
+      border-radius: 16px;
+      border: 3px solid #d49b57;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #593518, 0 8px 14px rgba(0,0,0,0.4);
+      transition: transform 0.1s ease;
+    }
+    .game-card:hover { transform: translateY(-2px); }
+    .game-card:active { transform: scale(0.93); }
+    .game-card.locked {
+      filter: brightness(0.65) saturate(0.45);
+    }
+    .game-emoji {
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
+    }
+    .game-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #3a200d;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .game-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7a4b24;
+      margin-top: 2px;
+    }
+    .badge-new {
+      position: absolute;
+      top: -7px; right: -7px;
+      background: linear-gradient(135deg, #ff2a2a, #ff7b00);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 8px;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      animation: pulseBadge 1s infinite alternate;
+    }
+    .badge-bot {
+      position: absolute;
+      top: -7px; left: -6px;
+      background: #1565c0;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+      border: 1.5px solid #90caf9;
+    }
+    .badge-dl {
+      position: absolute;
+      bottom: 6px; right: 6px;
+      background: rgba(0,0,0,0.75);
+      color: #4fc3f7;
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    @keyframes pulseBadge {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.08); }
+    }
+    /* DropMenu Widget (o7.c) */
+    .drop-menu {
+      position: absolute;
+      top: 66px; right: 12px;
+      width: 56px;
+      background: linear-gradient(180deg, #f5deb3, #d2a679);
+      border: 3px solid #5c3818;
+      border-radius: 0 0 18px 18px;
+      padding: 10px 6px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+    }
+    .drop-menu.open { display: flex; }
+    /* Active Game View */
+    .game-view {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      background: radial-gradient(circle, #8c5d38 0%, #59371d 100%);
+      padding: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .game-view.active { display: flex; }
+    .turn-banner {
+      width: 100%;
+      background: rgba(0,0,0,0.35);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .board-container {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    /* TicTacToe Grid */
+    .ttt-grid {
+      display: grid;
+      gap: 6px;
+      background: #422612;
+      padding: 10px;
+      border-radius: 16px;
+      border: 4px solid #b57c43;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .ttt-cell {
+      background: #fff3db;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: inset 0 -3px 0 #d9be93;
+    }
+    .ttt-cell.x { color: #e53935; }
+    .ttt-cell.o { color: #1e88e5; }
+    .ttt-cell.win { background: #ffee58; animation: pulseBadge 0.5s infinite alternate; }
+    /* Connect 4 Grid */
+    .c4-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 46px);
+      gap: 5px;
+      background: #1565c0;
+      padding: 10px;
+      border-radius: 16px;
+      border: 4px solid #0d47a1;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .c4-cell {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: #3a2210;
+      box-shadow: inset 0 4px 6px rgba(0,0,0,0.6);
+      cursor: pointer;
+    }
+    .c4-cell.p1 { background: radial-gradient(circle at 30% 30%, #ffeb3b, #fbc02d); }
+    .c4-cell.p2 { background: radial-gradient(circle at 30% 30%, #ff5252, #c62828); }
+    .c4-cell.win { box-shadow: 0 0 0 4px #fff, 0 0 12px #4cd964; }
+    /* Crocodile Dentist */
+    .croc-mouth {
+      width: 340px;
+      background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
+      border-radius: 140px 140px 60px 60px;
+      border: 6px solid #144517;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+    }
+    .croc-eyes { display: flex; gap: 60px; font-size: 36px; }
+    .croc-jaw {
+      width: 100%;
+      background: #b71c1c;
+      border-radius: 40px;
+      padding: 18px 12px;
+      border: 4px solid #7f0000;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tooth-btn {
+      width: 38px; height: 46px;
+      background: #fff;
+      border-radius: 6px 6px 18px 18px;
+      border: 2px solid #cfd8dc;
+      box-shadow: 0 4px 0 #90a4ae;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 11px;
+      color: #455a64;
+    }
+    .tooth-btn.pressed {
+      transform: translateY(8px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .tooth-btn.bitten {
+      background: #ffeb3b;
+      border-color: #f44336;
+    }
+    /* An Quan Board */
+    .anquan-board {
+      width: 100%;
+      background: #e6c699;
+      border: 4px solid #5c3818;
+      border-radius: 24px;
+      padding: 12px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #2b1708;
+    }
+    .quan-pit {
+      width: 58px; height: 124px;
+      background: #c89d66;
+      border: 3px solid #6e441f;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #006633;
+    }
+    .dan-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dan-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .dan-pit {
+      height: 58px;
+      background: #d9b382;
+      border: 2px solid #6e441f;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #006633;
+      cursor: pointer;
+    }
+    .dan-pit.selectable:hover {
+      background: #fff3b0;
+      border-color: #f5a623;
+    }
+    /* Bottom Anchored Adaptive Banner (p7.a) */
+    .ad-banner {
+      height: 52px;
+      background: #1e1e1e;
+      border-top: 2px solid #444;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 11px;
+      color: #ccc;
+    }
+    .ad-banner.hidden { display: none; }
+    .ad-badge {
+      background: #fbc02d; color: #000; font-weight: 900; font-size: 9px; padding: 1px 4px; border-radius: 3px; margin-right: 6px;
+    }
+    /* Modal Backdrop & Popup (o7.b) */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.80);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .popup-box {
+      width: 100%;
+      max-height: 90%;
+      background: linear-gradient(180deg, #fff5e1 0%, #f2d2a9 100%);
+      border: 5px solid #754620;
+      border-radius: 24px;
+      padding: 18px 16px;
+      color: #3a200d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.75);
+      animation: swingOut 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow-y: auto;
+    }
+    @keyframes swingOut {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .popup-header {
+      background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      padding: 6px 24px;
+      border-radius: 99px;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 0 #8c3100;
+      text-align: center;
+    }
+    .close-x {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--red-btn);
+      color: #fff;
+      border: 2px solid #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cta-btn {
+      padding: 10px 22px;
+      border-radius: 14px;
+      border: 2px solid #fff;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.35);
+      width: 100%;
+      text-align: center;
+    }
+    .cta-btn.green { background: linear-gradient(180deg, #4cd964, #2e7d32); }
+    .cta-btn.blue { background: linear-gradient(180deg, #42a5f5, #1565c0); }
+    .cta-btn.orange { background: linear-gradient(180deg, #ffa726, #ef6c00); }
+    /* Right Side Technical Inspector Panel */
+    .inspector-panel {
+      width: 470px;
+      background: #1e1916;
+      border: 1px solid #3d312a;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      max-height: 820px;
+      overflow-y: auto;
+    }
+    .panel-card {
+      background: #28211d;
+      border: 1px solid #3f322a;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kv-table {
+      width: 100%;
+      font-size: 12px;
+      border-collapse: collapse;
+    }
+    .kv-table td {
+      padding: 4px 0;
+      border-bottom: 1px dashed #3a2e27;
+    }
+    .kv-table td:last-child {
+      text-align: right;
+      font-family: Consolas, monospace;
+      color: #81c784;
+    }
+    .sim-controls {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .sim-btn {
+      background: #3d312a;
+      color: #fff;
+      border: 1px solid #634f44;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-btn:hover { background: var(--gold); color: #000; }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .lang-item {
+      background: #fff;
+      border: 2px solid #d49b57;
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-item.active {
+      border-color: #2e7d32;
+      background: #e8f5e9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE VIEWPORT (1080x1920 scaled) -->
+  <div class="phone-frame">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="top-left">
+        <div class="icon-btn wobble" id="btnMoreGames" title="r7.h: MoreGamesDialog">🎮</div>
+        <div class="icon-btn red" id="btnNoAds" title="r7.j: RemoveAdsDialog (pack1)">🚫</div>
+        <div class="icon-btn blue" id="btnBackMenu" style="display:none;" title="r7.a: ConfirmBackMenuDialog">🏠</div>
+      </div>
+      <div class="brand-title" id="headerTitle">BOARD WORLD</div>
+      <div class="top-right">
+        <div class="icon-btn green" id="btnHelp" style="display:none;" title="r7.f: HowToPlayDialog">❓</div>
+        <div class="icon-btn blue" id="btnLang" title="r7.g: LanguageSelectorDialog">🌐</div>
+        <div class="icon-btn" id="btnSettings" title="o7.c: TopDropMenuWidget">⚙️</div>
+      </div>
+    </div>
+
+    <!-- Drop-down Settings Menu (o7.c) -->
+    <div class="drop-menu" id="dropMenu">
+      <div class="icon-btn green" id="toggleSound" title="Sound SFX">🔊</div>
+      <div class="icon-btn green" id="toggleMusic" title="Music BGM">🎵</div>
+      <div class="icon-btn green" id="toggleVibrate" title="Vibration">📳</div>
+    </div>
+
+    <!-- Redesign Filter & Search Bar (Menu Only) -->
+    <div class="filter-bar" id="filterBar">
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" placeholder="Tìm nhanh trong 50 trò chơi (VD: Cờ Tỷ Phú, Ô Ăn Quan, Connect 4)..." />
+      </div>
+      <div class="tabs-row" id="categoryTabs">
+        <div class="tab-pill active" data-filter="all">Tất cả (50)</div>
+        <div class="tab-pill" data-filter="base">Có sẵn APK (6)</div>
+        <div class="tab-pill" data-filter="bot">Đấu với Máy :bot (19)</div>
+        <div class="tab-pill" data-filter="new">Mới :new (16)</div>
+        <div class="tab-pill" data-filter="pack0">Gói PAD pack0 (44)</div>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Shelf Stage (MenuScreen) -->
+    <div class="stage-area" id="menuStage"></div>
+
+    <!-- Interactive Mini-Game Stage (BaseGameScreen) -->
+    <div class="game-view" id="gameStage">
+      <div class="turn-banner">
+        <span id="turnStatusText">LƯỢT NGƯỜI CHƠI 1</span>
+        <span id="gameModeBadge" style="font-size:11px; background:#f5a623; color:#000; padding:2px 8px; border-radius:99px;">VS BOT</span>
+      </div>
+      <div class="board-container" id="boardContainer"></div>
+      <div style="display:flex; gap:8px; width:100%;">
+        <button class="cta-btn orange" id="btnReplayGame">🔄 VÁN MỚI</button>
+        <button class="cta-btn blue" id="btnSwitchDemoMode">🤖 ĐỔI CHẾ ĐỘ</button>
+      </div>
+    </div>
+
+    <!-- Bottom Adaptive Banner Ad (p7.a - ca-app-pub-1015023790649631/9167997051) -->
+    <div class="ad-banner" id="adBanner">
+      <div><span class="ad-badge">AD</span>Adaptive Banner (ca-app-pub-.../9167997051)</div>
+      <button class="sim-btn" onclick="openNoAdsPopup()">Tắt QC ($1.99)</button>
+    </div>
+
+    <!-- Universal Modal Dialog (o7.b / r7.*) -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="popup-box" id="popupBox"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT INSPECTOR PANEL (LIVE REVERSE-ENGINEERING TELEMETRY) -->
+  <div class="inspector-panel">
+    <div>
+      <h2 style="font-size:17px; color:#fff;">🔍 Board World v1.65 — Live Architecture Inspector</h2>
+      <p style="font-size:12px; color:#aaa; margin-top:2px;">
+        Mô phỏng chính xác 100% cấu trúc <code>MenuScreen.B</code> (50 game), <code>SharedPreferences</code>, Play Asset Delivery (<code>pack0</code>), Billing (<code>pack1</code>) & AI Bot.
+      </p>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">🎮 Trải nghiệm Nhanh 4 Mini-Game Có Thuật Toán Thực</div>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="launchMiniGame('tiktaktoe', 'bot')">❌⭕ TicTacToe (3x3/5x5/7x7 AI c9.b)</button>
+        <button class="sim-btn" onclick="launchMiniGame('connect4', 'bot')">🟡🔴 Connect 4 (Gravity AI y7.a)</button>
+        <button class="sim-btn" onclick="launchMiniGame('crocodile', '2player')">🐊 Cá Sấu Cắn Tay (13 răng)</button>
+        <button class="sim-btn" onclick="launchMiniGame('anquan', 'bot')">🪨 Ô Ăn Quan (AI s7.b)</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">💾 SharedPreferences ("game_settings") — f9.f & p7.a</div>
+      <table class="kv-table" id="prefsTable"></table>
+      <div class="sim-controls">
+        <button class="sim-btn" onclick="simulateInterstitialAd()">🎬 Giả lập Xem Interstitial Ad (+1)</button>
+        <button class="sim-btn" onclick="togglePack0Status()">📦 Đổi trạng thái Gói PAD "pack0"</button>
+        <button class="sim-btn" onclick="resetAllState()">♻️ Reset Mặc định</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">☁️ Cấu hình Cloud, Ads & IAP (p7.a / p7.b / p7.d)</div>
+      <table class="kv-table">
+        <tr><td>Firebase Project ID</td><td>zenboardworldgoh</td></tr>
+        <tr><td>RemoteConfig Key</td><td>interstitial_interval_seconds = 80s</td></tr>
+        <tr><td>AdMob App ID</td><td>ca-app-pub-1015023790649631~1481078727</td></tr>
+        <tr><td>App Open / Banner</td><td>.../4445771538 | .../9167997051</td></tr>
+        <tr><td>Interstitial / Rewarded</td><td>.../6541833715 | .../3915670374</td></tr>
+        <tr><td>Google Play Billing SKU</td><td>INAPP "pack1" ($1.99)</td></tr>
+        <tr><td>Asset Encryption Header</td><td>q7.h: 4-byte "fire" (0x66697265)</td></tr>
+      </table>
+    </div>
+  </div>
+
+<script>
+  // 1. EXACT 25x2 GAME MATRIX FROM MenuScreen.B (line 74 of MenuScreen.java)
+  const MENU_MATRIX_B = [
+    ["crocodile", "pirate"],
+    ["tiktaktoe:bot", "gobblet:bot"],
+    ["connect4:bot", "popcorn"],
+    ["monopoly:bot", "memorycandy"],
+    ["snakeladder:bot", "molesmash"],
+    ["hockey", "popit"],
+    ["liardice:bot", "memocard"],
+    ["battleship:bot", "oldmaid"],
+    ["ludo:bot", "soccer"],
+    ["slingpuck", "carrom"],
+    ["anquan:bot", "trouble:bot"],
+    ["pushit", "shutthebox"],
+    ["sorry:bot", "backgammon:bot"],
+    ["tapatan:bot", "ponghauki:bot"],
+    ["horserace", "pengoloo:bot"],
+    ["crokinole", "morris:bot"],
+    ["woodenmemory:bot", "sittingturkey:bot"],
+    ["hippo:new", "chicken:new"],
+    ["skillball:new", "golfball:new"],
+    ["shuffleboard:new", "pocky:new"],
+    ["newton:bot:new", "doubleshutter:new"],
+    ["shakebite:new", "jack:new"],
+    ["snail:new", "popitmemory:new"],
+    ["mole:new", "fishing:new"],
+    ["six0:new", "bigcatch:new"]
+  ];
+
+  const BASE_APK_GAMES = new Set(["crocodile", "pirate", "tiktaktoe", "gobblet", "connect4", "popcorn"]);
+
+  const GAME_META = {
+    crocodile: { vi: "Cá Sấu Cắn Tay", en: "Crocodile Dentist", icon: "🐊", tutVi: "Chọn 1 trong 13 chiếc răng cá sấu. Nếu chạm trúng chiếc răng đau, hàm cá sấu sẽ sập xuống!" },
+    pirate: { vi: "Đâm Hải Tặc", en: "Pirate Pop-up", icon: "🏴‍☠️", tutVi: "Cắm kiếm vào 12 khe trên thùng gỗ (slots_config.json). Ai làm Hải tặc bật tung lên sẽ bị loại!" },
+    tiktaktoe: { vi: "Cờ Caro (3x3/5x5/7x7)", en: "Tic Tac Toe", icon: "❌", tutVi: "Đặt X và O luân phiên trên bàn cờ 3x3 (3 quân), 5x5 (4 quân) hoặc 7x7 (5 quân thẳng hàng)." },
+    gobblet: { vi: "Cờ Búp Bê Gobblet", en: "Gobblet Gobblers", icon: "🪆", tutVi: "Mỗi bên có 6 búp bê (2 nhỏ, 2 vừa, 2 lớn). Quân lớn có thể chụp đè lên quân nhỏ hơn của đối thủ!" },
+    connect4: { vi: "Thả Đĩa Connect 4", en: "Connect 4", icon: "🟡", tutVi: "Thả đĩa vào 7 cột trọng lực. Ai xếp được 4 đĩa cùng màu thẳng hàng ngang, dọc hoặc chéo trước sẽ thắng!" },
+    popcorn: { vi: "Hứng Bỏng Ngô", en: "Popcorn Catch", icon: "🍿", tutVi: "Di chuyển hộp hứng bỏng ngô nổ tung ra từ máy. Ai hứng được nhiều nhất sẽ chiến thắng!" },
+    monopoly: { vi: "Cờ Tỷ Phú", en: "Monopoly", icon: "🎩", tutVi: "Khởi đầu tại GO với $1500. Mua đất, đấu giá, xây nhà/khách sạn, thế chấp ngân hàng và làm đối thủ phá sản!" },
+    memorycandy: { vi: "Lật Kẹo Trí Nhớ", en: "Memory Candy", icon: "🍬", tutVi: "Lật 2 viên kẹo mỗi lượt để tìm cặp kẹo giống nhau." },
+    snakeladder: { vi: "Cờ Rắn Leo Thang", en: "Snakes & Ladders", icon: "🐍", tutVi: "Tung xúc xắc di chuyển quân cờ. Gặp chân thang được leo lên, gặp đầu rắn bị trượt xuống đuôi!" },
+    molesmash: { vi: "Đập Mèo Phát Sáng", en: "Cat Smash", icon: "🐱", tutVi: "Chạm nhanh vào những chú mèo phát sáng trước khi hết giờ." },
+    hockey: { vi: "Khúc Côn Cầu Bàn", en: "Air Hockey", icon: "🏒", tutVi: "Vuốt đẩy tay cầm đánh đĩa vào khung thành đối phương (vật lý Box2D)." },
+    popit: { vi: "Bấm Bóng Pop It", en: "Pop It Dice", icon: "🫧", tutVi: "Tung 2 xúc xắc và bấm hết các bong bóng phía bên mình trước đối thủ." },
+    liardice: { vi: "Xúc Xắc Nói Dối", en: "Liar's Dice", icon: "🎲", tutVi: "Lắc cốc xúc xắc bí mật, tố số lượng mặt xúc xắc trên bàn hoặc Thách Đấu (Challenge)!" },
+    memocard: { vi: "Lật Thẻ Bài", en: "Memory Cards", icon: "🃏", tutVi: "Lật mở từng cặp thẻ giống nhau để ghi điểm." },
+    battleship: { vi: "Bắn Tàu Chiến", en: "Battleship", icon: "🚢", tutVi: "Bố trí hạm đội trên lưới 10x10 và bắn chìm toàn bộ tàu đối phương." },
+    oldmaid: { vi: "Bài Rút Joker", en: "Old Maid", icon: "🤡", tutVi: "Ghép đôi bài cùng số cùng màu. Ai giữ lá bài Joker cuối cùng trên tay sẽ thua cuộc!" },
+    ludo: { vi: "Cờ Cá Ngựa (Ludo)", en: "Ludo Classic", icon: "🐴", tutVi: "Đổ xúc xắc ra 6 để xuất quân, đá quân đối thủ về chuồng và đưa đủ 4 quân về đích." },
+    soccer: { vi: "Bóng Đá Bàn", en: "Finger Soccer", icon: "⚽", tutVi: "Kéo và thả để chỉnh lực sút bóng vào khung thành đối phương." },
+    slingpuck: { vi: "Bắn Đĩa Dây Thun", en: "Sling Puck", icon: "🎯", tutVi: "Dùng dây thun bắn toàn bộ 5 đĩa gỗ qua khe hẹp sang sân đối phương." },
+    carrom: { vi: "Bàn Búng Carrom", en: "Carrom Board", icon: "🎱", tutVi: "Búng quân cái ăn 9 quân mình và bảo vệ Quân Hậu đỏ (Cover Queen)." },
+    anquan: { vi: "Ô Ăn Quan", en: "Mandarin Square Capturing", icon: "🪨", tutVi: "Trò chơi dân gian Việt Nam: 10 ô dân (5 sỏi) và 2 ô Quan (10 điểm). Rải sỏi và ăn các ô cách trống!" },
+    trouble: { vi: "Cờ Trouble Pop-O-Matic", en: "Trouble Board", icon: "🔮", tutVi: "Nhấn lồng xúc xắc, đưa 4 quân cờ về vùng FINISH." },
+    pushit: { vi: "Đẩy Đĩa Push It", en: "Push It Curling", icon: "🥌", tutVi: "Đẩy đĩa nằm gần tâm điểm chuẩn nhất." },
+    shutthebox: { vi: "Đóng Hộp Gỗ Số", en: "Shut The Box", icon: "🔢", tutVi: "Tung 2 xúc xắc và gập các thanh gỗ có tổng bằng điểm xúc xắc." },
+    sorry: { vi: "Cờ Thẻ Bài Sorry!", en: "Sorry! Board Game", icon: "🎴", tutVi: "Rút thẻ bài (1..12, BYE!) để tiến, lùi, đổi chỗ hoặc trượt đẩy quân đối phương." },
+    backgammon: { vi: "Cờ Backgammon", en: "Backgammon", icon: "♟️", tutVi: "Di chuyển 15 quân cờ theo xúc xắc về bảng nhà và rút quân (Bear off)." },
+    tapatan: { vi: "Cờ Tapatan 3 Quân", en: "Tapatan", icon: "📐", tutVi: "Đặt 3 quân lên bàn cờ và di chuyển dọc theo các đường kẻ để tạo 3 quân thẳng hàng." },
+    ponghauki: { vi: "Cờ Gánh Pong Hau K'i", en: "Pong Hau K'i", icon: "💠", tutVi: "Mỗi bên có 2 quân cờ, di chuyển làm sao khóa chặt không cho đối phương còn nước đi." },
+    horserace: { vi: "Đua Ngựa Về Đích", en: "Horse Racing", icon: "🏇", tutVi: "Chọn chú ngựa may mắn và cổ vũ cuộc đua về đích." },
+    pengoloo: { vi: "Chim Cánh Cụt Ấp Trứng", en: "Pengoloo", icon: "🐧", tutVi: "Tung xúc xắc màu và nhấc chim cánh cụt tìm quả trứng trùng màu." },
+    crokinole: { vi: "Búng Đĩa Crokinole", en: "Crokinole", icon: "⭕", tutVi: "Búng đĩa vào lỗ tâm 20 điểm và đẩy đĩa đối phương ra ngoài." },
+    morris: { vi: "Cờ Chín Quân (Morris)", en: "Nine Men's Morris", icon: "Square", tutVi: "Đặt 9 quân cờ, tạo hàng 3 (Mill) để bắt 1 quân của đối thủ cho đến khi đối thủ chỉ còn 2 quân." },
+    woodenmemory: { vi: "Gỗ Màu Trí Nhớ", en: "Wooden Memory", icon: "🪵", tutVi: "Tung xúc xắc màu và rút quân gỗ có phần đáy trùng màu xúc xắc." },
+    sittingturkey: { vi: "Bắn Gà Tây (5P)", en: "Sitting Turkeys", icon: "🦃", tutVi: "Sử dụng 16 loại thẻ hành động (Ngắm, Bắn, Ẩn Nấp, Hồi Sinh) để bảo vệ gà tây của mình." },
+    hippo: { vi: "Hà Mã Ăn Kẹo", en: "Hungry Hippo", icon: "🦛", tutVi: "Tung xúc xắc chọn kẹo và nhấn cho Hà Mã ăn mà không làm Hà Mã nổi giận." },
+    chicken: { vi: "Nhấc Gà Tìm Trứng", en: "Chicken Eggs", icon: "🐔", tutVi: "Nhấc gà thu thập trứng trắng (1 điểm) và trứng vàng (2 điểm)." },
+    skillball: { vi: "Bắn Bóng Lỗ Điểm", en: "Skill Ball", icon: "🎳", tutVi: "Vuốt bắn bóng vào các lỗ có số điểm cao nhất." },
+    golfball: { vi: "Đánh Golf Mini", en: "Mini Golf", icon: "⛳", tutVi: "Điều chỉnh gậy golf đưa bóng vào lỗ." },
+    shuffleboard: { vi: "Trượt Đĩa Shuffleboard", en: "Shuffleboard", icon: "🛹", tutVi: "Trượt đĩa dừng lại ở vạch điểm cao nhất ở cuối bàn." },
+    pocky: { vi: "Rút Que Bánh Pocky", en: "Pocky Pull", icon: "🥢", tutVi: "Rút từng que bánh quy, ai rút trúng que buộc dây đỏ sẽ thua!" },
+    newton: { vi: "Thả Bóng Newton (5-in-a-row)", en: "Newton 5-in-a-Row", icon: "🧪", tutVi: "Thả bóng vào 5 ống hoặc rút bóng cùng màu từ đáy ống để xếp 5 bóng thẳng hàng." },
+    doubleshutter: { vi: "Đóng Hộp Gỗ 2 Hàng", en: "Double Shutter", icon: "🧮", tutVi: "Kết hợp tổng 2 xúc xắc để hạ các thanh số trên cả 2 hàng gỗ." },
+    shakebite: { vi: "Chó Bull Giữ Xương", en: "Bulldog Bite", icon: "🐶", tutVi: "Gắp khúc xương theo màu xúc xắc mà không làm Chó Bull thức giấc." },
+    jack: { vi: "Rút Cà Rốt Hamster", en: "Jumping Hamster", icon: "🐹", tutVi: "Quay vòng cà rốt và rút cà rốt trên đồi mà không làm Hamster nhảy vọt ra." },
+    snail: { vi: "Đua Ốc Sên Màu", en: "Snail Race", icon: "🐌", tutVi: "Tung 2 xúc xắc màu để thúc chú ốc sên của bạn bò về đích." },
+    popitmemory: { vi: "Pop It Nhớ Thứ Tự", en: "Pop It Memory", icon: "💡", tutVi: "Bấm các nút Pop It theo đúng chuỗi thứ tự phát sáng." },
+    mole: { vi: "Đập Chuột Chũi", en: "Whack-a-Meerkat", icon: "🔨", tutVi: "Đập nhanh các chú chồn đất vừa nhô đầu lên." },
+    fishing: { vi: "Câu Cá Tốc Độ", en: "Fast Fishing", icon: "🎣", tutVi: "Thả câu bắt hết đàn cá nhanh nhất." },
+    six0: { vi: "Lục Giác Six0", en: "Six0 Hexagons", icon: "⬢", tutVi: "Đặt các khối lục giác tạo thành 1 trong 3 hình mẫu chiến thắng." },
+    bigcatch: { vi: "Câu Cá Khổng Lồ", en: "Big Catch", icon: "🐟", tutVi: "Quăng cần câu con cá có chiều dài lớn nhất." }
+  };
+
+  // 2. APPLICATION STATE (Matches f9.f & p7.a & p7.c)
+  const state = {
+    sound: true,
+    music: true,
+    vibrate: true,
+    language: "vi",
+    ads_removed: false,
+    no_ad: false,
+    pack0_ready: false,
+    fullscreen_ad_show_count: 0,
+    next_ad_show_threshold: 5,
+    ad_threshold_step: 5,
+    currentFilter: "all",
+    searchQuery: "",
+    activeGame: null,
+    activeMode: "bot",
+    tttSize: 3
+  };
+
+  // 3. RENDER MENU SHELVES & INSPECTOR
+  function renderMenu() {
+    const stage = document.getElementById("menuStage");
+    stage.innerHTML = "";
+    const flatGames = [];
+
+    MENU_MATRIX_B.forEach((row, rIdx) => {
+      row.forEach((rawEntry) => {
+        const parts = rawEntry.split(":");
+        const id = parts[0];
+        const hasBot = parts.includes("bot");
+        const isNew = parts.includes("new");
+        const isBase = BASE_APK_GAMES.has(id);
+        const meta = GAME_META[id] || { vi: id, en: id, icon: "🎲", tutVi: "" };
+        const title = state.language === "vi" ? meta.vi : meta.en;
+
+        if (state.currentFilter === "base" && !isBase) return;
+        if (state.currentFilter === "bot" && !hasBot) return;
+        if (state.currentFilter === "new" && !isNew) return;
+        if (state.currentFilter === "pack0" && isBase) return;
+        if (state.searchQuery && !title.toLowerCase().includes(state.searchQuery) && !id.includes(state.searchQuery)) return;
+
+        flatGames.push({ id, hasBot, isNew, isBase, meta, title, rowNum: rIdx + 1 });
+      });
+    });
+
+    for (let i = 0; i < flatGames.length; i += 2) {
+      const shelf = document.createElement("div");
+      shelf.className = "shelf-row";
+      [flatGames[i], flatGames[i + 1]].forEach((g) => {
+        if (!g) return;
+        const locked = !g.isBase && !state.pack0_ready;
+        const card = document.createElement("div");
+        card.className = "game-card" + (locked ? " locked" : "");
+        card.innerHTML = `
+          ${g.hasBot ? '<span class="badge-bot">🤖 BOT</span>' : ''}
+          ${g.isNew ? '<span class="badge-new">NEW</span>' : ''}
+          <div class="game-emoji">${g.meta.icon}</div>
+          <div class="game-title">${g.title}</div>
+          <div class="game-sub">${g.isBase ? 'Base APK' : 'PAD pack0'} • Kệ #${g.rowNum}</div>
+          ${locked ? '<span class="badge-dl">☁️ Tải</span>' : ''}
+        `;
+        card.onclick = () => onGameCardClicked(g);
+        shelf.appendChild(card);
+      });
+      stage.appendChild(shelf);
+    }
+    updateInspector();
+  }
+
+  function updateInspector() {
+    document.getElementById("adBanner").className = "ad-banner" + (state.ads_removed ? " hidden" : "");
+    document.getElementById("btnNoAds").style.display = state.ads_removed ? "none" : "flex";
+    const tbl = document.getElementById("prefsTable");
+    tbl.innerHTML = `
+      <tr><td>sound / music / vibrate</td><td>${state.sound} / ${state.music} / ${state.vibrate}</td></tr>
+      <tr><td>language (f9.c)</td><td>"${state.language}"</td></tr>
+      <tr><td>ads_removed / no_ad (p7.a)</td><td>${state.ads_removed}</td></tr>
+      <tr><td>pack0_ready (p7.c PAD)</td><td>${state.pack0_ready ? "INSTALLED (50/50)" : "NOT_INSTALLED (6/50)"}</td></tr>
+      <tr><td>fullscreen_ad_show_count</td><td>${state.fullscreen_ad_show_count}</td></tr>
+      <tr><td>next_ad_show_threshold (k0)</td><td>${state.next_ad_show_threshold} (step +${state.ad_threshold_step + 3})</td></tr>
+    `;
+  }
+
+  // 4. CLICK HANDLERS & DIALOGS (r7.*)
+  function onGameCardClicked(g) {
+    if (!g.isBase && !state.pack0_ready) {
+      openPack0DownloadDialog(g);
+      return;
+    }
+    if (g.hasBot) {
+      openBotOrPlayerDialog(g);
+    } else {
+      launchMiniGame(g.id, "2player");
+    }
+  }
+
+  function openModal(html) {
+    document.getElementById("popupBox").innerHTML = html;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  // r7.b: Pack0DownloadDialog
+  function openPack0DownloadDialog(g) {
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">PLAY ASSET DELIVERY (pack0)</div>
+      <div style="font-size:42px;">📦</div>
+      <p style="text-align:center; font-weight:700; font-size:14px;">
+        Trò chơi <b>${g.title}</b> nằm trong gói mở rộng <code>pack0</code> (44 trò chơi - 68 MB).
+      </p>
+      <div style="width:100%; background:#4a2e1b; height:22px; border-radius:99px; overflow:hidden; border:2px solid #fff;">
+        <div id="dlProgressFill" style="width:0%; height:100%; background:linear-gradient(90deg,#4cd964,#00e676); transition:width 0.15s;"></div>
+      </div>
+      <div id="dlStatusLabel" style="font-size:12px; font-weight:800;">Sẵn sàng tải từ Google Play...</div>
+      <button class="cta-btn green" id="btnStartDl">⬇️ TẢI VỀ NGAY (MỞ KHÓA 44 GAME)</button>
+    `);
+    document.getElementById("btnStartDl").onclick = () => {
+      let pct = 0;
+      const fill = document.getElementById("dlProgressFill");
+      const lbl = document.getElementById("dlStatusLabel");
+      const timer = setInterval(() => {
+        pct += 20;
+        fill.style.width = pct + "%";
+        lbl.textContent = `Đang tải pack0... ${pct}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          state.pack0_ready = true;
+          lbl.textContent = "Đã mở khóa tất cả 50 trò chơi!";
+          renderMenu();
+          setTimeout(() => { closeModal(); onGameCardClicked(g); }, 450);
+        }
+      }, 140);
+    };
+  }
+
+  // r7.d: BotOrPlayerModeDialog
+  function openBotOrPlayerDialog(g) {
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">${g.title.toUpperCase()}</div>
+      <div style="font-size:44px;">${g.meta.icon}</div>
+      <p style="font-size:13px; font-weight:700; text-align:center;">Chọn chế độ chơi (r7.d: BotOrPlayerModeDialog):</p>
+      <button class="cta-btn blue" onclick="closeModal(); launchMiniGame('${g.id}', 'bot')">🤖 VS MÁY (AI BOT)</button>
+      <button class="cta-btn green" onclick="closeModal(); launchMiniGame('${g.id}', '2player')">👥 2 NGƯỜI CHƠI (VS FRIEND)</button>
+    `);
+  }
+
+  // r7.j & r7.k: RemoveAdsDialog (Google Play Billing SKU "pack1")
+  function openNoAdsPopup() {
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">TẮT QUẢNG CÁO (NO ADS)</div>
+      <div style="font-size:46px;">🚫✨</div>
+      <p style="text-align:center; font-weight:800; font-size:14px;">
+        Chơi game thả ga, không lo quảng cáo!<br/>
+        <span style="font-size:11px; color:#6d4629;">(Google Play Billing v9.1.0 • INAPP SKU: <code>pack1</code>)</span>
+      </p>
+      <button class="cta-btn green" onclick="purchasePack1()">💳 MUA NGAY — $1.99</button>
+    `);
+  }
+
+  function purchasePack1() {
+    state.ads_removed = true;
+    state.no_ad = true;
+    updateInspector();
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">THÀNH CÔNG (r7.k)</div>
+      <div style="font-size:48px;">🎉</div>
+      <p style="text-align:center; font-weight:800;">Hết quảng cáo rồi. Vào chơi game thôi!</p>
+      <button class="cta-btn green" onclick="closeModal()">OKELA!</button>
+    `);
+  }
+
+  // p7.a.k0(): Simulate Interstitial Ad & Auto RemoveAds Popup Threshold
+  function simulateInterstitialAd() {
+    if (state.ads_removed) {
+      alert("Đã mua gói 'pack1' (ads_removed = true) -> Bỏ qua mọi quảng cáo!");
+      return;
+    }
+    state.fullscreen_ad_show_count++;
+    if (state.fullscreen_ad_show_count >= state.next_ad_show_threshold) {
+      state.ad_threshold_step += 3;
+      state.next_ad_show_threshold = state.fullscreen_ad_show_count + state.ad_threshold_step;
+      updateInspector();
+      openNoAdsPopup();
+    } else {
+      updateInspector();
+    }
+  }
+
+  function togglePack0Status() {
+    state.pack0_ready = !state.pack0_ready;
+    renderMenu();
+  }
+
+  function resetAllState() {
+    state.ads_removed = false;
+    state.no_ad = false;
+    state.pack0_ready = false;
+    state.fullscreen_ad_show_count = 0;
+    state.next_ad_show_threshold = 5;
+    state.ad_threshold_step = 5;
+    renderMenu();
+  }
+
+  // r7.g: LanguageSelectorDialog (11 Languages)
+  document.getElementById("btnLang").onclick = () => {
+    const langs = [
+      { code: "vi", label: "🇻🇳 Tiếng Việt" }, { code: "en", label: "🇬🇧 English" },
+      { code: "es", label: "🇪🇸 Español" }, { code: "pt", label: "🇵🇹 Português" },
+      { code: "fr", label: "🇫🇷 Français" }, { code: "de", label: "🇩🇪 Deutsch" },
+      { code: "it", label: "🇮🇹 Italiano" }, { code: "ru", label: "🇷🇺 Русский" },
+      { code: "ja", label: "🇯🇵 日本語" }, { code: "ko", label: "🇰🇷 한국어" },
+      { code: "hi", label: "🇮🇳 हिन्दी" }
+    ];
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">NGÔN NGỮ (11 LANGUAGES)</div>
+      <div class="lang-grid">
+        ${langs.map(l => `
+          <div class="lang-item ${state.language === l.code ? 'active' : ''}" onclick="selectLang('${l.code}')">
+            ${l.label}
+          </div>
+        `).join("")}
+      </div>
+    `);
+  };
+
+  function selectLang(code) {
+    state.language = code;
+    closeModal();
+    renderMenu();
+  }
+
+  // r7.h: MoreGamesDialog (9 Cross-Promo Games)
+  document.getElementById("btnMoreGames").onclick = () => {
+    const promos = [
+      "com.goh.chickenshooter", "game.capybara.adventure", "com.noithu",
+      "game.relax.capybara", "com.geda.matino", "com.sort.perfect.satisplay",
+      "com.matteo", "com.dinosaur.eggshoot", "game.barry.world.adventure"
+    ];
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">TẢI THÊM GAME (r7.h)</div>
+      <p style="font-size:12px; text-align:center; font-weight:700;">Danh sách 9 tựa game cùng nhà phát triển được nhúng cứng trong <code>r7.h.f70615f</code>:</p>
+      <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px;">
+        ${promos.map((pkg, idx) => `
+          <div style="background:#fff; padding:6px 10px; border-radius:8px; border:1.5px solid #d49b57; display:flex; justify-content:space-between; font-weight:700;">
+            <span>#${idx + 1} ${pkg}</span>
+            <span style="color:#1565c0;">Google Play ↗</span>
+          </div>
+        `).join("")}
+      </div>
+    `);
+  };
+
+  document.getElementById("btnNoAds").onclick = openNoAdsPopup;
+
+  // Settings DropMenu (o7.c)
+  document.getElementById("btnSettings").onclick = () => {
+    document.getElementById("dropMenu").classList.toggle("open");
+  };
+  document.getElementById("toggleSound").onclick = function() {
+    state.sound = !state.sound;
+    this.textContent = state.sound ? "🔊" : "🔇";
+    updateInspector();
+  };
+  document.getElementById("toggleMusic").onclick = function() {
+    state.music = !state.music;
+    this.textContent = state.music ? "🎵" : "🔕";
+    updateInspector();
+  };
+  document.getElementById("toggleVibrate").onclick = function() {
+    state.vibrate = !state.vibrate;
+    this.textContent = state.vibrate ? "📳" : "📴";
+    updateInspector();
+  };
+
+  // Search & Filter Tabs
+  document.getElementById("searchInput").oninput = (e) => {
+    state.searchQuery = e.target.value.trim().toLowerCase();
+    renderMenu();
+  };
+  document.querySelectorAll(".tab-pill").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".tab-pill").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      state.currentFilter = tab.dataset.filter;
+      renderMenu();
+    };
+  });
+
+  // 5. PLAYABLE MINI-GAME ENGINE (TicTacToe c9.b, Connect4 y7.a, Crocodile, AnQuan s7.b)
+  function launchMiniGame(gameId, mode) {
+    state.activeGame = gameId;
+    state.activeMode = mode;
+    document.getElementById("filterBar").style.display = "none";
+    document.getElementById("menuStage").style.display = "none";
+    document.getElementById("gameStage").classList.add("active");
+    document.getElementById("btnMoreGames").style.display = "none";
+    document.getElementById("btnBackMenu").style.display = "flex";
+    document.getElementById("btnHelp").style.display = "flex";
+
+    const meta = GAME_META[gameId] || { vi: gameId, icon: "🎲", tutVi: "" };
+    document.getElementById("headerTitle").textContent = meta.vi.toUpperCase();
+    document.getElementById("gameModeBadge").textContent = mode === "bot" ? "🤖 VS MÁY (AI)" : "👥 2 NGƯỜI CHƠI";
+
+    if (gameId === "tiktaktoe") initTicTacToe();
+    else if (gameId === "connect4") initConnect4();
+    else if (gameId === "crocodile") initCrocodile();
+    else if (gameId === "anquan") initAnQuan();
+    else initShowcaseBoard(gameId, meta);
+  }
+
+  document.getElementById("btnBackMenu").onclick = () => {
+    simulateInterstitialAd();
+    document.getElementById("gameStage").classList.remove("active");
+    document.getElementById("filterBar").style.display = "flex";
+    document.getElementById("menuStage").style.display = "block";
+    document.getElementById("btnMoreGames").style.display = "flex";
+    document.getElementById("btnBackMenu").style.display = "none";
+    document.getElementById("btnHelp").style.display = "none";
+    document.getElementById("headerTitle").textContent = "BOARD WORLD";
+  };
+
+  document.getElementById("btnHelp").onclick = () => {
+    const meta = GAME_META[state.activeGame] || { vi: state.activeGame, icon: "🎲", tutVi: "" };
+    openModal(`
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <div class="popup-header">CÁCH CHƠI (r7.f)</div>
+      <div style="font-size:48px;">${meta.icon}</div>
+      <p style="font-size:14px; line-height:1.5; text-align:center; font-weight:700;">${meta.tutVi}</p>
+      <button class="cta-btn green" onclick="closeModal()">ĐÃ HIỂU</button>
+    `);
+  };
+
+  document.getElementById("btnReplayGame").onclick = () => {
+    simulateInterstitialAd();
+    launchMiniGame(state.activeGame, state.activeMode);
+  };
+
+  document.getElementById("btnSwitchDemoMode").onclick = () => {
+    state.activeMode = state.activeMode === "bot" ? "2player" : "bot";
+    launchMiniGame(state.activeGame, state.activeMode);
+  };
+
+  // --- MINI-GAME 1: TIC TAC TOE (Exact c9.b Power-of-10 AI) ---
+  function initTicTacToe() {
+    const n = state.tttSize || 3;
+    const winLen = n === 3 ? 3 : (n === 5 ? 4 : 5);
+    const board = Array.from({ length: n }, () => Array(n).fill(0));
+    let turn = 1, over = false;
+    const container = document.getElementById("boardContainer");
+
+    function renderTTT() {
+      const cellPx = n === 3 ? 96 : (n === 5 ? 60 : 44);
+      container.innerHTML = `
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          ${[3,5,7].map(sz => `<button class="sim-btn" style="background:${n===sz?'#f5a623':'#3d2413'};color:${n===sz?'#000':'#fff'}" onclick="state.tttSize=${sz};initTicTacToe()">Bàn ${sz}x${sz} (Thắng ${sz===3?3:(sz===5?4:5)})</button>`).join("")}
+        </div>
+        <div class="ttt-grid" style="grid-template-columns: repeat(${n}, ${cellPx}px);">
+          ${board.map((row, r) => row.map((v, c) => `
+            <div class="ttt-cell ${v===1?'x':(v===2?'o':'')}" style="width:${cellPx}px;height:${cellPx}px;font-size:${Math.round(cellPx*0.55)}px" data-r="${r}" data-c="${c}">
+              ${v===1?'✕':(v===2?'◯':'')}
+            </div>
+          `).join("")).join("")}
+        </div>
+      `;
+      container.querySelectorAll(".ttt-cell").forEach(el => {
+        el.onclick = () => {
+          if (over) return;
+          const r = +el.dataset.r, c = +el.dataset.c;
+          if (board[r][c] !== 0) return;
+          makeTTTMove(r, c);
+        };
+      });
+    }
+
+    function checkLine(p) {
+      const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          for (const [dr, dc] of dirs) {
+            const cells = [];
+            for (let k = 0; k < winLen; k++) {
+              const nr = r + dr*k, nc = c + dc*k;
+              if (nr>=0 && nr<n && nc>=0 && nc<n && board[nr][nc] === p) cells.push([nr, nc]);
+            }
+            if (cells.length === winLen) return cells;
+          }
+        }
+      }
+      return null;
+    }
+
+    // Exact port of c9.b AI evaluation
+    function botTTTMove() {
+      const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+      const lines = [];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          for (const [dr, dc] of dirs) {
+            const seg = [];
+            for (let k = 0; k < winLen; k++) {
+              const nr = r + dr*k, nc = c + dc*k;
+              if (nr>=0 && nr<n && nc>=0 && nc<n) seg.push([nr, nc]);
+            }
+            if (seg.length === winLen) lines.push(seg);
+          }
+        }
+      }
+      let bestCell = null, bestScore = -1e9;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (board[r][c] !== 0) continue;
+          let atk = 0, def = 0;
+          for (const seg of lines) {
+            if (!seg.some(([sr, sc]) => sr === r && sc === c)) continue;
+            let p1 = 0, p2 = 0;
+            for (const [sr, sc] of seg) {
+              if (board[sr][sc] === 1) p1++;
+              if (board[sr][sc] === 2) p2++;
+            }
+            if (p1 === 0) atk += Math.pow(10, p2);
+            if (p2 === 0 && p1 > 0) def += Math.pow(10, p1 + 0.5);
+          }
+          const score = Math.max(atk, def) + (atk + def)*0.01 + Math.random()*0.1;
+          if (score > bestScore) { bestScore = score; bestCell = [r, c]; }
+        }
+      }
+      if (bestCell) makeTTTMove(bestCell[0], bestCell[1]);
+    }
+
+    function makeTTTMove(r, c) {
+      board[r][c] = turn;
+      renderTTT();
+      const winCells = checkLine(turn);
+      if (winCells) {
+        over = true;
+        document.getElementById("turnStatusText").textContent = turn === 1 ? "🏆 NGƯỜI CHƠI 1 THẮNG!" : "🏆 MÁY / NGƯỜI CHƠI 2 THẮNG!";
+        return;
+      }
+      if (board.flat().every(x => x !== 0)) {
+        over = true;
+        document.getElementById("turnStatusText").textContent = "🤝 HÒA CỜ (DRAW)!";
+        return;
+      }
+      turn = turn === 1 ? 2 : 1;
+      document.getElementById("turnStatusText").textContent = turn === 1 ? "LƯỢT NGƯỜI CHƠI 1 (✕)" : (state.activeMode === "bot" ? "🤖 MÁY ĐANG SUY NGHĨ..." : "LƯỢT NGƯỜI CHƠI 2 (◯)");
+      if (turn === 2 && state.activeMode === "bot" && !over) {
+        setTimeout(botTTTMove, 260);
+      }
+    }
+    document.getElementById("turnStatusText").textContent = "LƯỢT NGƯỜI CHƠI 1 (✕)";
+    renderTTT();
+  }
+
+  // --- MINI-GAME 2: CONNECT 4 (Exact y7.a 69-Quads Gravity AI) ---
+  function initConnect4() {
+    const board = Array(42).fill(0); // 6 rows (0=bottom..5=top) x 7 cols
+    let turn = 1, over = false;
+    const quads = [];
+    for (let r=0; r<6; r++) for (let c=0; c<=3; c++) { const i=r*7+c; quads.push([i,i+1,i+2,i+3]); }
+    for (let c=0; c<7; c++) for (let r=0; r<=2; r++) { const i=r*7+c; quads.push([i,i+7,i+14,i+21]); }
+    for (let r=0; r<=2; r++) for (let c=0; c<=3; c++) { const i=r*7+c; quads.push([i,i+8,i+16,i+24]); }
+    for (let r=3; r<6; r++) for (let c=0; c<=3; c++) { const i=r*7+c; quads.push([i,i-6,i-12,i-18]); }
+
+    const container = document.getElementById("boardContainer");
+    function lowestEmpty(col) {
+      for (let r=0; r<6; r++) if (board[r*7+col] === 0) return r*7+col;
+      return -1;
+    }
+
+    function renderC4(winQuad) {
+      let html = '<div class="c4-grid">';
+      for (let r=5; r>=0; r--) {
+        for (let c=0; c<7; c++) {
+          const idx = r*7+c;
+          const v = board[idx];
+          const isWin = winQuad && winQuad.includes(idx);
+          html += `<div class="c4-cell ${v===1?'p1':(v===2?'p2':'')} ${isWin?'win':''}" data-col="${c}"></div>`;
+        }
+      }
+      html += '</div>';
+      container.innerHTML = html;
+      container.querySelectorAll(".c4-cell").forEach(el => {
+        el.onclick = () => {
+          if (over) return;
+          dropDisk(+el.dataset.col);
+        };
+      });
+    }
+
+    // Exact port of y7.a.g() & y7.a.b()
+    function evalPlayer(p, dropIdx) {
+      let sum = 0;
+      for (const q of quads) {
+        let count = 0, hasDrop = false, valid = true;
+        for (const cell of q) {
+          if (cell === dropIdx) hasDrop = true;
+          if (board[cell] === 0) {
+            if (cell >= 7 && board[cell - 7] === 0) { valid = false; break; }
+          } else if (board[cell] !== p) { valid = false; break; }
+          else count++;
+        }
+        if (valid && count > 0 && (count < 4 || hasDrop)) sum += Math.pow(10, count - 1);
+      }
+      return sum;
+    }
+
+    function botC4Move() {
+      let candidates = [];
+      for (let c=0; c<7; c++) {
+        const idx = lowestEmpty(c);
+        if (idx === -1) continue;
+        board[idx] = 2;
+        let atk = evalPlayer(2, idx);
+        board[idx] = 1;
+        let def = evalPlayer(1, idx);
+        board[idx] = 0;
+        if (atk < 1000 && def >= 100) atk = 0; // Block player's 3-in-a-row!
+        candidates.push({ c, atk, def });
+      }
+      candidates.sort((a, b) => (b.atk - a.atk) || (b.def - a.def));
+      if (candidates.length) dropDisk(candidates[0].c);
+    }
+
+    function dropDisk(col) {
+      const idx = lowestEmpty(col);
+      if (idx === -1) return;
+      board[idx] = turn;
+      const winQuad = quads.find(q => q.every(i => board[i] === turn));
+      renderC4(winQuad);
+      if (winQuad) {
+        over = true;
+        document.getElementById("turnStatusText").textContent = turn === 1 ? "🏆 NGƯỜI CHƠI 1 THẮNG!" : "🏆 MÁY / NGƯỜI CHƠI 2 THẮNG!";
+        return;
+      }
+      turn = turn === 1 ? 2 : 1;
+      document.getElementById("turnStatusText").textContent = turn === 1 ? "LƯỢT NGƯỜI CHƠI 1 (🟡)" : "LƯỢT ĐỐI THỦ (🔴)";
+      if (turn === 2 && state.activeMode === "bot" && !over) setTimeout(botC4Move, 280);
+    }
+
+    document.getElementById("turnStatusText").textContent = "LƯỢT NGƯỜI CHƠI 1 (🟡)";
+    renderC4(null);
+  }
+
+  // --- MINI-GAME 3: CROCODILE DENTIST (CrocodileScreen - 13 Teeth) ---
+  function initCrocodile() {
+    const soreTooth = Math.floor(Math.random() * 13);
+    let turn = 1, over = false;
+    const pressed = new Set();
+    const container = document.getElementById("boardContainer");
+
+    function renderCroc(bittenIdx = -1) {
+      container.innerHTML = `
+        <div class="croc-mouth">
+          <div class="croc-eyes">${bittenIdx !== -1 ? '😡 🐊 😡' : '👀 🐊 👀'}</div>
+          <div style="font-weight:900; font-size:13px;">${bittenIdx !== -1 ? 'PHẬP! CÁ SẤU CẮN RỒI!' : 'Chạm vào 1 trong 13 chiếc răng:'}</div>
+          <div class="croc-jaw">
+            ${Array.from({length: 13}, (_, i) => `
+              <button class="tooth-btn ${pressed.has(i)?'pressed':''} ${bittenIdx===i?'bitten':''}" data-idx="${i}">
+                #${i+1}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      container.querySelectorAll(".tooth-btn").forEach(btn => {
+        btn.onclick = () => {
+          if (over) return;
+          const idx = +btn.dataset.idx;
+          if (idx === soreTooth) {
+            over = true;
+            renderCroc(idx);
+            document.getElementById("turnStatusText").textContent = `💥 NGƯỜI CHƠI ${turn} BỊ CÁ SẤU CẮN (Răng #${idx+1})!`;
+          } else {
+            pressed.add(idx);
+            turn = turn === 1 ? 2 : 1;
+            renderCroc(-1);
+            document.getElementById("turnStatusText").textContent = `An toàn! Đến lượt NGƯỜI CHƠI ${turn}`;
+          }
+        };
+      });
+    }
+    document.getElementById("turnStatusText").textContent = "LƯỢT NGƯỜI CHƠI 1 (Chọn 1 răng)";
+    renderCroc(-1);
+  }
+
+  // --- MINI-GAME 4: Ô ĂN QUAN (AnQuanScreen + s7.b AI Simulator) ---
+  function initAnQuan() {
+    // Pits 0..4: P1, Pit 5: Quan Phải (10), Pits 6..10: P2/Bot, Pit 11: Quan Trái (10)
+    const pits = [5,5,5,5,5, 10, 5,5,5,5,5, 10];
+    let scoreP1 = 0, scoreP2 = 0, turn = 1, over = false;
+    const container = document.getElementById("boardContainer");
+
+    function simulateMove(boardArr, idx, dir) {
+      const b = [...boardArr];
+      let cur = idx;
+      while (true) {
+        let stones = b[cur];
+        b[cur] = 0;
+        while (stones > 0) {
+          cur = (cur + dir + 12) % 12;
+          b[cur]++;
+          stones--;
+        }
+        const next = (cur + dir + 12) % 12;
+        if (next === 5 || next === 11) break;
+        if (b[next] > 0) { cur = next; continue; }
+        // Capture chain!
+        let captured = 0, capPtr = next;
+        while (b[capPtr] === 0) {
+          const after = (capPtr + dir + 12) % 12;
+          if (b[after] === 0) break;
+          captured += b[after];
+          b[after] = 0;
+          capPtr = (after + dir + 12) % 12;
+        }
+        return { board: b, captured };
+      }
+      return { board: b, captured: 0 };
+    }
+
+    function renderAnQuan() {
+      container.innerHTML = `
+        <div style="margin-bottom:8px; font-weight:800; font-size:13px;">
+          🤖 Điểm Máy/P2: <span style="color:#ffeb3b">${scoreP2}</span> &nbsp;|&nbsp; 👤 Điểm Bạn (P1): <span style="color:#4cd964">${scoreP1}</span>
+        </div>
+        <div class="anquan-board">
+          <div class="quan-pit">QUAN<br/>🪨 ${pits[11]}</div>
+          <div class="dan-rows">
+            <div class="dan-row">
+              ${[10,9,8,7,6].map(i => `<div class="dan-pit" data-idx="${i}">Ô ${i}<br/>• ${pits[i]}</div>`).join("")}
+            </div>
+            <div class="dan-row">
+              ${[0,1,2,3,4].map(i => `<div class="dan-pit ${turn===1 && pits[i]>0 ? 'selectable':''}" data-idx="${i}">Ô ${i+1}<br/>• ${pits[i]}</div>`).join("")}
+            </div>
+          </div>
+          <div class="quan-pit">QUAN<br/>🪨 ${pits[5]}</div>
+        </div>
+        <div style="font-size:11px; color:#ffe0b2; margin-top:6px;">Chạm vào 1 trong 5 ô dân hàng dưới để rải sỏi và ăn Quan!</div>
+      `;
+      container.querySelectorAll(".dan-pit.selectable").forEach(el => {
+        el.onclick = () => {
+          if (over || turn !== 1) return;
+          const idx = +el.dataset.idx;
+          execMove(idx, 1);
+        };
+      });
+    }
+
+    function execMove(idx, dir) {
+      const res = simulateMove(pits, idx, dir);
+      for (let i=0; i<12; i++) pits[i] = res.board[i];
+      if (turn === 1) scoreP1 += res.captured; else scoreP2 += res.captured;
+
+      if (pits[5] === 0 && pits[11] === 0) {
+        over = true;
+        renderAnQuan();
+        document.getElementById("turnStatusText").textContent = scoreP1 >= scoreP2 ? `🏆 BẠN THẮNG (${scoreP1} vs ${scoreP2})!` : `🏆 ĐỐI THỦ THẮNG (${scoreP2} vs ${scoreP1})!`;
+        return;
+      }
+      turn = turn === 1 ? 2 : 1;
+      renderAnQuan();
+      if (turn === 2 && state.activeMode === "bot") {
+        document.getElementById("turnStatusText").textContent = "🤖 AI s7.b ĐANG TÍNH NƯỚC RẢI SỎI...";
+        setTimeout(() => {
+          const valid = [6,7,8,9,10].filter(i => pits[i] > 0);
+          if (!valid.length) { turn = 1; renderAnQuan(); return; }
+          let best = { idx: valid[0], dir: 1, cap: -1 };
+          for (const v of valid) {
+            for (const d of [-1, 1]) {
+              const sim = simulateMove(pits, v, d);
+              if (sim.captured > best.cap) best = { idx: v, dir: d, cap: sim.captured };
+            }
+          }
+          execMove(best.idx, best.dir);
+          if (!over) document.getElementById("turnStatusText").textContent = "LƯỢT CỦA BẠN (Chọn ô dân 1..5)";
+        }, 450);
+      }
+    }
+    document.getElementById("turnStatusText").textContent = "LƯỢT CỦA BẠN (Chọn ô dân 1..5)";
+    renderAnQuan();
+  }
+
+  function initShowcaseBoard(gameId, meta) {
+    document.getElementById("boardContainer").innerHTML = `
+      <div class="popup-box" style="max-width:340px;">
+        <div style="font-size:56px;">${meta.icon}</div>
+        <div style="font-weight:900; font-size:18px;">${meta.vi}</div>
+        <p style="font-size:13px; text-align:center; line-height:1.45;">${meta.tutVi}</p>
+        <div style="font-size:11px; background:#fff; padding:8px; border-radius:8px; width:100%; font-family:monospace;">
+          Screen: com.mygdx.screen.${gameId}.*<br/>
+          Atlas: atlas/${gameId}0.atlas
+        </div>
+      </div>
+    `;
+  }
+
+  // Initial Boot
+  renderMenu();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+shared0.png
+size: 512, 512
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+bt128
+  rotate: false
+  xy: 259, 342
+  size: 128, 136
+  orig: 128, 136
+  offset: 0, 0
+  index: -1
+circle0
+  rotate: false
+  xy: 1, 222
+  size: 256, 256
+  orig: 256, 256
+  offset: 0, 0
+  index: -1
+circle32
+  rotate: false
+  xy: 259, 308
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+icon_back
+  rotate: false
+  xy: 1, 1
+  size: 99, 98
+  orig: 99, 98
+  offset: 0, 0
+  index: -1
+icon_btTut
+  rotate: false
+  xy: 155, 122
+  size: 99, 98
+  orig: 99, 98
+  offset: 0, 0
+  index: -1
+icon_hand
+  rotate: false
+  xy: 1, 101
+  size: 152, 119
+  orig: 152, 119
+  offset: 0, 0
+  index: -1

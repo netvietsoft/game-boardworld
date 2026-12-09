@@ -1,0 +1,10 @@
+-keep class com.mygdx.** { *; }
+-keep class com.badlogic.gdx.** { *; }
+-keep class com.esotericsoftware.spine.** { *; }
+
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+    public static int w(...);
+}

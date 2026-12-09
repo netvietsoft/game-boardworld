@@ -1,0 +1,22 @@
+{
+    "id":  "six0",
+    "num":  "21",
+    "number":  "21",
+    "title_vi":  "Cờ Cáo Và Ngỗng",
+    "title_en":  "Fox \u0026 Geese (Six0)",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "graph_mill",
+    "screen":  "SixScreen",
+    "screen_class":  "SixScreen",
+    "pkg":  "six0,w8",
+    "java_packages":  [
+                          "six0",
+                          "w8"
+                      ],
+    "ai":  "Asymmetric Capture vs Encirclement Minimax",
+    "ai_algorithm":  "Asymmetric Capture vs Encirclement Minimax",
+    "rules":  "Trò chơi chiến thuật bất đối xứng trên bàn chữ thập: Cáo nhảy qua Ngỗng để ăn quân, trong khi đàn Ngỗng phối hợp bao vây khóa chặt Cáo.",
+    "rules_vi":  "Trò chơi chiến thuật bất đối xứng trên bàn chữ thập: Cáo nhảy qua Ngỗng để ăn quân, trong khi đàn Ngỗng phối hợp bao vây khóa chặt Cáo.",
+    "icon":  "assets/icon.png"
+}

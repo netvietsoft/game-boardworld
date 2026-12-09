@@ -1,0 +1,21 @@
+{
+    "id":  "doubleshutter",
+    "num":  "23",
+    "number":  "23",
+    "title_vi":  "Hộp Gỗ Hai Tầng",
+    "title_en":  "Double Shutter",
+    "category":  "DICE",
+    "players":  "1-2P",
+    "engine":  "shut_box",
+    "screen":  "DoubleShutterScreen",
+    "screen_class":  "DoubleShutterScreen",
+    "pkg":  "doubleshutter",
+    "java_packages":  [
+                          "doubleshutter"
+                      ],
+    "ai":  "Dual-Row Subset-Sum Optimizer",
+    "ai_algorithm":  "Dual-Row Subset-Sum Optimizer",
+    "rules":  "Phiên bản nâng cấp của Shut The Box với 2 hàng thẻ số lật liên hoàn: đóng thẻ hàng trước để mở khóa thẻ hàng sau!",
+    "rules_vi":  "Phiên bản nâng cấp của Shut The Box với 2 hàng thẻ số lật liên hoàn: đóng thẻ hàng trước để mở khóa thẻ hàng sau!",
+    "icon":  "assets/icon.png"
+}

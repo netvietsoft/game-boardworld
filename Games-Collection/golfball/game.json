@@ -1,0 +1,21 @@
+{
+    "id":  "golfball",
+    "num":  "50",
+    "number":  "50",
+    "title_vi":  "Đánh Golf Mini",
+    "title_en":  "Mini Golf Putting",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "GolfBallScreen",
+    "screen_class":  "GolfBallScreen",
+    "pkg":  "golfball",
+    "java_packages":  [
+                          "golfball"
+                      ],
+    "ai":  "Bank-Shot Reflection \u0026 Hole Putting AI",
+    "ai_algorithm":  "Bank-Shot Reflection \u0026 Hole Putting AI",
+    "rules":  "Kéo căn hướng và lực gậy để đánh bóng golf vượt chướng ngại vật rơi vào lỗ cờ với số gậy ít nhất!",
+    "rules_vi":  "Kéo căn hướng và lực gậy để đánh bóng golf vượt chướng ngại vật rơi vào lỗ cờ với số gậy ít nhất!",
+    "icon":  "assets/icon.png"
+}

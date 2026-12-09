@@ -1,0 +1,21 @@
+{
+    "id":  "crokinole",
+    "num":  "15",
+    "number":  "15",
+    "title_vi":  "Búng Đĩa Tròn Crokinole",
+    "title_en":  "Crokinole",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "physics_sports",
+    "screen":  "CrokinoleScreen",
+    "screen_class":  "CrokinoleScreen",
+    "pkg":  "crokinole",
+    "java_packages":  [
+                          "crokinole"
+                      ],
+    "ai":  "Center Bullseye (20-pt) \u0026 Opponent Knock-out AI",
+    "ai_algorithm":  "Center Bullseye (20-pt) \u0026 Opponent Knock-out AI",
+    "rules":  "Búng đĩa trượt vào vùng tâm 20 điểm và đẩy đĩa đối phương ra vùng điểm thấp hơn ở rìa bàn tròn.",
+    "rules_vi":  "Búng đĩa trượt vào vùng tâm 20 điểm và đẩy đĩa đối phương ra vùng điểm thấp hơn ở rìa bàn tròn.",
+    "icon":  "assets/icon.png"
+}

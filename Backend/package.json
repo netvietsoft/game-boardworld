@@ -1,0 +1,16 @@
+{
+  "name": "@nextai/board-world-backend",
+  "version": "1.0.0",
+  "description": "NextAI Board World Internal Backend, REST API, LiveOps CMS, Relational & OLAP Star-Schema Server",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "npx -y typescript tsc",
+    "start": "node dist/server/index.js",
+    "test": "node dist/tests/backend.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

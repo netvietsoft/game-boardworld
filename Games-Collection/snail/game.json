@@ -1,0 +1,21 @@
+{
+    "id":  "snail",
+    "num":  "47",
+    "number":  "47",
+    "title_vi":  "Đua Ốc Sên Sắc Màu",
+    "title_en":  "Snail Race",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "SnailScreen",
+    "screen_class":  "SnailScreen",
+    "pkg":  "snail",
+    "java_packages":  [
+                          "snail"
+                      ],
+    "ai":  "Color Dice Snail Sprint Engine",
+    "ai_algorithm":  "Color Dice Snail Sprint Engine",
+    "rules":  "Đổ xúc xắc màu sắc để thúc đẩy các chú ốc sên bò về vạch đích!",
+    "rules_vi":  "Đổ xúc xắc màu sắc để thúc đẩy các chú ốc sên bò về vạch đích!",
+    "icon":  "assets/icon.png"
+}

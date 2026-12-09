@@ -1,0 +1,21 @@
+{
+    "id":  "tapatan",
+    "num":  "18",
+    "number":  "18",
+    "title_vi":  "Cờ Ba Quân Tapatan",
+    "title_en":  "Tapatan",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "grid_ttt",
+    "screen":  "TapatanScreen",
+    "screen_class":  "TapatanScreen",
+    "pkg":  "tapatan",
+    "java_packages":  [
+                          "tapatan"
+                      ],
+    "ai":  "Drop Phase + Slide Phase Minimax Lookahead",
+    "ai_algorithm":  "Drop Phase + Slide Phase Minimax Lookahead",
+    "rules":  "Mỗi người có 3 quân cờ. Sau khi đặt hết 3 quân lên bàn, lần lượt trượt quân dọc theo các đường nối để tạo thành hàng 3 quân thẳng hàng.",
+    "rules_vi":  "Mỗi người có 3 quân cờ. Sau khi đặt hết 3 quân lên bàn, lần lượt trượt quân dọc theo các đường nối để tạo thành hàng 3 quân thẳng hàng.",
+    "icon":  "assets/icon.png"
+}

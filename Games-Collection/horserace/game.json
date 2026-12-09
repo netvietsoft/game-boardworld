@@ -1,0 +1,22 @@
+{
+    "id":  "horserace",
+    "num":  "27",
+    "number":  "27",
+    "title_vi":  "Đua Ngựa Xúc Xắc",
+    "title_en":  "Horse Race",
+    "category":  "DICE",
+    "players":  "2-4P",
+    "engine":  "dice_race",
+    "screen":  "HorseRaceScreen",
+    "screen_class":  "HorseRaceScreen",
+    "pkg":  "horserace,e8",
+    "java_packages":  [
+                          "horserace",
+                          "e8"
+                      ],
+    "ai":  "Multi-Track Dice Advancement Engine",
+    "ai_algorithm":  "Multi-Track Dice Advancement Engine",
+    "rules":  "Đổ xúc xắc đưa chú ngựa của bạn vượt rào về đích nhanh nhất trên đường đua.",
+    "rules_vi":  "Đổ xúc xắc đưa chú ngựa của bạn vượt rào về đích nhanh nhất trên đường đua.",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,21 @@
+{
+    "id":  "hippo",
+    "num":  "41",
+    "number":  "41",
+    "title_vi":  "Hà Mã Đói Ăn Bi",
+    "title_en":  "Hungry Hippos",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "HippoScreen",
+    "screen_class":  "HippoScreen",
+    "pkg":  "hippo",
+    "java_packages":  [
+                          "hippo"
+                      ],
+    "ai":  "High-Frequency Chomp Timing AI",
+    "ai_algorithm":  "High-Frequency Chomp Timing AI",
+    "rules":  "Nhấn liên tục để chú Hà Mã của bạn vươn cổ đớp thật nhiều viên bi lăn giữa sân (đặc biệt là bi vàng nhiều điểm)!",
+    "rules_vi":  "Nhấn liên tục để chú Hà Mã của bạn vươn cổ đớp thật nhiều viên bi lăn giữa sân (đặc biệt là bi vàng nhiều điểm)!",
+    "icon":  "assets/icon.png"
+}

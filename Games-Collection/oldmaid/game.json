@@ -1,0 +1,21 @@
+{
+    "id":  "oldmaid",
+    "num":  "34",
+    "number":  "34",
+    "title_vi":  "Bài Rút Quân Lẻ Đôi",
+    "title_en":  "Old Maid Card Game",
+    "category":  "MEMORY",
+    "players":  "2-4P",
+    "engine":  "memory_grid",
+    "screen":  "OldMaidScreen",
+    "screen_class":  "OldMaidScreen",
+    "pkg":  "n8",
+    "java_packages":  [
+                          "n8"
+                      ],
+    "ai":  "Pair Discard \u0026 Random Card Draw Engine",
+    "ai_algorithm":  "Pair Discard \u0026 Random Card Draw Engine",
+    "rules":  "Hạ toàn bộ các cặp bài giống nhau trên tay và lần lượt rút bài của người bên cạnh. Đừng để mình là người cuối cùng giữ lá bài lẻ (Old Maid)!",
+    "rules_vi":  "Hạ toàn bộ các cặp bài giống nhau trên tay và lần lượt rút bài của người bên cạnh. Đừng để mình là người cuối cùng giữ lá bài lẻ (Old Maid)!",
+    "icon":  "assets/icon.png"
+}

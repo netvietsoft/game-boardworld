@@ -1,0 +1,16 @@
+schema_version: "2.1.2"
+agents:
+  orchestrator: { role: coordinator, can_code: false }
+  architect: { role: architecture, can_code: false }
+  backend: { role: backend, writable: ["Backend/**"] }
+  frontend: { role: frontend, writable: ["apps/android/**"] }
+  integration_api: { role: integration, writable: ["apps/android/src/main/java/n7/**", "apps/android/src/main/java/p7/**", "apps/android/src/main/java/q7/**"] }
+  payment: { role: payment, writable: ["apps/android/src/main/java/p7/d.java", "apps/android/src/main/java/p7/a.java"] }
+  tester: { role: testing, writable: ["tests/**"], forbidden: ["apps/android/src/main/**"] }
+  fixer: { role: bugfix, writable: ["apps/android/src/main/**"] }
+  reviewer: { role: review, can_code: false }
+  security: { role: security, can_code: false }
+  devops: { role: devops, writable: ["scripts/**", "build.gradle", "settings.gradle"] }
+  designer: { role: design, can_code: false, writable: ["design/**", ".ai/design/**"] }
+  documentation: { role: documentation, writable: ["Docs/**", "README.md", "PROJECT_ERROR.md", "ACQUIREMENTS.md"] }
+  adversary_auditor: { role: red_team_auditor, can_code: false, writable: ["../VAN-HANH/PHAN-BIEN/**"] }

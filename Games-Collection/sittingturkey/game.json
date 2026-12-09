@@ -1,0 +1,22 @@
+{
+    "id":  "sittingturkey",
+    "num":  "43",
+    "number":  "43",
+    "title_vi":  "Gà Tây Nhảy Lò Xo",
+    "title_en":  "Sitting Turkey",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "SittingTurkeyScreen",
+    "screen_class":  "SittingTurkeyScreen",
+    "pkg":  "sittingturkey,v8",
+    "java_packages":  [
+                          "sittingturkey",
+                          "v8"
+                      ],
+    "ai":  "Trigger Avoidance Turn AI",
+    "ai_algorithm":  "Trigger Avoidance Turn AI",
+    "rules":  "Lần lượt đặt phụ kiện/nhấn lò xo mà không làm chú Gà Tây giật mình nhảy tung lên!",
+    "rules_vi":  "Lần lượt đặt phụ kiện/nhấn lò xo mà không làm chú Gà Tây giật mình nhảy tung lên!",
+    "icon":  "assets/icon.png"
+}

@@ -1,0 +1,69 @@
+
+crocodile0.png
+size: 2048, 2048
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+chan
+  rotate: false
+  xy: 1, 1840
+  size: 994, 206
+  orig: 994, 206
+  offset: 0, 0
+  index: -1
+hamduoi
+  rotate: false
+  xy: 1, 329
+  size: 777, 738
+  orig: 777, 738
+  offset: 0, 0
+  index: -1
+hamtren_dong
+  rotate: false
+  xy: 997, 1190
+  size: 832, 856
+  orig: 832, 856
+  offset: 0, 0
+  index: -1
+hamtren_mo
+  rotate: false
+  xy: 1, 1069
+  size: 796, 769
+  orig: 796, 769
+  offset: 0, 0
+  index: -1
+rang1
+  rotate: false
+  xy: 1831, 1909
+  size: 119, 137
+  orig: 119, 137
+  offset: 0, 0
+  index: -1
+rang2
+  rotate: false
+  xy: 1831, 1770
+  size: 119, 137
+  orig: 119, 137
+  offset: 0, 0
+  index: -1
+tut_1
+  rotate: false
+  xy: 780, 535
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_2
+  rotate: false
+  xy: 780, 1
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1
+tut_3
+  rotate: false
+  xy: 1410, 1
+  size: 628, 532
+  orig: 628, 532
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,21 @@
+{
+    "id":  "shakebite",
+    "num":  "45",
+    "number":  "45",
+    "title_vi":  "Gắp Xương Chó Dữ",
+    "title_en":  "Beware of the Dog",
+    "category":  "ACTION",
+    "players":  "2-4P",
+    "engine":  "press_luck",
+    "screen":  "ShakeBiteScreen",
+    "screen_class":  "ShakeBiteScreen",
+    "pkg":  "shakebite",
+    "java_packages":  [
+                          "shakebite"
+                      ],
+    "ai":  "Gentle Bone Extraction AI",
+    "ai_algorithm":  "Gentle Bone Extraction AI",
+    "rules":  "Khéo léo gắp từng khúc xương trong bát của chú chó đang ngủ mà không làm chú thức giấc!",
+    "rules_vi":  "Khéo léo gắp từng khúc xương trong bát của chú chó đang ngủ mà không làm chú thức giấc!",
+    "icon":  "assets/icon.png"
+}

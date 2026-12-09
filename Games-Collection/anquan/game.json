@@ -1,0 +1,21 @@
+{
+    "id":  "anquan",
+    "num":  "07",
+    "number":  "07",
+    "title_vi":  "Ô Ăn Quan Dân Gian",
+    "title_en":  "Mandarin Square Capturing",
+    "category":  "STRATEGY",
+    "players":  "1-2P",
+    "engine":  "anquan",
+    "screen":  "AnQuanScreen",
+    "screen_class":  "AnQuanScreen",
+    "pkg":  "anquan",
+    "java_packages":  [
+                          "anquan"
+                      ],
+    "ai":  "Greedy Multi-Sow Simulation (Tối ưu nước rải quân ăn nhiều dân \u0026 quan nhất)",
+    "ai_algorithm":  "Greedy Multi-Sow Simulation (Tối ưu nước rải quân ăn nhiều dân \u0026 quan nhất)",
+    "rules":  "Rải quân từ một ô dân theo chiều kim đồng hồ hoặc ngược lại. Nếu sau viên cuối cùng có 1 ô trống rồi đến ô có quân thì được ăn toàn bộ số quân ở ô đó!",
+    "rules_vi":  "Rải quân từ một ô dân theo chiều kim đồng hồ hoặc ngược lại. Nếu sau viên cuối cùng có 1 ô trống rồi đến ô có quân thì được ăn toàn bộ số quân ở ô đó!",
+    "icon":  "assets/icon.png"
+}

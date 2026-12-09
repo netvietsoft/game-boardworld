@@ -1,0 +1,21 @@
+{
+    "id":  "memorycandy",
+    "num":  "30",
+    "number":  "30",
+    "title_vi":  "Kẹo Ngọt Trí Nhớ",
+    "title_en":  "Memory Candy",
+    "category":  "MEMORY",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "MemoryCandyScreen",
+    "screen_class":  "MemoryCandyScreen",
+    "pkg":  "memorycandy",
+    "java_packages":  [
+                          "memorycandy"
+                      ],
+    "ai":  "Candy Pair Memory Recall AI",
+    "ai_algorithm":  "Candy Pair Memory Recall AI",
+    "rules":  "Ghi nhớ vị trí các viên kẹo ngọt đầy màu sắc và lật mở từng cặp giống nhau để giành điểm cao nhất.",
+    "rules_vi":  "Ghi nhớ vị trí các viên kẹo ngọt đầy màu sắc và lật mở từng cặp giống nhau để giành điểm cao nhất.",
+    "icon":  "assets/icon.png"
+}

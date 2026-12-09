@@ -1,0 +1,43 @@
+{
+  "firebaseProject": {
+    "projectId": "nextai-boardworld-prod",
+    "googleAppId": "1:100000000000:android:nextaiboardworld0001",
+    "gcmDefaultSenderId": "100000000000",
+    "storageBucket": "nextai-boardworld-prod.appspot.com",
+    "defaultWebClientId": "nextai-boardworld-web-client-id.apps.googleusercontent.com",
+    "crashlyticsMappingFileId": "nextai-boardworld-crashlytics-id"
+  },
+  "remoteConfigSettings": {
+    "minimumFetchIntervalInSeconds": 3600,
+    "defaults": {
+      "interstitial_interval_seconds": 80
+    },
+    "validationRange": {
+      "minExclusive": 0,
+      "maxExclusive": 500
+    }
+  },
+  "sharedPreferencesDefaults": {
+    "game_settings": {
+      "sound": true,
+      "music": true,
+      "vibrate": true,
+      "language": "en",
+      "ads_removed": false,
+      "no_ad": false,
+      "fullscreen_ad_show_count": 0,
+      "next_ad_show_threshold": 5,
+      "ad_threshold_step": 5
+    },
+    "Save": {
+      "no_ad": ""
+    }
+  },
+  "crossPromotionApps": [
+    "technology.nextai.offlinegames",
+    "technology.nextai.puzzles",
+    "technology.nextai.sudoku",
+    "technology.nextai.chess",
+    "technology.nextai.checkers"
+  ]
+}

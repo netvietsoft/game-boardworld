@@ -1,0 +1,21 @@
+{
+    "id":  "mole",
+    "num":  "38",
+    "number":  "38",
+    "title_vi":  "Săn Chuột Trong Hang",
+    "title_en":  "Whack A Mole",
+    "category":  "ACTION",
+    "players":  "1-2P",
+    "engine":  "memory_grid",
+    "screen":  "MoleScreen",
+    "screen_class":  "MoleScreen",
+    "pkg":  "mole",
+    "java_packages":  [
+                          "mole"
+                      ],
+    "ai":  "Fast Target Acquisition AI",
+    "ai_algorithm":  "Fast Target Acquisition AI",
+    "rules":  "Phản xạ cực nhanh để chạm vào các chú chuột chũi xuất hiện ngẫu nhiên từ các hố đất.",
+    "rules_vi":  "Phản xạ cực nhanh để chạm vào các chú chuột chũi xuất hiện ngẫu nhiên từ các hố đất.",
+    "icon":  "assets/icon.png"
+}
