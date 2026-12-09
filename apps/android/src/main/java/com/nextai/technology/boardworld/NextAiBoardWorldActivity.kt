@@ -1,12 +1,16 @@
 package com.nextai.technology.boardworld
 
 import android.annotation.SuppressLint
+import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.view.ViewGroup
+import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,8 +32,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -75,7 +83,7 @@ fun NextAiBoardWorldRoot() {
     var tokens by remember { mutableIntStateOf(50) }
     var sfxMuted by remember { mutableStateOf(false) }
     var activeGame by remember { mutableStateOf<NextAiBoardGame?>(null) }
-    var useWebCartridge by remember { mutableStateOf(false) }
+    var useWebCartridge by remember { mutableStateOf(true) }
 
     val favoriteMap = remember {
         mutableStateMapOf<String, Boolean>().apply {
@@ -227,6 +235,7 @@ fun NextAiTopHudBar(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color(0xFF1E293B))
+            .statusBarsPadding()
             .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -246,12 +255,12 @@ fun NextAiTopHudBar(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text("N", color = Color.White, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                Text("B", color = Color.White, fontWeight = FontWeight.Black, fontSize = 18.sp)
             }
             Spacer(modifier = Modifier.width(10.dp))
             Column {
                 Text(
-                    "NEXTAI BOARD WORLD",
+                    "board wolrd",
                     color = Color.White,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 14.sp
@@ -355,6 +364,10 @@ fun NextAiBoardGameCard(
     onSelectGame: () -> Unit
 ) {
     val accent = Color(game.accentColorHex)
+    val context = LocalContext.current
+    val iconBitmap: ImageBitmap? = remember(game.id) {
+        NextAiIconCache.getOrLoad(context, game.id)
+    }
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
@@ -367,21 +380,38 @@ fun NextAiBoardGameCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(96.dp)
+                    .height(112.dp)
                     .background(
                         Brush.linearGradient(
-                            listOf(Color(0xFF0F172A), accent.copy(alpha = 0.85f))
+                            listOf(Color(0xFF2B180A), accent.copy(alpha = 0.72f))
                         )
                     )
                     .padding(10.dp)
             ) {
+                if (iconBitmap != null) {
+                    Image(
+                        bitmap = iconBitmap,
+                        contentDescription = game.titleVi,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .size(86.dp)
+                            .align(Alignment.Center)
+                    )
+                } else {
+                    Text(
+                        text = game.iconEmoji,
+                        fontSize = 38.sp,
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        color = Color(0xAA0F172A),
+                        color = Color(0xCC0F172A),
                         shape = RoundedCornerShape(6.dp)
                     ) {
                         Text(
@@ -397,19 +427,13 @@ fun NextAiBoardGameCard(
                         modifier = Modifier
                             .size(26.dp)
                             .clip(CircleShape)
-                            .background(Color(0xAA0F172A))
+                            .background(Color(0xCC0F172A))
                             .clickable { onToggleFavorite() },
                         contentAlignment = Alignment.Center
                     ) {
                         Text(if (isFavorite) "★" else "☆", color = Color(0xFFFBBF24), fontSize = 13.sp)
                     }
                 }
-
-                Text(
-                    text = game.iconEmoji,
-                    fontSize = 34.sp,
-                    modifier = Modifier.align(Alignment.BottomStart)
-                )
             }
 
             Column(modifier = Modifier.padding(12.dp)) {
@@ -524,14 +548,29 @@ fun NextAiActiveGameStage(
             AndroidView(
                 factory = { context ->
                     WebView(context).apply {
+                        layoutParams = ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT
+                        )
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
                         settings.allowFileAccess = true
                         settings.allowContentAccess = true
+                        settings.useWideViewPort = true
+                        settings.loadWithOverviewMode = true
+                        @Suppress("DEPRECATION")
                         settings.allowFileAccessFromFileURLs = true
+                        @Suppress("DEPRECATION")
                         settings.allowUniversalAccessFromFileURLs = true
                         webViewClient = WebViewClient()
+                        webChromeClient = WebChromeClient()
                         loadUrl("file:///android_asset/webgame/index.html?game=${game.id}")
+                    }
+                },
+                update = { webView ->
+                    val targetUrl = "file:///android_asset/webgame/index.html?game=${game.id}"
+                    if (webView.url != targetUrl) {
+                        webView.loadUrl(targetUrl)
                     }
                 },
                 modifier = Modifier
@@ -540,12 +579,17 @@ fun NextAiActiveGameStage(
                     .clip(RoundedCornerShape(14.dp))
             )
         } else {
-            Row(
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     (1..4).forEach { lvl ->
                         FilterChip(
                             selected = difficulty == lvl,
@@ -553,12 +597,16 @@ fun NextAiActiveGameStage(
                                 difficulty = lvl
                                 NextAiAudioSynthesizer.playClick()
                             },
-                            label = { Text("Bot L$lvl", fontSize = 11.sp) }
+                            label = { Text("Bot L$lvl", fontSize = 12.sp, maxLines = 1) }
                         )
                     }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Button(
                         onClick = {
                             if (!gameOver && onSpendTokens(5)) {
@@ -580,9 +628,10 @@ fun NextAiActiveGameStage(
                             }
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFF59E0B)),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Text("💡 Gợi Ý (-5🪙)", color = Color(0xFF0F172A), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("💡 Gợi Ý (-5🪙)", color = Color(0xFF0F172A), fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
 
                     Button(
@@ -593,9 +642,10 @@ fun NextAiActiveGameStage(
                             gameOver = false
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Text("🔄 Ván Mới", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("🔄 Ván Mới", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
@@ -711,8 +761,9 @@ fun NextAiTestAdBannerFooter() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(38.dp)
             .background(Color(0xFF0B1120))
+            .navigationBarsPadding()
+            .height(38.dp)
             .padding(horizontal = 12.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -762,4 +813,22 @@ private fun checkWin(grid: Array<IntArray>, size: Int, winLen: Int, target: Int)
         }
     }
     return false
+}
+
+private object NextAiIconCache {
+    private val cache = HashMap<String, ImageBitmap?>()
+
+    fun getOrLoad(context: android.content.Context, gameId: String): ImageBitmap? {
+        if (cache.containsKey(gameId)) return cache[gameId]
+        val bmp = try {
+            val opts = BitmapFactory.Options().apply { inSampleSize = 2 }
+            context.assets.open("webgame/assets/icons/icon_${gameId}.png").use { stream ->
+                BitmapFactory.decodeStream(stream, null, opts)?.asImageBitmap()
+            }
+        } catch (_: Exception) {
+            null
+        }
+        cache[gameId] = bmp
+        return bmp
+    }
 }
